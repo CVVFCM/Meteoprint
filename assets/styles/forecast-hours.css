@@ -1,0 +1,183 @@
+/* Hour-by-hour forecast page only. Loaded after app.css (hours.html.twig injects it
+   after the importmap output), so the portrait rule below wins the @page cascade on
+   this page while every other page keeps the global landscape sheet. */
+
+@page {
+    size: a4 portrait;
+
+    /* margin: 0 drops the browser-injected header/footer (url, date, page number). */
+    margin: 0;
+}
+
+.forecast--hours {
+    max-width: 44rem;
+}
+
+.hours {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 1px 3px rgb(20 33 61 / 8%);
+}
+
+.hours__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.35rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--line);
+}
+
+.hours__date {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 1rem;
+}
+
+.hours__rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Compact single-line row: 15 of them must fit one printed page. */
+.hour {
+    display: grid;
+    grid-template-columns: 3.5rem 1.75rem 1fr 3.5rem auto;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.3rem 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.95rem;
+}
+
+.hour:first-child {
+    border-top: 0;
+}
+
+.hour__when {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.hour__weather {
+    display: contents;
+}
+
+.hour__icon {
+    font-size: 1.25rem;
+    line-height: 1;
+    text-align: center;
+    filter: drop-shadow(0 1px 1px rgb(20 33 61 / 15%));
+}
+
+.hour__weather-label {
+    font-size: 0.85rem;
+    line-height: 1.15;
+    color: var(--muted);
+}
+
+.hour__temp {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: right;
+}
+
+.hour__wind {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.hour__wind-speed {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Legacy (non-range) notation on purpose: this stylesheet is inlined into AMP pages as
+   <style amp-custom>, and AMP's CSS parser rejects the range syntax `(width <= 40rem)`. */
+/* stylelint-disable-next-line media-feature-range-notation */
+@media (max-width: 40rem) {
+    /* The 5-column row overflows a phone. Reflow to two rows: time | temp on top,
+       weather | wind below (same pattern as the daily .slot reflow). */
+    .hour {
+        grid-template-columns: 1fr auto;
+        gap: 0.2rem 0.6rem;
+    }
+
+    .hour__when {
+        grid-area: 1 / 1;
+    }
+
+    .hour__temp {
+        grid-area: 1 / 2;
+        justify-self: end;
+    }
+
+    .hour__weather {
+        display: flex;
+        grid-area: 2 / 1;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .hour__wind {
+        grid-area: 2 / 2;
+    }
+}
+
+@media print {
+    /* One A4 portrait page: 15 fixed-height compact rows. */
+    .hours {
+        border-color: #000;
+        break-inside: avoid;
+        box-shadow: none;
+        padding: 4mm 6mm;
+    }
+
+    .hours__title {
+        font-size: 13pt;
+        border-bottom-color: #000;
+    }
+
+    .hours__date {
+        font-size: 10pt;
+    }
+
+    .hour {
+        font-size: 10pt;
+        padding: 1.2mm 0;
+        gap: 3mm;
+    }
+
+    .hour__icon {
+        font-size: 11pt;
+        filter: none;
+    }
+
+    .hour__weather-label {
+        font-size: 9pt;
+        color: #000;
+    }
+
+    .hour__wind-speed {
+        font-size: 9pt;
+        color: #000;
+    }
+
+    .forecast--hours .forecast__head {
+        margin-bottom: 3mm;
+    }
+
+    .forecast--hours .forecast__head h1 {
+        font-size: 15pt;
+    }
+}

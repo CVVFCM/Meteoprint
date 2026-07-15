@@ -46,6 +46,11 @@
             {% if spot is not null and spot.departmentCode is not null %}
                 <a class="forecast__directory" href="{{ path('spot_department', {department: spot.departmentCode}) }}">{{ 'forecast.department_link'|trans({'%department%': spot.departmentCode}) }}</a>
             {% endif %}
+            {% if spot is not null %}
+                <a class="forecast__view-switch" href="{{ path('forecast_spot_hours', {slug: spot.slug}) }}">{{ 'forecast.hours.link'|trans }}</a>
+            {% else %}
+                <a class="forecast__view-switch" href="{{ path('forecast_hours', {latitude: position.latitude, longitude: position.longitude}) }}">{{ 'forecast.hours.link'|trans }}</a>
+            {% endif %}
             <a class="forecast__back" href="{{ path('homepage') }}">{{ 'forecast.back'|trans }}</a>
         </header>
 

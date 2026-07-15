@@ -1,0 +1,5 @@
+<turbo-stream action="replace" target="forecast-hours-{{ day|date('Ymd', 'UTC') }}">
+    <template>
+        {{ include('forecast/_hours.html.twig', {day: day, forecast: forecast}) }}
+    </template>
+</turbo-stream>

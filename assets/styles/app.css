@@ -57,6 +57,13 @@ body {
     color: var(--accent);
 }
 
+.forecast__view-switch {
+    display: inline-block;
+    margin-top: 0.5rem;
+    margin-left: 1rem;
+    color: var(--accent);
+}
+
 .forecast__grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -678,6 +685,7 @@ body {
     /* Keep the place/spot name + coords on paper; drop the back link and live region. */
     .forecast__back,
     .forecast__directory,
+    .forecast__view-switch,
     .site-footer,
     turbo-mercure-stream-source {
         display: none;

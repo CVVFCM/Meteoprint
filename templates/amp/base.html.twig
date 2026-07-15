@@ -37,7 +37,7 @@
         <script async src="https://cdn.ampproject.org/v0.js"></script>
 
         {# Inline the app's compiled CSS — AMP allows exactly one <style amp-custom>. #}
-        <style amp-custom>{{ amp_inline_styles() }}</style>
+        {% block amp_custom_styles %}<style amp-custom>{{ amp_inline_styles() }}</style>{% endblock %}
 
         {% block structured_data %}{% endblock %}
     </head>

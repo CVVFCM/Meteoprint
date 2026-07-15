@@ -30,15 +30,20 @@ final class AmpExtension extends AbstractExtension
         ];
     }
 
-    public function inlineStyles(): string
+    public function inlineStyles(string ...$extraLogicalPaths): string
     {
-        $asset = $this->assetMapper->getAsset(self::STYLESHEET_LOGICAL_PATH);
-        if (null === $asset) {
-            throw new \RuntimeException(\sprintf('AMP stylesheet "%s" not found in the asset mapper.', self::STYLESHEET_LOGICAL_PATH));
+        $styles = '';
+        foreach ([self::STYLESHEET_LOGICAL_PATH, ...$extraLogicalPaths] as $logicalPath) {
+            $asset = $this->assetMapper->getAsset($logicalPath);
+            if (null === $asset) {
+                throw new \RuntimeException(\sprintf('AMP stylesheet "%s" not found in the asset mapper.', $logicalPath));
+            }
+
+            // content is null when the asset is served straight from disk (no compiler rewrote it),
+            // which is the case for our plain CSS.
+            $styles .= $asset->content ?? (string) file_get_contents($asset->sourcePath);
         }
 
-        // content is null when the asset is served straight from disk (no compiler rewrote it),
-        // which is the case for our plain CSS.
-        return $asset->content ?? (string) file_get_contents($asset->sourcePath);
+        return $styles;
     }
 }

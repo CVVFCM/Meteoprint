@@ -147,6 +147,64 @@ Authoritative list lives in `ci.yaml`; currently:
 - **ESLint** (`npx eslint assets`), **StyleLint** (`npx stylelint assets/**/*.css`),
   **hadolint** on the `Dockerfile`
 
+## Forecast pipelines (daily + hourly)
+
+Two parallel, deliberately decoupled pipelines share the same shape. When touching one,
+mirror the other:
+
+| Concern | Daily (5 slots, today+tomorrow) | Hourly (06:00–20:00, today only) |
+|---|---|---|
+| Entity / repo | `Forecast` / `ForecastRepository` | `HourlyForecast` / `HourlyForecastRepository` |
+| Message / handler | `FetchForecast` / `FetchForecastHandler` | `FetchHourlyForecast` / `FetchHourlyForecastHandler` |
+| Renderer | `ForecastPageRenderer` | `HourlyForecastPageRenderer` |
+| Mercure topic | `forecast/%.2f/%.2f` (`ForecastChannel`) | `forecast/hourly/%.2f/%.2f` (`HourlyForecastChannel`) |
+| Turbo target id | `forecast-day-<Ymd UTC>` | `forecast-hours-<Ymd UTC>` |
+| Routes | `forecast`, `forecast_spot`, `forecast_spot_amp` | `forecast_hours`, `forecast_spot_hours`, `forecast_spot_hours_amp` |
+| MCP tool | `weather_forecast` (`WeatherForecastProcessor`) | `weather_forecast_hourly` (`WeatherForecastHourlyProcessor`) |
+
+Shared invariants (both pipelines):
+
+- **2-decimal grid** everywhere (`PRECISION = 2`): rounded position is the DB unique key
+  `(position, day)`, the Mercure topic, and the route requirement (`\.\d{1,2}`) — keep
+  them in sync or links 404 / topics mismatch.
+- **Freshness**: `STALE_AFTER = 'PT1H'` on the entity; fresh page → `public` +
+  `max-age`/`s-maxage` until `staleAt()` (Souin caches it); missing/stale → replay cursor
+  publish + async Messenger dispatch + Turbo stream live patch, response NOT cached
+  (the Mercure cookie's `Set-Cookie` keeps Souin away).
+- **Turbo ids are keyed in UTC** (`day|date('Ymd', 'UTC')`) because the worker renders the
+  stream partial without request context — Paris midnight is the *previous* UTC day; tests
+  must compute the id via `$day->setTimezone(UTC)`, not hardcode the local date.
+- MCP processors call the fetch handler **synchronously** (direct invocation, not the bus)
+  and share the same DB cache as the web pages.
+
+## Print CSS gotchas
+
+- Global sheet `assets/styles/app.css` sets `@page { size: a4 landscape }`. The hourly page
+  is A4 **portrait**: `assets/styles/forecast-hours.css` (which re-declares `@page`) is
+  loaded **only** by `templates/forecast/hours.html.twig`, injected *after* the importmap
+  output by overriding `{% block javascripts %}` with `{{ parent() }}` + `<link>` —
+  putting it in `{% block stylesheets %}` silently loses the `@page` cascade (that block
+  renders *before* `app.css`).
+- AMP inlines all CSS in the single `<style amp-custom>`: `amp_inline_styles(...paths)`
+  (variadic, `src/Twig/AmpExtension.php`) concatenates `app.css` + extras; override
+  `{% block amp_custom_styles %}` (in `templates/amp/base.html.twig`) to add a sheet.
+  AMP forbids inline `style` attributes (wind arrows use the 16 `slot__arrow--dir-N`
+  bucket classes) and the range media-query syntax (`(width <= 40rem)` — use `max-width`).
+
+## e2e (Playwright)
+
+- Specs in `tests/e2e/`, snapshots committed per browser. Regenerate after an intentional
+  visual change: `BASE_URL=https://localhost npx playwright test <spec> --update-snapshots`.
+- `BASE_URL` overrides the target origin (default `https://localhost`) when another local
+  project holds ports 80/443 (`HTTP_PORT=8080 HTTPS_PORT=8443 make up`).
+- Hide `uzu-consent` and `.sf-toolbar` **before** measuring layout in specs: the dev
+  toolbar's AJAX-request table is wider than a phone viewport and flakily breaks
+  horizontal-overflow assertions.
+- In dev the `consumer` service is disabled (`compose.override.yaml` profile); async
+  messages need a manually started consumer with current code:
+  `docker compose exec -d php bin/console messenger:consume async`. A stale prod-image
+  consumer container cannot decode newly added Message classes.
+
 ## Notes
 
 - Tests live in `tests/` (PSR-4 `App\Tests\`), run with `bin/phpunit`.

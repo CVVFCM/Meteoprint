@@ -4,20 +4,22 @@ test.use({...devices['Pixel 5']});
 
 test.describe('Mobile spot forecast view', () => {
     test('CVVFCM page fits a phone viewport', async ({page}) => {
-        await page.goto('https://localhost/forecast/cvvfcm');
+        await page.goto('/forecast/cvvfcm');
 
         await page.waitForSelector('.slot__icon');
         await expect(page.locator('h1')).toBeVisible();
+
+        // Hide the third-party consent widget and the dev toolbar BEFORE measuring overflow:
+        // the toolbar's AJAX-request table (a Mercure/Turbo request in flight) is wider than
+        // a phone viewport and would flakily fail the check. Also keeps the snapshot stable
+        // across environments (the consent script may not load in CI).
+        await page.addStyleTag({content: 'uzu-consent, .sf-toolbar { display: none !important; }'});
 
         // The whole page must fit the phone width — no horizontal scroll.
         const overflow = await page.evaluate(
             () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         );
         expect(overflow).toBeLessThanOrEqual(1);
-
-        // Hide the third-party consent widget and the dev toolbar so the snapshot is stable
-        // across environments (the consent script may not load in CI).
-        await page.addStyleTag({content: 'uzu-consent, .sf-toolbar { display: none !important; }'});
 
         await expect(page).toHaveScreenshot(
             'forecast-mobile-cvvfcm.png',

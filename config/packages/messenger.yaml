@@ -10,6 +10,7 @@ framework:
 
         routing:
             App\Bridge\OpenMeteo\Message\FetchForecast: async
+            App\Bridge\OpenMeteo\Message\FetchHourlyForecast: async
 
 when@test:
     framework:

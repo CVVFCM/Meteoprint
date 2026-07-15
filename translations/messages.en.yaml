@@ -82,6 +82,14 @@ forecast:
         12: Noon
         15: Afternoon
         19: Evening
+    hours:
+        title: Hour-by-hour weather
+        meta_title: Printable hour-by-hour weather | Meteoprint
+        meta_title_spot: '%spot% hour-by-hour weather | Meteoprint'
+        meta_description_spot: Printable hour-by-hour weather for %spot%, with today's forecast from 6 am to 8 pm.
+        meta_description_coordinates: 'Printable hour-by-hour weather for coordinates %latitude%, %longitude%, with today''s forecast from 6 am to 8 pm.'
+        link: See the hour-by-hour weather
+        daily_link: See the slot-based report
 
 weather:
     code:

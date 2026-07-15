@@ -1,0 +1,44 @@
+<section class="hours" id="forecast-hours-{{ day|date('Ymd', 'UTC') }}">
+    <h2 class="hours__title">
+        {{ 'forecast.today'|trans({}, 'messages', 'fr') }}
+        {# Explicit locale + timezone: this partial is also rendered by the worker (no
+           request context). The id above keys the day in UTC (matches the Turbo target);
+           the date is shown in Europe/Paris for the reader. #}
+        <span class="hours__date">{{ day|format_date(pattern: 'EEEE d MMMM', locale: 'fr', timezone: 'Europe/Paris') }}</span>
+    </h2>
+
+    {% if forecast is null %}
+        <p class="day__loading" aria-live="polite" aria-busy="true">{{ 'forecast.loading'|trans({}, 'messages', 'fr') }}</p>
+    {% else %}
+        <ul class="hours__rows">
+            {% for slot in forecast.slots %}
+                {% set weatherLabel = slot.weatherCode|weather_label|trans({}, 'messages', 'fr') %}
+                <li class="hour">
+                    {% set slotDateTime = (day|date('Y-m-d', 'Europe/Paris') ~ ' ' ~ slot.hour ~ ':00')|date('c', 'Europe/Paris') %}
+                    <time class="hour__when" datetime="{{ slotDateTime }}">{{ '%02d:00'|format(slot.hour) }}</time>
+                    <span class="hour__weather">
+                        <span class="hour__icon" title="{{ weatherLabel }}">{{ slot.weatherCode|weather_icon(slot.isDay) }}</span>
+                        <span class="hour__weather-label">{{ weatherLabel }}</span>
+                    </span>
+                    <span class="hour__temp">{{ slot.temperature|round }}&nbsp;°C</span>
+                    <span class="hour__wind">
+                        {# wind_direction_10m is the bearing the wind blows FROM #}
+                        <span class="hour__wind-dir">
+                            {{ slot.windDirection }}°
+                            {% if amp|default(false) %}
+                                {# AMP forbids the inline style attribute, so snap to one of 16 bucket classes (22.5° steps). #}
+                                <span class="slot__arrow slot__arrow--dir-{{ (slot.windDirection / 22.5)|round % 16 }}" aria-hidden="true">↓</span>
+                            {% else %}
+                                <span class="slot__arrow" style="transform: rotate({{ slot.windDirection }}deg)" aria-hidden="true">↓</span>
+                            {% endif %}
+                        </span>
+                        <span class="hour__wind-speed">
+                            {{ slot.windSpeed|round }}&nbsp;{{ 'forecast.knots'|trans({}, 'messages', 'fr') }}
+                            <span class="hour__gust">{{ 'forecast.gusts'|trans({}, 'messages', 'fr') }}&nbsp;{{ slot.windGust|round }}&nbsp;{{ 'forecast.knots'|trans({}, 'messages', 'fr') }}</span>
+                        </span>
+                    </span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</section>

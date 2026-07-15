@@ -26,10 +26,16 @@ final readonly class SitemapController
     #[Route('/sitemap.xml', name: 'sitemap', methods: [Request::METHOD_GET])]
     public function __invoke(): Response
     {
+        $spots = $this->spots->findAllOrderedBySlug();
         /** @var list<string> $spotUrls */
         $spotUrls = array_map(
             fn (Spot $spot): string => $this->urlGenerator->generate('forecast_spot', ['slug' => $spot->slug], UrlGeneratorInterface::ABSOLUTE_URL),
-            $this->spots->findAllOrderedBySlug(),
+            $spots,
+        );
+        /** @var list<string> $spotHoursUrls */
+        $spotHoursUrls = array_map(
+            fn (Spot $spot): string => $this->urlGenerator->generate('forecast_spot_hours', ['slug' => $spot->slug], UrlGeneratorInterface::ABSOLUTE_URL),
+            $spots,
         );
         /** @var list<string> $departmentUrls */
         $departmentUrls = array_map(
@@ -42,6 +48,7 @@ final readonly class SitemapController
             'departmentUrls' => $departmentUrls,
             'homepageUrl' => $this->urlGenerator->generate('homepage', [], UrlGeneratorInterface::ABSOLUTE_URL),
             'legalUrl' => $this->urlGenerator->generate('legal', [], UrlGeneratorInterface::ABSOLUTE_URL),
+            'spotHoursUrls' => $spotHoursUrls,
             'spotUrls' => $spotUrls,
         ]));
         $response->headers->set('Content-Type', 'application/xml; charset=UTF-8');
