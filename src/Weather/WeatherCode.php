@@ -62,6 +62,30 @@ enum WeatherCode: int
         };
     }
 
+    /**
+     * Logical name of the SVG icon template (templates/weather/icons/<name>.svg.twig)
+     * shown on screen; {@see icon()} keeps the emoji as a fallback/rollback path.
+     */
+    public function iconName(bool $isDay = true): string
+    {
+        return match ($this) {
+            self::UNKNOWN => 'unknown',
+            self::CLEAR => $isDay ? 'clear-day' : 'clear-night',
+            self::MAINLY_CLEAR => $isDay ? 'mainly-clear-day' : 'clear-night',
+            self::PARTLY_CLOUDY => $isDay ? 'partly-cloudy-day' : 'partly-cloudy-night',
+            self::OVERCAST => 'overcast',
+            self::FOG, self::DEPOSITING_RIME_FOG => 'fog',
+            self::DRIZZLE_LIGHT, self::DRIZZLE_MODERATE, self::DRIZZLE_DENSE,
+            self::FREEZING_DRIZZLE_LIGHT, self::FREEZING_DRIZZLE_DENSE => 'drizzle',
+            self::RAIN_SLIGHT, self::RAIN_MODERATE, self::RAIN_HEAVY,
+            self::FREEZING_RAIN_LIGHT, self::FREEZING_RAIN_HEAVY,
+            self::RAIN_SHOWERS_SLIGHT, self::RAIN_SHOWERS_MODERATE, self::RAIN_SHOWERS_VIOLENT => 'rain',
+            self::SNOW_SLIGHT, self::SNOW_MODERATE, self::SNOW_HEAVY, self::SNOW_GRAINS,
+            self::SNOW_SHOWERS_SLIGHT, self::SNOW_SHOWERS_HEAVY => 'snow',
+            self::THUNDERSTORM, self::THUNDERSTORM_SLIGHT_HAIL, self::THUNDERSTORM_HEAVY_HAIL => 'thunderstorm',
+        };
+    }
+
     public function translationKey(): string
     {
         return match ($this) {

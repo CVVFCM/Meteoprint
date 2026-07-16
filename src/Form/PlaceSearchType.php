@@ -13,6 +13,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Regex;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Single-field form: a place search rendered as a remote UX Autocomplete.
@@ -26,6 +27,7 @@ final class PlaceSearchType extends AbstractType
 {
     public function __construct(
         private readonly UrlGeneratorInterface $urlGenerator,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -39,6 +41,9 @@ final class PlaceSearchType extends AbstractType
         // choice list, so no custom choice loader is needed.
         $builder->add('place', TextType::class, [
             'label' => 'homepage.search.label',
+            // TomSelect re-points the visually-hidden <label for> at its own control input,
+            // leaving the original input unnamed for assistive tech — name it directly.
+            'attr' => ['aria-label' => $this->translator->trans('homepage.search.label')],
             'autocomplete' => true,
             'autocomplete_url' => $this->urlGenerator->generate('geocode_search'),
             'tom_select_options' => [

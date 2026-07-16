@@ -103,7 +103,7 @@
 }
 
 /* Legacy (non-range) notation on purpose: this stylesheet is inlined into AMP pages as
-   <style amp-custom>, and AMP's CSS parser rejects the range syntax `(width <= 40rem)`. */
+   \3c style amp-custom>, and AMP's CSS parser rejects the range syntax `(width <= 40rem)`. */
 /* stylelint-disable-next-line media-feature-range-notation */
 @media (max-width: 40rem) {
     /* The 5-column row overflows a phone. Reflow to two rows: time | temp on top,
@@ -179,5 +179,48 @@
 
     .forecast--hours .forecast__head h1 {
         font-size: 15pt;
+    }
+}
+
+/* --------------------- regatta screen theme (hours page) ------------------- *
+ * Screen-only additions; the print block above stays untouched and print
+ * output must remain byte-identical.                                           */
+@media screen {
+    .hours {
+        background: var(--surface);
+        border-color: var(--line);
+        border-radius: var(--radius-l);
+        box-shadow: var(--shadow-1);
+    }
+
+    .hours__title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        padding-left: 0.75rem;
+        border-left: 4px solid var(--primary);
+    }
+
+    .hour {
+        padding: 0.35rem 0.5rem;
+        border-radius: var(--radius-s);
+    }
+
+    .hour:nth-child(even) {
+        background: var(--paper);
+    }
+
+    .hour__when {
+        font-family: var(--font-display);
+        font-weight: 600;
+    }
+
+    .hour__temp {
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+    }
+
+    .hour__icon .wi {
+        width: 1.4rem;
+        height: 1.4rem;
     }
 }

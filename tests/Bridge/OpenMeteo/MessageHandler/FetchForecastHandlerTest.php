@@ -128,7 +128,7 @@ final class FetchForecastHandlerTest extends KernelTestCase
         self::assertNotNull($published);
         self::assertStringContainsString('Couvert', $published->getData());
         self::assertStringContainsString('Brouillard', $published->getData());
-        self::assertStringContainsString('🌙', $published->getData());
+        self::assertStringContainsString('wi--clear-night', $published->getData());
     }
 
     /**

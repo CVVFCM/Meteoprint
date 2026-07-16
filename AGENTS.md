@@ -177,6 +177,46 @@ Shared invariants (both pipelines):
 - MCP processors call the fetch handler **synchronously** (direct invocation, not the bus)
   and share the same DB cache as the web pages.
 
+## "Regatta signal flags" design system (screen only)
+
+- **All screen styling lives in `@media screen { }` blocks** appended to
+  `assets/styles/app.css` / `forecast-hours.css`. The legacy `:root` values (app.css
+  lines 1–8) and every pre-redesign base rule are frozen: print inherits them for
+  properties the `@media print` block doesn't override, so editing them changes paper
+  output. New decorative elements get an unscoped `display: none` base rule and are
+  enabled under `@media screen` (`.site-header`, `.windbar`).
+- Tokens: legacy names (`--ink/--muted/--line/--bg/--accent`) are *remapped* under
+  `@media screen`; regatta tokens `--paper/--surface/--primary/--hot/--sun/--stripe`,
+  shape/shadow scale, `--font-display` (Outfit). Dark mode =
+  `@media screen and (prefers-color-scheme: dark)` — the `screen` keyword is what keeps
+  dark values out of print.
+- **Fonts**: Outfit variable woff2 in `assets/fonts/`, declared in
+  `templates/partials/_font_face.html.twig` (NOT in app.css — AssetMapper's CSS url()
+  compiler rewrites to relative digested paths that 404 when `amp_inline_styles()`
+  inlines the CSS on `/forecast/...` URLs; the Twig partial uses `asset()` absolute URLs
+  and is included in both bases + `hours.amp.html.twig`'s `amp_custom_styles` block).
+- **Weather icons**: inline SVGs per code in `templates/weather/icons/<name>.svg.twig`,
+  name from `WeatherCode::iconName()` / `weather_icon_name` filter. Full inline SVG (no
+  sprite/`<use>`: shadow-DOM blocks per-part CSS colors; inline `style` is banned by AMP
+  and by the `[style]`-count test). Duotone `.wi-part--*` colors are screen-scoped; icons
+  print as currentColor line art inside masked rows (`.wi` 1em box pins print geometry).
+- **Wind bars** (`.windbar`): 21 two-knot width buckets (`--w` custom property; 40 kn =
+  100%) — the same no-inline-style trick as `.slot__arrow--dir-N`. Base `display:none`
+  (never printed); CSS-only staggered scaleX animation, reduced-motion-guarded.
+- AMP `<style amp-custom>` currently ~35 KB of the 75 KB cap; AMP forbids `!important`
+  (two pre-existing ones live in the print block) and range media-query syntax.
+- After visual changes: regenerate the 6 mobile e2e snapshots; the 6 print snapshots
+  must pass WITHOUT regeneration. **Souin caches page HTML ≤1 h** — after template/CSS
+  changes, restart the php container (clears the in-memory cache) or you'll screenshot
+  and print-test stale markup. **The dev messenger consumer also holds compiled Twig in
+  memory** — restart it after template changes
+  (`docker compose exec -d php bin/console messenger:consume async`) or Mercure-patched
+  forecast sections keep emitting the old markup.
+- TomSelect's vendor sheet loads *after* app.css: overriding `.ts-control`/`.ts-dropdown`
+  needs ≥ (0,4,0) specificity (e.g. `.home__field .ts-wrapper.single .ts-control`), never
+  `!important` (AMP). Don't put `overflow: hidden` on `.home__hero` — it clips the
+  autocomplete dropdown (the flag triangle is a hero background layer for that reason).
+
 ## Print CSS gotchas
 
 - Global sheet `assets/styles/app.css` sets `@page { size: a4 landscape }`. The hourly page

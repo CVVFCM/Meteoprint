@@ -8,14 +8,14 @@
 {% block amp_custom_styles %}
     {# The hourly sheet rides along so its layout (and @page portrait, harmless in AMP)
        matches the canonical page — still a single <style amp-custom>. #}
-    <style amp-custom>{{ amp_inline_styles('styles/forecast-hours.css') }}</style>
+    <style amp-custom>{{ include('partials/_font_face.html.twig') }}{{ amp_inline_styles('styles/forecast-hours.css') }}</style>
 {% endblock %}
 
 {% block body %}
     {# No <turbo-mercure-stream-source>: AMP forbids custom JS. This template is only
        rendered for fresh forecasts (the renderer 302-redirects to the canonical page
        while a fetch is pending), so no live updates are needed. #}
-    <main class="forecast forecast--hours">
+    <main id="main" class="forecast forecast--hours">
         <header class="forecast__head">
             {% if spot is not null %}
                 <h1 class="forecast__spot">{{ spot.name }}</h1>

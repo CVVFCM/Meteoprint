@@ -38,7 +38,7 @@
         <turbo-mercure-stream-source src="{{ mercure(topic, mercureOptions) }}"></turbo-mercure-stream-source>
     {% endif %}
 
-    <main class="forecast forecast--hours">
+    <main id="main" class="forecast forecast--hours">
         <header class="forecast__head">
             {% if spot is not null %}
                 <h1 class="forecast__spot">{{ spot.name }}</h1>

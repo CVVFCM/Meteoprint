@@ -9,7 +9,7 @@
     {# No <turbo-mercure-stream-source>: AMP forbids custom JS. This template is only
        rendered for fresh forecasts (the renderer 302-redirects to the canonical page
        while a fetch is pending), so no live updates are needed. #}
-    <main class="forecast">
+    <main id="main" class="forecast">
         <header class="forecast__head">
             {% if spot is not null %}
                 <h1 class="forecast__spot">{{ spot.name }}</h1>

@@ -17,7 +17,7 @@
                     {% set slotDateTime = (day|date('Y-m-d', 'Europe/Paris') ~ ' ' ~ slot.hour ~ ':00')|date('c', 'Europe/Paris') %}
                     <time class="slot__when" datetime="{{ slotDateTime }}">{{ ('forecast.slot.' ~ slot.hour)|trans({}, 'messages', 'fr') }}</time>
                     <span class="slot__weather">
-                        <span class="slot__icon" title="{{ weatherLabel }}">{{ slot.weatherCode|weather_icon(slot.isDay) }}</span>
+                        <span class="slot__icon" title="{{ weatherLabel }}">{{ include('weather/icons/' ~ slot.weatherCode|weather_icon_name(slot.isDay) ~ '.svg.twig') }}</span>
                         <span class="slot__weather-label">{{ weatherLabel }}</span>
                     </span>
                     <span class="slot__temp">{{ slot.temperature|round }}&nbsp;°C</span>
@@ -35,6 +35,12 @@
                         <span class="slot__wind-speed">
                             {{ slot.windSpeed|round }}&nbsp;{{ 'forecast.knots'|trans({}, 'messages', 'fr') }}
                             <span class="slot__gust">{{ 'forecast.gusts'|trans({}, 'messages', 'fr') }}&nbsp;{{ slot.windGust|round }}&nbsp;{{ 'forecast.knots'|trans({}, 'messages', 'fr') }}</span>
+                        </span>
+                        {# Wind bar: 21 width buckets of 2 kn (40 kn = full), because AMP
+                           forbids inline styles — same trick as the arrow buckets. #}
+                        <span class="windbar" aria-hidden="true">
+                            <span class="windbar__fill windbar__fill--w{{ min(20, (slot.windSpeed / 2)|round) }}"></span>
+                            <span class="windbar__gust windbar__gust--w{{ min(20, (slot.windGust / 2)|round) }}"></span>
                         </span>
                     </span>
                 </li>

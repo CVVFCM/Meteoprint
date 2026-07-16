@@ -1,6 +1,9 @@
 seo:
     site_name: Meteoprint
 
+a11y:
+    skip_to_content: Aller au contenu
+
 homepage:
     title: Météo imprimable
     subtitle: Recherchez un lieu pour générer son bulletin météo.

@@ -7,6 +7,91 @@
     --accent-strong: #1f5897;
 }
 
+/* ------------------------------------------------------------------------- *
+ * "Regatta signal flags" redesign tokens.
+ *
+ * Screen-scoped ON PURPOSE: print (and only print) must keep resolving the
+ * legacy values above, because the @media print block at the end of this file
+ * does not override every property that reads these variables (e.g. the
+ * .day__title border, .forecast__coords color). Printing from a browser in
+ * dark mode also falls back to the legacy values, since the dark block below
+ * matches "screen" only. Do not move these out of @media screen.
+ * ------------------------------------------------------------------------- */
+@media screen {
+    :root {
+        /* legacy names remapped so untouched base rules pick up the new palette */
+        --ink: #0b1f3a;
+        --muted: #47586f;
+        --line: #d7deea;
+        --bg: #fff;
+        --accent: #1d4ed8;
+        --accent-strong: #1e40af;
+
+        /* regatta tokens */
+        --paper: #f6f8fb;
+        --surface: #fff;
+        --primary: #1d4ed8;
+        --hot: #ff6b35;
+        --sun: #ffc53d;
+        --stripe: repeating-linear-gradient(-45deg, var(--primary) 0 10px, var(--surface) 10px 14px, var(--hot) 14px 24px, var(--surface) 24px 28px);
+
+        /* type & shape scale */
+        --font-display: "Outfit", system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif;
+        --fs-hero: clamp(2.4rem, 6vw, 3.4rem);
+        --radius-s: 0.375rem;
+        --radius-m: 0.75rem;
+        --radius-l: 1rem;
+        --shadow-1: 0 1px 3px rgb(11 31 58 / 8%);
+        --shadow-2: 0 12px 32px -12px rgb(11 31 58 / 22%);
+    }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+    :root {
+        --bg: #081527;
+        --paper: #0b1f3a;
+        --surface: #0e2647;
+        --ink: #e8eefa;
+        --muted: #9fb0c8;
+        --line: #22375a;
+        --accent: #6d9bff;
+        --accent-strong: #8fb3ff;
+        --primary: #6d9bff;
+        --shadow-1: 0 1px 3px rgb(0 0 0 / 35%);
+        --shadow-2: 0 12px 32px -12px rgb(0 0 0 / 55%);
+    }
+}
+
+/* SVG weather icons: the 1em box reproduces the emoji's line box everywhere print
+   still renders them (rows are masked in print snapshots; geometry must not move).
+   Deliberately unscoped — print keeps sizing icons off its own font-size overrides. */
+.slot__icon .wi,
+.hour__icon .wi {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+}
+
+/* Duotone icon parts — colored on screen only; print keeps currentColor (black). */
+@media screen {
+    .wi-part--sun,
+    .wi-part--moon {
+        fill: var(--sun);
+    }
+
+    .wi-part--rain {
+        stroke: var(--primary);
+    }
+
+    .wi-part--snow {
+        fill: var(--primary);
+    }
+
+    .wi-part--bolt {
+        fill: var(--hot);
+    }
+}
+
 * {
     box-sizing: border-box;
 }
@@ -524,7 +609,7 @@ body {
 }
 
 /* Legacy (non-range) notation on purpose: this stylesheet is inlined into AMP pages as
-   <style amp-custom>, and AMP's CSS parser rejects the range syntax `(width <= 40rem)`. */
+   \3c style amp-custom>, and AMP's CSS parser rejects the range syntax `(width <= 40rem)`. */
 /* stylelint-disable-next-line media-feature-range-notation */
 @media (max-width: 40rem) {
     .forecast {
@@ -769,5 +854,671 @@ body {
     .forecast__print-footer-logo {
         width: 16pt;
         height: 16pt;
+    }
+}
+
+/* ========================================================================== *
+ * "Regatta signal flags" theme — screen only.
+ *
+ * Everything below is deliberately wrapped in @media screen (or is a base
+ * display:none for elements that must not exist on paper): the print output
+ * above must remain byte-identical, and @media print never matches these.
+ * ========================================================================== */
+
+/* New chrome element: never on paper. */
+.site-header {
+    display: none;
+}
+
+@media screen {
+    body {
+        font-family: var(--font-display);
+    }
+
+    /* ------------------------------ site header --------------------------- */
+
+    .site-header {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 1.25rem;
+        padding: 0.85rem 1.25rem;
+        background: var(--surface);
+    }
+
+    .site-header::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: 5px;
+        background: var(--stripe);
+    }
+
+    .site-header__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5em;
+        color: var(--ink);
+        font-weight: 800;
+        font-size: 1.2rem;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+    }
+
+    /* "Papa" signal flag: blue frame, white core. */
+    .site-header__brand::before {
+        content: "";
+        width: 1em;
+        height: 1em;
+        background: var(--surface);
+        box-shadow: inset 0 0 0 0.3em var(--primary);
+    }
+
+    .site-header__nav {
+        display: flex;
+        gap: 1.25rem;
+    }
+
+    .site-header__nav a {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: color 0.15s ease;
+
+        /* ≥ 24px hit area (WCAG 2.5.8) without moving the visual layout. */
+        padding: 0.5rem 0.25rem;
+        margin: -0.5rem -0.25rem;
+    }
+
+    .site-header__nav a:hover {
+        color: var(--primary);
+    }
+
+    /* ------------------------------- headings ----------------------------- */
+
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-display);
+    }
+
+    /* ------------------------------- homepage ----------------------------- */
+
+    /* Flag triangle painted as a background layer (not an oversized pseudo-element):
+       no overflow clipping needed, so the absolutely-positioned autocomplete dropdown
+       can extend past the hero's bottom edge. */
+    .home__hero {
+        position: relative;
+        background:
+            linear-gradient(135deg, rgb(29 78 216 / 8%) 49.5%, transparent 50%) no-repeat 0 0 / 300px 300px,
+            var(--paper);
+    }
+
+    .home__hero::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: 5px;
+        background: var(--stripe);
+    }
+
+    .home__title {
+        background: none;
+        color: var(--ink);
+        font-weight: 800;
+        font-size: var(--fs-hero);
+    }
+
+    .home__form {
+        background: var(--surface);
+        border-radius: var(--radius-l);
+        box-shadow: var(--shadow-2);
+    }
+
+    /* Selector depth on purpose: TomSelect's own sheet loads after app.css and
+       carries rules up to (0,4,0) like `.ts-wrapper.single.input-active .ts-control
+       { background: #fff }` — ours must reach (0,5,0) to win in dark mode. */
+    .home__field input,
+    .home__field .ts-control,
+    .home__field .ts-control > input,
+    .home__field .ts-wrapper .ts-control,
+    .home__field .ts-wrapper.single .ts-control,
+    .home__field .ts-wrapper.focus .ts-control,
+    .home__field .ts-wrapper.input-active .ts-control,
+    .home__field .ts-wrapper.single.input-active .ts-control,
+    .home__field .ts-wrapper.single.focus .ts-control {
+        background: var(--bg);
+        color: var(--ink);
+        caret-color: var(--ink);
+    }
+
+    .home__field .ts-control input::placeholder {
+        color: var(--muted);
+        opacity: 1;
+    }
+
+    .ts-dropdown,
+    .home__field .ts-dropdown,
+    .home__field .ts-wrapper .ts-dropdown {
+        background: var(--surface);
+        color: var(--ink);
+        border-color: var(--line);
+    }
+
+    .home__field .ts-dropdown .option,
+    .home__field .ts-dropdown .no-results,
+    .home__field .ts-dropdown .create {
+        color: var(--ink);
+    }
+
+    .home__field .ts-dropdown .optgroup-header {
+        background: var(--surface);
+        color: var(--muted);
+        font-weight: 600;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .home__field .ts-dropdown .active,
+    .home__field .ts-dropdown .option.active,
+    .home__field .ts-dropdown .option.selected {
+        background: var(--paper);
+        color: var(--ink);
+    }
+
+    .home__submit {
+        background: var(--hot);
+
+        /* Navy on orange ≈ 5.5:1 — white on this orange fails WCAG AA (2.84:1). */
+        color: #0b1f3a;
+        border-radius: var(--radius-m);
+        font-family: var(--font-display);
+        font-weight: 700;
+        letter-spacing: 0.02em;
+    }
+
+    .home__submit:hover {
+        background: #e5551f;
+    }
+
+    .home__block h2::after {
+        content: "";
+        display: block;
+        width: 3rem;
+        height: 4px;
+        margin-top: 0.4rem;
+        background: var(--stripe);
+    }
+
+    .home__faq dt::before {
+        content: "";
+        display: inline-block;
+        width: 0.6em;
+        height: 0.6em;
+        margin-right: 0.5em;
+        background: linear-gradient(135deg, var(--primary) 50%, var(--hot) 50%);
+    }
+
+    /* --------------------------- forecast pages --------------------------- */
+
+    .forecast__head {
+        position: relative;
+    }
+
+    .forecast__head::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 50%;
+        width: 9rem;
+        height: 5px;
+        background: var(--stripe);
+        transform: translateX(-50%);
+    }
+
+    .forecast__head h1 {
+        background: none;
+        color: var(--ink);
+        font-weight: 800;
+        letter-spacing: -0.01em;
+    }
+
+    .forecast__title {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+    }
+
+    .forecast__back,
+    .forecast__directory,
+    .forecast__view-switch,
+    .spot-departments__back,
+    .spot-directory__back,
+    .legal__back {
+        display: inline-block;
+        margin: 0.75rem 0.2rem 0;
+        padding: 0.35rem 0.95rem;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .forecast__back:hover,
+    .forecast__directory:hover,
+    .forecast__view-switch:hover,
+    .spot-departments__back:hover,
+    .spot-directory__back:hover,
+    .legal__back:hover {
+        color: var(--primary);
+        border-color: var(--primary);
+        background: var(--paper);
+        text-decoration: none;
+    }
+
+    .day {
+        background: var(--surface);
+        border-color: var(--line);
+        border-radius: var(--radius-l);
+        box-shadow: var(--shadow-1);
+    }
+
+    .day:hover {
+        box-shadow: var(--shadow-2);
+    }
+
+    .day__title {
+        font-weight: 700;
+        padding-left: 0.75rem;
+        border-left: 4px solid var(--primary);
+    }
+
+    .slot:hover {
+        background: var(--paper);
+    }
+
+    .slot__when {
+        font-family: var(--font-display);
+        font-weight: 600;
+    }
+
+    .slot__temp {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1.3rem;
+    }
+
+    .slot__icon .wi {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .slot__arrow {
+        color: var(--primary);
+    }
+
+    /* ------------------------- directories & legal ------------------------ */
+
+    .spot-departments__item,
+    .spot-directory__item {
+        position: relative;
+        background: var(--surface);
+        border-radius: var(--radius-m);
+        padding-left: 2rem;
+    }
+
+    .spot-departments__item::before,
+    .spot-directory__item::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0.85rem;
+        width: 0.6rem;
+        height: 0.6rem;
+        background: linear-gradient(135deg, var(--primary) 50%, var(--hot) 50%);
+        transform: translateY(-50%);
+    }
+
+    .legal__head h1::after {
+        content: "";
+        display: block;
+        width: 3rem;
+        height: 4px;
+        margin-top: 0.5rem;
+        background: var(--stripe);
+    }
+
+    /* -------------------------------- footer ------------------------------ */
+
+    .site-footer {
+        position: relative;
+        background: var(--paper);
+        border-top: 0;
+        padding-top: 1.75rem;
+    }
+
+    .site-footer::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 4px;
+        background: var(--stripe);
+    }
+}
+
+/* Entrance: one orchestrated moment on the homepage; nothing moves for
+   reduced-motion readers, and print never matches. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes rise {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+    }
+
+    .home__title {
+        animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .home__subtitle {
+        animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s backwards;
+    }
+
+    .home__form {
+        animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s backwards;
+    }
+}
+
+/* Wind bars — the redesign's signature. Base rule keeps them off paper entirely;
+   widths come from 21 two-knot buckets (40 kn = full bar) because AMP forbids
+   inline style attributes. */
+.windbar {
+    display: none;
+}
+
+@media screen {
+    .windbar {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        height: 4px;
+        border-radius: 2px;
+        background: var(--line);
+    }
+
+    .windbar__fill {
+        position: absolute;
+        inset: 0 auto 0 0;
+        inline-size: var(--w, 0%);
+        border-radius: 2px;
+        background: linear-gradient(90deg, var(--primary), var(--hot));
+        transform-origin: left;
+    }
+
+    .windbar__gust {
+        position: absolute;
+        inset: 0 auto 0 var(--w, 0%);
+        width: 2px;
+        background: var(--hot);
+    }
+
+    /* Daily slots: bar under the wind figures, right-aligned column. */
+    .slot .windbar {
+        width: 9rem;
+        margin-top: 0.3rem;
+    }
+
+    /* Hourly rows: full-width bar as the row's second grid line. */
+    .hour .windbar {
+        grid-column: 1 / -1;
+    }
+
+    .windbar__fill--w0,
+    .windbar__gust--w0 {
+        --w: 0%;
+    }
+
+    .windbar__fill--w1,
+    .windbar__gust--w1 {
+        --w: 5%;
+    }
+
+    .windbar__fill--w2,
+    .windbar__gust--w2 {
+        --w: 10%;
+    }
+
+    .windbar__fill--w3,
+    .windbar__gust--w3 {
+        --w: 15%;
+    }
+
+    .windbar__fill--w4,
+    .windbar__gust--w4 {
+        --w: 20%;
+    }
+
+    .windbar__fill--w5,
+    .windbar__gust--w5 {
+        --w: 25%;
+    }
+
+    .windbar__fill--w6,
+    .windbar__gust--w6 {
+        --w: 30%;
+    }
+
+    .windbar__fill--w7,
+    .windbar__gust--w7 {
+        --w: 35%;
+    }
+
+    .windbar__fill--w8,
+    .windbar__gust--w8 {
+        --w: 40%;
+    }
+
+    .windbar__fill--w9,
+    .windbar__gust--w9 {
+        --w: 45%;
+    }
+
+    .windbar__fill--w10,
+    .windbar__gust--w10 {
+        --w: 50%;
+    }
+
+    .windbar__fill--w11,
+    .windbar__gust--w11 {
+        --w: 55%;
+    }
+
+    .windbar__fill--w12,
+    .windbar__gust--w12 {
+        --w: 60%;
+    }
+
+    .windbar__fill--w13,
+    .windbar__gust--w13 {
+        --w: 65%;
+    }
+
+    .windbar__fill--w14,
+    .windbar__gust--w14 {
+        --w: 70%;
+    }
+
+    .windbar__fill--w15,
+    .windbar__gust--w15 {
+        --w: 75%;
+    }
+
+    .windbar__fill--w16,
+    .windbar__gust--w16 {
+        --w: 80%;
+    }
+
+    .windbar__fill--w17,
+    .windbar__gust--w17 {
+        --w: 85%;
+    }
+
+    .windbar__fill--w18,
+    .windbar__gust--w18 {
+        --w: 90%;
+    }
+
+    .windbar__fill--w19,
+    .windbar__gust--w19 {
+        --w: 95%;
+    }
+
+    .windbar__fill--w20,
+    .windbar__gust--w20 {
+        --w: 100%;
+    }
+}
+
+/* Bars draw themselves in, staggered top to bottom; gust ticks fade in after. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes windbar-draw {
+        from {
+            transform: scaleX(0);
+        }
+    }
+
+    @keyframes windbar-tick {
+        from {
+            opacity: 0;
+        }
+    }
+
+    .windbar__fill {
+        animation: windbar-draw 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .windbar__gust {
+        animation: windbar-tick 0.3s ease 0.55s backwards;
+    }
+
+    .slot:nth-child(1) .windbar__fill,
+    .hour:nth-child(1) .windbar__fill {
+        animation-delay: 0.0s;
+    }
+
+    .slot:nth-child(2) .windbar__fill,
+    .hour:nth-child(2) .windbar__fill {
+        animation-delay: 0.04s;
+    }
+
+    .slot:nth-child(3) .windbar__fill,
+    .hour:nth-child(3) .windbar__fill {
+        animation-delay: 0.08s;
+    }
+
+    .slot:nth-child(4) .windbar__fill,
+    .hour:nth-child(4) .windbar__fill {
+        animation-delay: 0.12s;
+    }
+
+    .slot:nth-child(5) .windbar__fill,
+    .hour:nth-child(5) .windbar__fill {
+        animation-delay: 0.16s;
+    }
+
+    .hour:nth-child(6) .windbar__fill {
+        animation-delay: 0.2s;
+    }
+
+    .hour:nth-child(7) .windbar__fill {
+        animation-delay: 0.24s;
+    }
+
+    .hour:nth-child(8) .windbar__fill {
+        animation-delay: 0.28s;
+    }
+
+    .hour:nth-child(9) .windbar__fill {
+        animation-delay: 0.32s;
+    }
+
+    .hour:nth-child(10) .windbar__fill {
+        animation-delay: 0.36s;
+    }
+
+    .hour:nth-child(11) .windbar__fill {
+        animation-delay: 0.4s;
+    }
+
+    .hour:nth-child(12) .windbar__fill {
+        animation-delay: 0.44s;
+    }
+
+    .hour:nth-child(13) .windbar__fill {
+        animation-delay: 0.48s;
+    }
+
+    .hour:nth-child(14) .windbar__fill {
+        animation-delay: 0.52s;
+    }
+
+    .hour:nth-child(15) .windbar__fill {
+        animation-delay: 0.56s;
+    }
+}
+
+/* Skip link: visually hidden (everywhere, including print) until keyboard-focused. */
+.skip-link {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media screen {
+    .skip-link:focus {
+        top: 0.5rem;
+        left: 0.5rem;
+        z-index: 100;
+        width: auto;
+        height: auto;
+        padding: 0.6rem 1rem;
+        margin: 0;
+        clip-path: none;
+        background: var(--surface);
+        color: var(--primary);
+        font-family: var(--font-display);
+        font-weight: 700;
+        border: 2px solid var(--primary);
+        border-radius: var(--radius-m);
+        box-shadow: var(--shadow-2);
+    }
+
+    /* One visible, branded focus indicator everywhere (keyboard users only). */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    .home__field .ts-control:focus-within {
+        outline: 3px solid var(--primary);
+        outline-offset: 2px;
+    }
+
+    /* ≥ 24px hit areas (WCAG 2.5.8) without moving the visual layout. */
+    .spot-departments__link,
+    .spot-directory__link {
+        display: inline-block;
+        padding: 0.5rem 0;
+        margin: -0.5rem 0;
     }
 }

@@ -33,7 +33,9 @@
         <link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
         <link rel="manifest" href="/manifest.webmanifest">
-        <meta name="theme-color" content="#2b6cb0">
+        <meta name="theme-color" content="#1d4ed8">
+        <link rel="preload" href="{{ asset('fonts/outfit-latin-var.woff2') }}" as="font" type="font/woff2" crossorigin>
+        <style>{{ include('partials/_font_face.html.twig') }}</style>
         {% block stylesheets %}
         {% endblock %}
 
@@ -52,6 +54,14 @@
         <script src="//consent.giarel.li/api.js" defer></script>
     </head>
     <body>
+        <a class="skip-link" href="#main">{{ 'a11y.skip_to_content'|trans }}</a>
+        <header class="site-header">
+            <a class="site-header__brand" href="{{ path('homepage') }}">{{ 'seo.site_name'|trans }}</a>
+            <nav class="site-header__nav">
+                <a href="{{ path('spot_departments') }}">{{ 'homepage.browse_departments'|trans }}</a>
+                <a href="{{ path('legal') }}">{{ 'legal.title'|trans }}</a>
+            </nav>
+        </header>
         {% block body %}{% endblock %}
         <footer class="site-footer">
             <p>
