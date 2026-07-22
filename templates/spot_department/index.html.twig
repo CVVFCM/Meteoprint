@@ -12,15 +12,25 @@
             <a class="spot-directory__back" href="{{ path('homepage') }}">{{ 'spot_directory.back'|trans }}</a>
         </header>
 
-        <ul class="spot-directory__list">
-            {% for spot in spots %}
-                <li class="spot-directory__item">
-                    <a class="spot-directory__link" href="{{ path('forecast_spot', {slug: spot.slug}) }}">{{ spot.name }}</a>
-                    {% if spot.postcode %}
-                        <span class="spot-directory__postcode">{{ spot.postcode }}</span>
-                    {% endif %}
-                </li>
-            {% endfor %}
-        </ul>
+        {% for section in [
+            {title: 'spot_directory.section_clubs', spots: clubs},
+            {title: 'spot_directory.section_cities', spots: cities},
+        ] %}
+            {% if section.spots is not empty %}
+                <section class="spot-directory__section">
+                    <h2 class="spot-directory__section-title">{{ section.title|trans }}</h2>
+                    <ul class="spot-directory__list">
+                        {% for spot in section.spots %}
+                            <li class="spot-directory__item">
+                                <a class="spot-directory__link" href="{{ path('forecast_spot', {slug: spot.slug}) }}">{{ spot.name }}</a>
+                                {% if spot.postcode %}
+                                    <span class="spot-directory__postcode">{{ spot.postcode }}</span>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            {% endif %}
+        {% endfor %}
     </main>
 {% endblock %}

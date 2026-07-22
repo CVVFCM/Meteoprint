@@ -10,6 +10,7 @@ namespace App\Entity;
 enum SpotType: string
 {
     case FFV_CLUB = 'ffv_club';
+    case CITY = 'city';
 
     public function label(): string
     {

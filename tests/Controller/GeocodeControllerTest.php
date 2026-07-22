@@ -60,6 +60,34 @@ final class GeocodeControllerTest extends WebTestCase
         ], $data['results']['optgroups']);
     }
 
+    public function testCitiesGetTheirOwnGroupBetweenClubsAndPlaces(): void
+    {
+        $client = static::createClient();
+        $this->clearSpots();
+
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $em->persist(Spot::create('Paris Nautique', 'paris-nautique', new Geo(48.85, 2.35), SpotType::FFV_CLUB, postcode: '75004'));
+        $em->persist(Spot::create('Paris', 'paris-75001', new Geo(48.86, 2.35), SpotType::CITY, postcode: '75001', inseeCode: '75056'));
+        $em->flush();
+
+        $this->stubGeocoder();
+        $client->request('GET', '/geocode', ['query' => 'Paris']);
+
+        $data = $this->decode($client->getResponse()->getContent());
+
+        self::assertSame([
+            ['value' => 'spot:paris-nautique', 'text' => 'Paris Nautique', 'group_by' => ['Clubs FFVoile']],
+            // City options carry the postcode: homonym communes are common.
+            ['value' => 'spot:paris-75001', 'text' => 'Paris (75001)', 'group_by' => ['Villes']],
+            ['value' => '48.86,2.35', 'text' => 'Paris, Île-de-France, France', 'group_by' => ['Lieux']],
+        ], $data['results']['options']);
+        self::assertSame([
+            ['value' => 'Clubs FFVoile', 'label' => 'Clubs FFVoile'],
+            ['value' => 'Villes', 'label' => 'Villes'],
+            ['value' => 'Lieux', 'label' => 'Lieux'],
+        ], $data['results']['optgroups']);
+    }
+
     public function testShortQueryReturnsEmptyGroups(): void
     {
         $client = static::createClient();

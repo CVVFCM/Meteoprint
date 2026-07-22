@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Entity\SpotType;
 use App\Geocoding\LocationLabel;
 use App\PlaceSearch\PlaceSelection;
 use App\Repository\SpotRepository;
@@ -20,13 +21,14 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  *
  * Returns the grouped shape UX Autocomplete expects:
  * `{ "results": { "options": [ { value, text, group_by } ], "optgroups": [ { value, label } ] } }`.
- * Saved spots are listed first, then geocoded places. `value` is either a `spot:{slug}` token
- * for saved spots or a `"latitude,longitude"` pair for plain geocoded places.
+ * Saved spots are listed first (clubs, then cities), then geocoded places. `value` is either
+ * a `spot:{slug}` token for saved spots or a `"latitude,longitude"` pair for geocoded places.
  */
 final readonly class GeocodeController
 {
     private const int MIN_QUERY_LENGTH = 2;
     private const int MAX_RESULTS = 8;
+    private const int SPOT_LIMIT = 3;
 
     /**
      * AROME HD coverage area — geocoding is constrained to these countries.
@@ -54,23 +56,28 @@ final readonly class GeocodeController
         // Group keys are the (translated) labels, and optgroups use value === label, exactly like
         // Symfony UX Autocomplete's own EntityAutocomplete output — TomSelect groups options by
         // matching their `group_by` against the optgroup `value`.
-        $spotsLabel = $this->translator->trans('homepage.search.group.spots');
+        $clubsLabel = $this->translator->trans('homepage.search.group.spots');
+        $citiesLabel = $this->translator->trans('homepage.search.group.cities');
         $placesLabel = $this->translator->trans('homepage.search.group.places');
 
-        $spotOptions = $this->spotOptions($query, $spotsLabel);
-        $placeOptions = $this->placeOptions($query, $request->getLocale(), $placesLabel);
+        $clubOptions = $this->spotOptions($query, SpotType::FFV_CLUB, $clubsLabel);
+        $cityOptions = $this->spotOptions($query, SpotType::CITY, $citiesLabel);
+        $placeOptions = \array_slice(
+            $this->placeOptions($query, $request->getLocale(), $placesLabel),
+            0,
+            max(0, self::MAX_RESULTS - \count($clubOptions) - \count($cityOptions)),
+        );
 
         $optgroups = [];
-        if ([] !== $spotOptions) {
-            $optgroups[] = ['value' => $spotsLabel, 'label' => $spotsLabel];
-        }
-        if ([] !== $placeOptions) {
-            $optgroups[] = ['value' => $placesLabel, 'label' => $placesLabel];
+        foreach ([[$clubOptions, $clubsLabel], [$cityOptions, $citiesLabel], [$placeOptions, $placesLabel]] as [$options, $label]) {
+            if ([] !== $options) {
+                $optgroups[] = ['value' => $label, 'label' => $label];
+            }
         }
 
         return new JsonResponse([
             'results' => [
-                'options' => array_merge($spotOptions, $placeOptions),
+                'options' => array_merge($clubOptions, $cityOptions, $placeOptions),
                 'optgroups' => $optgroups,
             ],
         ]);
@@ -79,13 +86,19 @@ final readonly class GeocodeController
     /**
      * @return list<array{value: string, text: string, group_by: list<string>}>
      */
-    private function spotOptions(string $query, string $group): array
+    private function spotOptions(string $query, SpotType $type, string $group): array
     {
         $options = [];
-        foreach ($this->spots->search($query) as $spot) {
+        foreach ($this->spots->search($query, self::SPOT_LIMIT, $type) as $spot) {
+            // Cities carry their postcode: homonym communes are common and the postcode
+            // is what disambiguates them (it is also part of the slug/URL).
+            $text = SpotType::CITY === $type && null !== $spot->postcode
+                ? \sprintf('%s (%s)', $spot->name, $spot->postcode)
+                : $spot->name;
+
             $options[] = [
                 'value' => PlaceSelection::forSpot($spot->slug),
-                'text' => $spot->name,
+                'text' => $text,
                 'group_by' => [$group],
             ];
         }

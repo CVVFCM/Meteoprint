@@ -23,6 +23,7 @@ a **highly readable, printable summary** of today's and tomorrow's weather.
 Bridge pattern for third-party integrations. Each external service lives under `src/Bridge/`:
 
 - **`src/Bridge/Ffvoile/`** — French Sailing Federation integration
+- **`src/Bridge/GeoGouv/`** — French communes import (geo.api.gouv.fr)
 - **`src/Bridge/OpenMeteo/`** — Weather data integration
 
 **Layer separation:**
@@ -216,6 +217,22 @@ Shared invariants (both pipelines):
   needs ≥ (0,4,0) specificity (e.g. `.home__field .ts-wrapper.single .ts-control`), never
   `!important` (AMP). Don't put `overflow: hidden` on `.home__hero` — it clips the
   autocomplete dropdown (the flag triangle is a hero background layer for that reason).
+
+## Spots: clubs & cities
+
+- `Spot` covers both FFVoile clubs (`SpotType::FFV_CLUB`, identity `ffvClubId`) and French
+  cities (`SpotType::CITY`, identity `insee_code`). Imports are manual, idempotent console
+  commands: `app:ffvoile:fetch-clubs` and `app:cities:import` (geo.api.gouv.fr, population
+  floor `--min-population` default 1000, `--dept` to restrict). City slugs are deterministic
+  `name-postcode` (`sainte-colombe-69580`, SlugGenerator suffixes on residual collision);
+  slug uniqueness is global across types.
+- Department pages list clubs and cities in separate type-filtered sections; the geocode
+  autocomplete serves three optgroups (clubs / cities / geocoded places).
+- **BE/LU cities are not supported yet**: geo.api.gouv.fr is France-only,
+  `Spot::normalizePostcode()` rejects 4-digit postcodes, and the department model is
+  French. A future import needs its own bridge + a country-scoped identity.
+- Corsica limitation (pre-existing): department is derived from the postcode prefix, so
+  `20xxx` groups under "20", never `2A`/`2B`.
 
 ## Print CSS gotchas
 

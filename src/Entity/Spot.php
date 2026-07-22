@@ -18,6 +18,7 @@ use Symfony\Component\Uid\Uuid;
 
 #[Entity(repositoryClass: SpotRepository::class)]
 #[UniqueConstraint(name: 'spot_ffv_club_lookup', fields: ['ffvClubId'])]
+#[UniqueConstraint(name: 'spot_insee_code_lookup', fields: ['inseeCode'])]
 class Spot
 {
     #[Id]
@@ -43,6 +44,13 @@ class Spot
     #[Column(length: 5, nullable: true)]
     public private(set) ?string $postcode = null;
 
+    /**
+     * INSEE commune code — the stable upsert key for {@see SpotType::CITY} spots
+     * (mirrors what {@see $ffvClubId} is for clubs). Never updated after creation.
+     */
+    #[Column(length: 5, nullable: true)]
+    public private(set) ?string $inseeCode = null;
+
     private function __construct(
         string $name,
         string $slug,
@@ -50,6 +58,7 @@ class Spot
         SpotType $type,
         ?FFVClubId $ffvClubId = null,
         ?string $postcode = null,
+        ?string $inseeCode = null,
     ) {
         $this->id = Uuid::v7();
         $this->name = $name;
@@ -58,6 +67,7 @@ class Spot
         $this->type = $type;
         $this->ffvClubId = $ffvClubId;
         $this->postcode = self::normalizePostcode($postcode);
+        $this->inseeCode = $inseeCode;
     }
 
     public static function create(
@@ -67,8 +77,9 @@ class Spot
         SpotType $type,
         ?FFVClubId $ffvClubId = null,
         ?string $postcode = null,
+        ?string $inseeCode = null,
     ): self {
-        return new self($name, $slug, $position, $type, $ffvClubId, $postcode);
+        return new self($name, $slug, $position, $type, $ffvClubId, $postcode, $inseeCode);
     }
 
     public function update(string $name, Geo $position, ?string $slug = null, ?string $postcode = null): void
