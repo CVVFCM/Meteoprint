@@ -88,6 +88,8 @@ final class ForecastControllerTest extends WebTestCase
         );
         self::assertContains('Plutot degage', $weatherLabels);
         self::assertContains('Pluie moderee', $weatherLabels);
+        // The daily page must never reference the hourly portrait print stylesheet.
+        self::assertCount(0, $crawler->filter('link[rel="stylesheet"][href*="forecast-hours"]'));
         self::assertCount(0, $hub->updates);
 
         $transport = static::getContainer()->get('messenger.transport.async');

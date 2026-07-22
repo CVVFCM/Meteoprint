@@ -225,6 +225,12 @@ Shared invariants (both pipelines):
   output by overriding `{% block javascripts %}` with `{{ parent() }}` + `<link>` —
   putting it in `{% block stylesheets %}` silently loses the `@page` cascade (that block
   renders *before* `app.css`).
+- **Page-scoped stylesheets MUST carry `data-turbo-track="dynamic"`**: Turbo Drive merges
+  `<head>` across visits, so an untracked page-specific `<link>` stays loaded on every page
+  navigated to afterwards — this leaked the hourly portrait `@page` onto the two-day
+  bulletin. Guarded by `tests/e2e/print-orientation.spec.ts` (Chromium `page.pdf()`
+  MediaBox checks, incl. after Turbo navigation) and link-presence assertions in the
+  forecast controller tests.
 - AMP inlines all CSS in the single `<style amp-custom>`: `amp_inline_styles(...paths)`
   (variadic, `src/Twig/AmpExtension.php`) concatenates `app.css` + extras; override
   `{% block amp_custom_styles %}` (in `templates/amp/base.html.twig`) to add a sheet.

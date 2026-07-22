@@ -24,8 +24,11 @@
 {% block javascripts %}
     {{ parent() }}
     {# Loaded after app.css (emitted by the importmap above) so its @page a4 portrait rule
-       wins the cascade on this page only; every other page keeps the landscape sheet. #}
-    <link rel="stylesheet" href="{{ asset('styles/forecast-hours.css') }}">
+       wins the cascade on this page only; every other page keeps the landscape sheet.
+       data-turbo-track="dynamic" is REQUIRED: Turbo Drive merges <head> across visits,
+       so without it this sheet (and its portrait rule) would leak onto every page
+       navigated to afterwards — turning the two-day bulletin's print portrait. #}
+    <link rel="stylesheet" href="{{ asset('styles/forecast-hours.css') }}" data-turbo-track="dynamic">
 {% endblock %}
 
 {% block body %}

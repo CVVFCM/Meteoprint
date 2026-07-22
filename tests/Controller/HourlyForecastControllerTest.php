@@ -81,6 +81,11 @@ final class HourlyForecastControllerTest extends WebTestCase
         self::assertGreaterThan(0, $client->getResponse()->getMaxAge());
         self::assertCount(0, $crawler->filter('.day__loading'));
         self::assertCount(15, $crawler->filter('.hour'));
+        // The portrait print stylesheet must be Turbo-tracked as dynamic, or Turbo Drive
+        // keeps it in <head> after in-app navigation and the daily page prints portrait.
+        $hoursStylesheet = $crawler->filter('link[rel="stylesheet"][href*="forecast-hours"]');
+        self::assertCount(1, $hoursStylesheet);
+        self::assertSame('dynamic', $hoursStylesheet->attr('data-turbo-track'));
         $times = array_map(
             static fn (string $text): string => trim($text),
             $crawler->filter('.hour__when')->each(static fn ($node): string => $node->text()),
