@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Entity\SpotType;
 use App\Repository\SpotRepository;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -36,8 +37,9 @@ final readonly class SpotDepartmentController
     )]
     public function __invoke(string $department, bool $amp = false): Response
     {
-        $spots = $this->spots->findByDepartmentCode($department);
-        if ([] === $spots) {
+        $clubs = $this->spots->findByDepartmentCode($department, SpotType::FFV_CLUB);
+        $cities = $this->spots->findByDepartmentCode($department, SpotType::CITY);
+        if ([] === $clubs && [] === $cities) {
             throw new NotFoundHttpException();
         }
 
@@ -45,7 +47,8 @@ final readonly class SpotDepartmentController
 
         return new Response($this->twig->render($template, [
             'department' => $department,
-            'spots' => $spots,
+            'clubs' => $clubs,
+            'cities' => $cities,
             'amphtml' => $amp ? null : $this->urlGenerator->generate('spot_department_amp', ['department' => $department], UrlGeneratorInterface::ABSOLUTE_URL),
         ]));
     }

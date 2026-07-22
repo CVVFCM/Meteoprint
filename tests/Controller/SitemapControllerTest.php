@@ -20,6 +20,7 @@ final class SitemapControllerTest extends WebTestCase
         $em->createQuery('DELETE FROM '.Spot::class)->execute();
         $em->persist(Spot::create('Bairon Nautic Club', 'bairon-nautic-club', new Geo(49.60, 4.70), SpotType::FFV_CLUB, postcode: '08380'));
         $em->persist(Spot::create('CNHS', 'cnhs', new Geo(48.85, 2.35), SpotType::FFV_CLUB, postcode: '75004'));
+        $em->persist(Spot::create('Charleville-Mézières', 'charleville-mezieres-08000', new Geo(49.77, 4.72), SpotType::CITY, postcode: '08000', inseeCode: '08105'));
         $em->flush();
 
         $client->request('GET', '/sitemap.xml');
@@ -37,6 +38,9 @@ final class SitemapControllerTest extends WebTestCase
         self::assertStringContainsString('<loc>http://localhost/forecast/bairon-nautic-club</loc>', $content);
         self::assertStringContainsString('<loc>http://localhost/forecast/cnhs/hours</loc>', $content);
         self::assertStringContainsString('<loc>http://localhost/forecast/bairon-nautic-club/hours</loc>', $content);
+        // Imported cities are spots too — both their URL variants are listed.
+        self::assertStringContainsString('<loc>http://localhost/forecast/charleville-mezieres-08000</loc>', $content);
+        self::assertStringContainsString('<loc>http://localhost/forecast/charleville-mezieres-08000/hours</loc>', $content);
         self::assertStringContainsString('<loc>http://localhost/spots/departement/08</loc>', $content);
         self::assertStringContainsString('<loc>http://localhost/spots/departement/75</loc>', $content);
         self::assertStringNotContainsString('/forecast/48.85/2.35', $content);

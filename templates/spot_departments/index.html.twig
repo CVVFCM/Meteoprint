@@ -16,7 +16,15 @@
             {% for department in departments %}
                 <li class="spot-departments__item">
                     <a class="spot-departments__link" href="{{ path('spot_department', {department: department.code}) }}">{{ 'spot_departments.department_label'|trans({'%code%': department.code, '%name%': department.name}) }}</a>
-                    <span class="spot-departments__count">{{ 'spot_departments.spot_count'|trans({'%count%': department.count}) }}</span>
+                    <span class="spot-departments__count">
+                        {%- if department.clubs > 0 -%}
+                            {{ 'spot_departments.club_count'|trans({'%count%': department.clubs}) }}
+                        {%- endif -%}
+                        {%- if department.clubs > 0 and department.cities > 0 %} · {% endif -%}
+                        {%- if department.cities > 0 -%}
+                            {{ 'spot_departments.city_count'|trans({'%count%': department.cities}) }}
+                        {%- endif -%}
+                    </span>
                 </li>
             {% endfor %}
         </ul>

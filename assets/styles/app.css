@@ -1522,3 +1522,19 @@ body {
         margin: -0.5rem 0;
     }
 }
+
+/* Department directory: clubs and cities live in separate sections. Screen-scoped
+   like every other regatta-theme rule; print output stays untouched. */
+@media screen {
+    .spot-directory__section + .spot-directory__section {
+        margin-top: 2rem;
+    }
+
+    .spot-directory__section-title {
+        margin: 0 0 0.75rem;
+        font-size: 1.2rem;
+        font-weight: 700;
+        padding-left: 0.6rem;
+        border-left: 4px solid var(--primary);
+    }
+}

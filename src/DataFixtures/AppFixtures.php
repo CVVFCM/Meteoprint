@@ -18,6 +18,10 @@ final class AppFixtures extends Fixture
         $cvvfcm = Spot::create('CVVFCM', 'cvvfcm', new Geo(49.87, 4.6), SpotType::FFV_CLUB, new FFVClubId('08002'), '08500');
         $manager->persist($cvvfcm);
 
+        // Same department as the club: the department 08 page shows both sections.
+        $charleville = Spot::create('Charleville-Mézières', 'charleville-mezieres-08000', new Geo(49.7735, 4.7196), SpotType::CITY, null, '08000', inseeCode: '08105');
+        $manager->persist($charleville);
+
         $manager->flush();
     }
 }

@@ -45,4 +45,53 @@ final class SpotRepositoryTest extends KernelTestCase
         );
         self::assertSame(['08', '971'], $repository->findAllDepartmentCodes());
     }
+
+    public function testTypeAwareQueriesAndInseeIndex(): void
+    {
+        self::bootKernel();
+        $container = static::getContainer();
+        $em = $container->get(EntityManagerInterface::class);
+        $em->createQuery('DELETE FROM '.Spot::class)->execute();
+
+        $repository = $container->get(SpotRepository::class);
+        $repository->save(Spot::create('CVVFCM', 'cvvfcm', new Geo(49.87, 4.60), SpotType::FFV_CLUB, postcode: '08170'));
+        $repository->save(Spot::create('Charleville-Mézières', 'charleville-mezieres-08000', new Geo(49.77, 4.72), SpotType::CITY, postcode: '08000', inseeCode: '08105'));
+        $repository->save(Spot::create('Sainte-Colombe', 'sainte-colombe-69580', new Geo(45.88, 4.82), SpotType::CITY, postcode: '69580', inseeCode: '69190'));
+
+        // Type-filtered department listing.
+        self::assertSame(
+            ['CVVFCM'],
+            array_map(static fn (Spot $s): string => $s->name, $repository->findByDepartmentCode('08', SpotType::FFV_CLUB)),
+        );
+        self::assertSame(
+            ['Charleville-Mézières'],
+            array_map(static fn (Spot $s): string => $s->name, $repository->findByDepartmentCode('08', SpotType::CITY)),
+        );
+
+        // Type-filtered search.
+        self::assertSame(
+            ['Charleville-Mézières'],
+            array_map(static fn (Spot $s): string => $s->name, $repository->search('charle', type: SpotType::CITY)),
+        );
+        self::assertSame([], $repository->search('charle', type: SpotType::FFV_CLUB));
+
+        // Per-type department counts.
+        self::assertSame(
+            [
+                ['code' => '08', 'name' => 'Ardennes', 'clubs' => 1, 'cities' => 1],
+                ['code' => '69', 'name' => 'Rhône', 'clubs' => 0, 'cities' => 1],
+            ],
+            $repository->findAllDepartmentCodesWithCount(),
+        );
+
+        // INSEE-keyed preload used by the import command (PHP casts the all-numeric
+        // key to int; string lookups still hit thanks to key coercion).
+        $indexed = $repository->findAllCitiesIndexedByInseeCode();
+        self::assertSame(['08105', '69190'], array_map(strval(...), array_keys($indexed)));
+        self::assertArrayHasKey('08105', $indexed);
+        // All-numeric INSEE codes end up as int keys (PHP array key canonicalization).
+        self::assertArrayHasKey(69190, $indexed);
+        self::assertSame('Charleville-Mézières', $indexed['08105']->name);
+        self::assertSame('Sainte-Colombe', $indexed[69190]->name);
+    }
 }

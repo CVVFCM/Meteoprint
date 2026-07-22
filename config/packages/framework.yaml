@@ -19,6 +19,13 @@ framework:
                     Referer: 'https://carto.ffvoile.fr/carte/'
                 retry_failed:
                     max_retries: 2
+            geo_gouv.client:
+                base_uri: 'https://geo.api.gouv.fr'
+                headers:
+                    Accept: 'application/json'
+                    User-Agent: 'meteoprint city importer (+https://github.com/yohang/meteoprint)'
+                retry_failed:
+                    max_retries: 2
 
     #esi: true
     #fragments: true

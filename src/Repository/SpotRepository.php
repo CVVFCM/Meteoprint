@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\Spot;
+use App\Entity\SpotType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -63,34 +64,44 @@ final class SpotRepository extends ServiceEntityRepository
     }
 
     /**
-     * @return list<array{code: string, count: int, name: string}>
+     * @return list<array{code: string, name: string, clubs: int, cities: int}>
      */
     public function findAllDepartmentCodesWithCount(): array
     {
-        /** @var list<array{postcode: ?string}> $rows */
+        /** @var list<array{postcode: ?string, type: SpotType}> $rows */
         $rows = $this->createQueryBuilder('s')
-            ->select('s.postcode AS postcode')
+            ->select('s.postcode AS postcode', 's.type AS type')
             ->andWhere('s.postcode IS NOT NULL')
             ->orderBy('s.postcode', 'ASC')
             ->getQuery()
             ->getArrayResult();
 
-        /** @var array<string, int> $departmentCounts */
+        // PHP silently casts numeric-string array keys ("69") to int — keep codes as
+        // strings all the way to the result rows.
+        /** @var array<string|int, array{clubs: int, cities: int}> $departmentCounts */
         $departmentCounts = [];
-        foreach ($rows as ['postcode' => $postcode]) {
+        foreach ($rows as ['postcode' => $postcode, 'type' => $type]) {
             $code = Spot::departmentCodeFromPostcode($postcode);
-            if (null !== $code) {
-                $departmentCounts[$code] = ($departmentCounts[$code] ?? 0) + 1;
+            if (null === $code) {
+                continue;
+            }
+
+            $departmentCounts[$code] ??= ['clubs' => 0, 'cities' => 0];
+            if (SpotType::CITY === $type) {
+                ++$departmentCounts[$code]['cities'];
+            } else {
+                ++$departmentCounts[$code]['clubs'];
             }
         }
 
-        /** @var list<array{code: string, count: int, name: string}> $result */
+        /** @var list<array{code: string, name: string, clubs: int, cities: int}> $result */
         $result = [];
-        foreach ($departmentCounts as $code => $count) {
+        foreach ($departmentCounts as $code => $counts) {
             $result[] = [
-                'code' => $code,
-                'count' => $count,
+                'code' => (string) $code,
                 'name' => $this->getDepartmentName($code),
+                'clubs' => $counts['clubs'],
+                'cities' => $counts['cities'],
             ];
         }
 
@@ -217,15 +228,19 @@ final class SpotRepository extends ServiceEntityRepository
     /**
      * @return list<Spot>
      */
-    public function findByDepartmentCode(string $departmentCode): array
+    public function findByDepartmentCode(string $departmentCode, ?SpotType $type = null): array
     {
-        /** @var list<Spot> $result */
-        $result = $this->createQueryBuilder('s')
+        $qb = $this->createQueryBuilder('s')
             ->andWhere('s.postcode LIKE :prefix')
             ->setParameter('prefix', $departmentCode.'%')
-            ->orderBy('s.name', 'ASC')
-            ->getQuery()
-            ->getResult();
+            ->orderBy('s.name', 'ASC');
+
+        if (null !== $type) {
+            $qb->andWhere('s.type = :type')->setParameter('type', $type);
+        }
+
+        /** @var list<Spot> $result */
+        $result = $qb->getQuery()->getResult();
 
         return $result;
     }
@@ -235,18 +250,49 @@ final class SpotRepository extends ServiceEntityRepository
      *
      * @return list<Spot>
      */
-    public function search(string $query, int $limit = 5): array
+    public function search(string $query, int $limit = 5, ?SpotType $type = null): array
     {
-        /** @var list<Spot> $result */
-        $result = $this->createQueryBuilder('s')
+        $qb = $this->createQueryBuilder('s')
             ->where('LOWER(s.name) LIKE LOWER(:q)')
             ->setParameter('q', '%'.$query.'%')
             ->orderBy('s.name', 'ASC')
-            ->setMaxResults($limit)
+            ->setMaxResults($limit);
+
+        if (null !== $type) {
+            $qb->andWhere('s.type = :type')->setParameter('type', $type);
+        }
+
+        /** @var list<Spot> $result */
+        $result = $qb->getQuery()->getResult();
+
+        return $result;
+    }
+
+    /**
+     * All city spots keyed by INSEE code — the import command's upsert preload.
+     * (PHP canonicalizes numeric-string array keys to int, hence the key type.).
+     *
+     * @return array<string|int, Spot>
+     */
+    public function findAllCitiesIndexedByInseeCode(): array
+    {
+        /** @var list<Spot> $rows */
+        $rows = $this->createQueryBuilder('s')
+            ->andWhere('s.type = :type')
+            ->andWhere('s.inseeCode IS NOT NULL')
+            ->setParameter('type', SpotType::CITY)
             ->getQuery()
             ->getResult();
 
-        return $result;
+        /** @var array<string, Spot> $indexed */
+        $indexed = [];
+        foreach ($rows as $spot) {
+            if (null !== $spot->inseeCode) {
+                $indexed[$spot->inseeCode] = $spot;
+            }
+        }
+
+        return $indexed;
     }
 
     public function save(Spot $spot, bool $flush = true): void
