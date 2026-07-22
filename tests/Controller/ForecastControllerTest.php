@@ -44,6 +44,8 @@ final class ForecastControllerTest extends WebTestCase
         self::assertSame('noindex,follow', (string) $crawler->filter('meta[name="robots"]')->attr('content'));
         self::assertCount(0, $crawler->filter('link[rel="canonical"]'));
         self::assertCount(0, $crawler->filter('meta[property="og:url"]'));
+        // Coordinate pages have no saved spot — nothing to star.
+        self::assertCount(0, $crawler->filter('.forecast__favorite'));
         self::assertCount(1, $hub->updates);
         self::assertSame(['forecast/48.85/2.35'], $hub->updates[0]->getTopics());
         self::assertSame('forecast.cursor', $hub->updates[0]->getType());
@@ -134,6 +136,10 @@ final class ForecastControllerTest extends WebTestCase
         self::assertStringContainsString('CNHS', (string) $crawler->filter('meta[property="og:title"]')->attr('content'));
         self::assertStringContainsString('Meteoprint', (string) $crawler->filter('meta[property="og:title"]')->attr('content'));
         self::assertSame('/spots/departement/75', (string) $crawler->filter('.forecast__directory')->attr('href'));
+        // Star button: identical for every visitor (page is shared-cached) — never pre-pressed.
+        $star = $crawler->filter('.forecast__favorite');
+        self::assertCount(1, $star);
+        self::assertSame('false', $star->attr('aria-pressed'));
         self::assertCount(0, $crawler->filter('.day__loading'));
         $weatherLabels = array_map(
             $this->normalizeText(...),

@@ -25,12 +25,16 @@ final class SpotRepository extends ServiceEntityRepository
     }
 
     /**
+     * All publicly listable spots (sitemap): custom visitor-created spots are excluded.
+     *
      * @return list<Spot>
      */
     public function findAllOrderedBySlug(): array
     {
         /** @var list<Spot> $result */
         $result = $this->createQueryBuilder('s')
+            ->andWhere('s.type != :custom')
+            ->setParameter('custom', SpotType::CUSTOM)
             ->orderBy('s.slug', 'ASC')
             ->getQuery()
             ->getResult();
@@ -246,7 +250,8 @@ final class SpotRepository extends ServiceEntityRepository
     }
 
     /**
-     * Case-insensitive "contains" search on the spot name.
+     * Case-insensitive "contains" search on the spot name. Custom visitor-created
+     * spots are never searchable (private to their creator).
      *
      * @return list<Spot>
      */
@@ -254,6 +259,8 @@ final class SpotRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('s')
             ->where('LOWER(s.name) LIKE LOWER(:q)')
+            ->andWhere('s.type != :custom')
+            ->setParameter('custom', SpotType::CUSTOM)
             ->setParameter('q', '%'.$query.'%')
             ->orderBy('s.name', 'ASC')
             ->setMaxResults($limit);

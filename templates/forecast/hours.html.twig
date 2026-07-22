@@ -19,7 +19,7 @@
         {{ absolute_url(path('forecast_spot_hours', {slug: spot.slug})) }}
     {% endif %}
 {% endblock %}
-{% block meta_robots %}{% if spot is not null %}index,follow{% else %}noindex,follow{% endif %}{% endblock %}
+{% block meta_robots %}{% if spot is not null and not spot.isCustom %}index,follow{% else %}noindex,follow{% endif %}{% endblock %}
 
 {% block javascripts %}
     {{ parent() }}
@@ -60,6 +60,19 @@
                 <a class="forecast__view-switch" href="{{ path('forecast_spot', {slug: spot.slug}) }}">{{ 'forecast.hours.daily_link'|trans }}</a>
             {% else %}
                 <a class="forecast__view-switch" href="{{ path('forecast', {latitude: position.latitude, longitude: position.longitude}) }}">{{ 'forecast.hours.daily_link'|trans }}</a>
+            {% endif %}
+            {% if spot is not null %}
+                {# Rendered identically for every visitor (this page is shared-cached);
+                   the pressed state is hydrated client-side from localStorage. #}
+                <button type="button" class="forecast__favorite"
+                        data-controller="favorite-button"
+                        data-action="favorite-button#toggle"
+                        data-favorite-button-slug-value="{{ spot.slug }}"
+                        data-favorite-button-label-add-value="{{ 'forecast.favorite.add'|trans }}"
+                        data-favorite-button-label-remove-value="{{ 'forecast.favorite.remove'|trans }}"
+                        aria-pressed="false" aria-label="{{ 'forecast.favorite.add'|trans }}">
+                    <svg class="forecast__favorite-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>
+                </button>
             {% endif %}
             <a class="forecast__back" href="{{ path('homepage') }}">{{ 'forecast.back'|trans }}</a>
         </header>

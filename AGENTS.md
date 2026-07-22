@@ -234,6 +234,29 @@ Shared invariants (both pipelines):
 - Corsica limitation (pre-existing): department is derived from the postcode prefix, so
   `20xxx` groups under "20", never `2A`/`2B`.
 
+## Favorites & custom spots (anonymous, no accounts)
+
+- Identity = browser-generated UUID in localStorage (`assets/visitor.js`, key
+  `meteoprint.visitor`); favorites persist server-side in the `favorite` table keyed by
+  it (unique `(visitor_id, spot_id)`, FK cascade). Custom spots are `SpotType::CUSTOM`
+  `Spot` rows owning a `created_by` uuid — private: excluded from sitemap/search
+  (repository-level `type != CUSTOM`), postcode NULL keeps them off department pages,
+  forecast pages render `noindex`.
+- **Never server-render per-visitor markup**: forecast pages are Souin shared-cached and
+  sw.js caches navigations. The star button is byte-identical for everyone
+  (`aria-pressed="false"`); state hydrates in Stimulus `connect()` from the localStorage
+  mirror (`meteoprint.favorites`), then reconciles against `GET /api/favorites`.
+- JSON API (`/api/favorites` GET/POST, `/api/favorites/{slug}` DELETE,
+  `/api/spots/{slug}` DELETE) sends `Cache-Control: no-store, private` and has **no
+  CSRF by design**: no ambient credential exists (no cookie-based auth); POST requires
+  `Content-Type: application/json` to block form posts. Note: `symfony/security-csrf`
+  is NOT installed — the csrf.yaml config is inert and forms render no `_token`.
+- JS list rendering must stay `createElement`/`textContent` only — custom spot names are
+  user-controlled (XSS).
+- The `/spots/nouveau` form reuses the `.home__field` wrapper for TomSelect dark-mode
+  overrides; `.home__field label` is sr-only, so `.spot-new__field label` un-hides it —
+  keep both rules in sync.
+
 ## Print CSS gotchas
 
 - Global sheet `assets/styles/app.css` sets `@page { size: a4 landscape }`. The hourly page

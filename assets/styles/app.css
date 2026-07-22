@@ -1098,6 +1098,7 @@ body {
     .forecast__view-switch,
     .spot-departments__back,
     .spot-directory__back,
+    .spot-new__back,
     .legal__back {
         display: inline-block;
         margin: 0.75rem 0.2rem 0;
@@ -1116,6 +1117,7 @@ body {
     .forecast__view-switch:hover,
     .spot-departments__back:hover,
     .spot-directory__back:hover,
+    .spot-new__back:hover,
     .legal__back:hover {
         color: var(--primary);
         border-color: var(--primary);
@@ -1536,5 +1538,180 @@ body {
         font-weight: 700;
         padding-left: 0.6rem;
         border-left: 4px solid var(--primary);
+    }
+}
+
+/* Favorites: star pill + homepage list + custom-spot form. Base display:none keeps
+   the new elements off paper without touching the frozen print block. */
+.forecast__favorite,
+.home__favorites {
+    display: none;
+}
+
+@media screen {
+    .forecast__favorite {
+        display: inline-block;
+        margin: 0.75rem 0.2rem 0;
+        padding: 0.35rem 0.95rem;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 0.85rem;
+        background: none;
+        cursor: pointer;
+        line-height: 1.4;
+        vertical-align: middle;
+        transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .forecast__favorite:hover {
+        color: var(--primary);
+        border-color: var(--primary);
+        background: var(--paper);
+    }
+
+    .forecast__favorite-icon {
+        width: 1.1em;
+        height: 1.1em;
+        vertical-align: -0.18em;
+        fill: none;
+        stroke: currentcolor;
+        stroke-width: 1.8;
+        stroke-linejoin: round;
+    }
+
+    .forecast__favorite[aria-pressed="true"] .forecast__favorite-icon {
+        fill: var(--sun);
+        stroke: var(--sun);
+    }
+
+    .home__favorites {
+        display: block;
+        margin: 0 0 2rem;
+        padding: 1rem 1.25rem;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-l);
+    }
+
+    .home__favorites h2 {
+        margin: 0 0 0.5rem;
+        font-size: 1.2rem;
+    }
+
+    .home__favorites-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .home__favorites-item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.35rem 0.9rem;
+        padding: 0.45rem 0;
+        border-top: 1px solid var(--line);
+    }
+
+    .home__favorites-item:first-child {
+        border-top: 0;
+    }
+
+    .home__favorites-link {
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .home__favorites-link:hover {
+        color: var(--primary);
+    }
+
+    .home__favorites-hours {
+        color: var(--primary);
+        font-size: 0.85rem;
+    }
+
+    .home__favorites-delete {
+        margin-left: auto;
+        padding: 0.15rem 0.6rem;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        background: none;
+        color: var(--muted);
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .home__favorites-delete:hover {
+        color: var(--hot);
+        border-color: var(--hot);
+    }
+
+    .home__favorites-empty {
+        margin: 0;
+        color: var(--muted);
+    }
+
+    .home__favorites-add {
+        margin: 0.75rem 0 0;
+    }
+
+    .home__favorites-add a {
+        color: var(--primary);
+        font-weight: 600;
+    }
+
+    .spot-new {
+        max-width: 34rem;
+        margin: 0 auto;
+        padding: 2rem 1rem 4rem;
+    }
+
+    .spot-new__head {
+        margin-bottom: 1.5rem;
+    }
+
+    .spot-new__head h1 {
+        margin: 0 0 0.5rem;
+        font-size: 2rem;
+    }
+
+    .spot-new__head p {
+        margin: 0;
+        color: var(--muted);
+    }
+
+    .spot-new__form {
+        display: grid;
+        gap: 1rem;
+        padding: 1.25rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-l);
+        box-shadow: var(--shadow-1);
+    }
+
+    /* The reused .home__field wrapper hides labels (sr-only for the hero search);
+       here the labels must be visible — undo every sr-only property. */
+    .spot-new__field label {
+        position: static;
+        display: block;
+        width: auto;
+        height: auto;
+        margin: 0 0 0.3rem;
+        padding: 0;
+        overflow: visible;
+        clip-path: none;
+        white-space: normal;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .spot-new__submit {
+        justify-self: start;
     }
 }
