@@ -140,6 +140,11 @@ final class HourlyForecastControllerTest extends WebTestCase
         self::assertCount(15, $crawler->filter('.hour'));
         // Link back to the daily spot view.
         self::assertSame('/forecast/cnhs', (string) $crawler->filter('.forecast__view-switch')->attr('href'));
+        // Star button: identical for every visitor (page is shared-cached) — never pre-pressed.
+        $star = $crawler->filter('.forecast__favorite');
+        self::assertCount(1, $star);
+        self::assertSame('false', $star->attr('aria-pressed'));
+        self::assertSame('cnhs', $star->attr('data-favorite-button-slug-value'));
     }
 
     public function testDailyPageLinksToHourlyView(): void
@@ -192,6 +197,8 @@ final class HourlyForecastControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertCount(0, $crawler->filter('turbo-mercure-stream-source'));
         self::assertCount(15, $crawler->filter('.hour'));
+        // No custom JS on AMP — the favorite button is not rendered there.
+        self::assertCount(0, $crawler->filter('.forecast__favorite'));
         // AMP forbids inline styles: the wind arrow snaps to a bucket class instead.
         self::assertGreaterThan(0, $crawler->filter('[class*="slot__arrow--dir-"]')->count());
         self::assertCount(0, $crawler->filter('[style]'));

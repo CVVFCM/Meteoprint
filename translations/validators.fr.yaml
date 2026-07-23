@@ -2,3 +2,15 @@ homepage:
     search:
         required: Veuillez sélectionner un lieu.
         invalid: Lieu invalide. Sélectionnez une suggestion dans la liste.
+
+spot_new:
+    name:
+        required: Veuillez nommer le spot.
+        too_long: Le nom est limité à 100 caractères.
+    place:
+        required: Veuillez sélectionner un lieu.
+        invalid: Lieu invalide. Sélectionnez une suggestion dans la liste.
+        unknown_spot: Ce lieu est introuvable.
+    visitor:
+        required: JavaScript est requis pour créer un spot.
+        invalid: JavaScript est requis pour créer un spot.

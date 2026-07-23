@@ -27,6 +27,12 @@ homepage:
         step1: Recherchez un lieu ou un club FFVoile.
         step2: Le bulletin d'aujourd'hui et de demain se génère automatiquement.
         step3: Imprimez (Ctrl/Cmd + P) — la mise en page paysage est déjà prête.
+    favorites:
+        title: Mes spots favoris
+        empty: Aucun favori pour l'instant. Ouvrez la météo d'un lieu et touchez l'étoile pour l'ajouter ici.
+        add_spot: Créer un spot personnalisé
+        delete: Supprimer ce spot
+        delete_confirm: Supprimer ce spot personnalisé ? Cette action est définitive.
     faq:
         title: Questions fréquentes
         q1: Pourquoi imprimer la météo en régate ?
@@ -52,7 +58,7 @@ legal:
         body: 'Le code source de Meteoprint est publié sous licence GPL-3.0-or-later (github.com/cvvfcm/meteoprint). Les marques, logos et données de tiers restent la propriété de leurs titulaires respectifs.'
     data:
         title: Données personnelles
-        body: "Meteoprint ne nécessite aucun compte et ne collecte pas de données personnelles à des fins commerciales ou publicitaires. Les recherches de lieu sont transmises au service de géocodage Nominatim (OpenStreetMap) et les prévisions sont récupérées auprès d'Open-Meteo. Aucun cookie publicitaire ni traceur tiers n'est utilisé ; seul un cookie technique d'autorisation est déposé pour les mises à jour en temps réel (Mercure)."
+        body: "Meteoprint ne nécessite aucun compte et ne collecte pas de données personnelles à des fins commerciales ou publicitaires. Les recherches de lieu sont transmises au service de géocodage Nominatim (OpenStreetMap) et les prévisions sont récupérées auprès d'Open-Meteo. Pour la fonctionnalité de favoris, un identifiant aléatoire est généré par votre navigateur et conservé localement (localStorage) ; les spots que vous mettez en favori ou créez sont enregistrés sur le serveur sous ce seul identifiant, jamais associé à un nom, une adresse e-mail ou toute autre donnée identifiante, et vous pouvez tout supprimer en effaçant les données de site de votre navigateur. Aucun cookie publicitaire ni traceur tiers n'est utilisé ; seul un cookie technique d'autorisation est déposé pour les mises à jour en temps réel (Mercure)."
     attributions:
         title: Attributions
         intro: "Meteoprint s'appuie sur des données et services ouverts :"
@@ -64,6 +70,7 @@ spot:
     type:
         ffv_club: Club FFVoile
         city: Ville
+        custom: Spot personnalisé
 
 forecast:
     title: Bulletin météo
@@ -87,6 +94,9 @@ forecast:
         12: Midi
         15: Après-midi
         19: Soir
+    favorite:
+        add: Ajouter aux favoris
+        remove: Retirer des favoris
     hours:
         title: Météo heure par heure
         meta_title: Météo heure par heure imprimable | Meteoprint
@@ -146,3 +156,15 @@ spot_departments:
     department_label: '%name% (%code%)'
     club_count: '%count% club|%count% clubs'
     city_count: '%count% ville|%count% villes'
+
+spot_new:
+    title: Créer un spot personnalisé
+    meta_title: 'Créer un spot personnalisé | Meteoprint'
+    meta_description: 'Créez un spot météo personnalisé : nommez un lieu et retrouvez sa météo imprimable dans vos favoris.'
+    lead: "Nommez un lieu (votre mouillage, votre plan d'eau…) : il sera ajouté à vos favoris."
+    name:
+        label: Nom du spot
+    place:
+        label: Lieu
+    submit: Créer le spot
+    back: Retour à l'accueil

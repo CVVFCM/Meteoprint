@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'spot_new.meta_title'|trans }}{% endblock %}
+{% block meta_description %}{{ 'spot_new.meta_description'|trans }}{% endblock %}
+{% block meta_robots %}noindex,follow{% endblock %}
+
+{% block body %}
+    <main id="main" class="spot-new">
+        <header class="spot-new__head">
+            <h1>{{ 'spot_new.title'|trans }}</h1>
+            <p>{{ 'spot_new.lead'|trans }}</p>
+            <a class="spot-new__back" href="{{ path('homepage') }}">{{ 'spot_new.back'|trans }}</a>
+        </header>
+
+        {{ form_start(form, {attr: {class: 'spot-new__form', 'data-controller': 'visitor-field'}}) }}
+            <div class="home__field spot-new__field">{{ form_row(form.name) }}</div>
+            <div class="home__field spot-new__field">{{ form_row(form.place) }}</div>
+            {{ form_row(form.visitorId) }}
+            <button type="submit" class="home__submit spot-new__submit">{{ 'spot_new.submit'|trans }}</button>
+        {{ form_end(form) }}
+    </main>
+{% endblock %}

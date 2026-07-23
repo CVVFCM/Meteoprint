@@ -51,6 +51,13 @@ class Spot
     #[Column(length: 5, nullable: true)]
     public private(set) ?string $inseeCode = null;
 
+    /**
+     * Anonymous visitor id of the creator — set only for {@see SpotType::CUSTOM} spots.
+     * Ownership is independent of favorites: un-starring never orphans deletion rights.
+     */
+    #[Column(type: UuidType::NAME, nullable: true)]
+    public private(set) ?Uuid $createdBy = null;
+
     private function __construct(
         string $name,
         string $slug,
@@ -59,6 +66,7 @@ class Spot
         ?FFVClubId $ffvClubId = null,
         ?string $postcode = null,
         ?string $inseeCode = null,
+        ?Uuid $createdBy = null,
     ) {
         $this->id = Uuid::v7();
         $this->name = $name;
@@ -68,6 +76,7 @@ class Spot
         $this->ffvClubId = $ffvClubId;
         $this->postcode = self::normalizePostcode($postcode);
         $this->inseeCode = $inseeCode;
+        $this->createdBy = $createdBy;
     }
 
     public static function create(
@@ -78,8 +87,14 @@ class Spot
         ?FFVClubId $ffvClubId = null,
         ?string $postcode = null,
         ?string $inseeCode = null,
+        ?Uuid $createdBy = null,
     ): self {
-        return new self($name, $slug, $position, $type, $ffvClubId, $postcode, $inseeCode);
+        return new self($name, $slug, $position, $type, $ffvClubId, $postcode, $inseeCode, $createdBy);
+    }
+
+    public function isCustom(): bool
+    {
+        return SpotType::CUSTOM === $this->type;
     }
 
     public function update(string $name, Geo $position, ?string $slug = null, ?string $postcode = null): void

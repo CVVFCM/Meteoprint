@@ -21,6 +21,7 @@ final class SitemapControllerTest extends WebTestCase
         $em->persist(Spot::create('Bairon Nautic Club', 'bairon-nautic-club', new Geo(49.60, 4.70), SpotType::FFV_CLUB, postcode: '08380'));
         $em->persist(Spot::create('CNHS', 'cnhs', new Geo(48.85, 2.35), SpotType::FFV_CLUB, postcode: '75004'));
         $em->persist(Spot::create('Charleville-Mézières', 'charleville-mezieres-08000', new Geo(49.77, 4.72), SpotType::CITY, postcode: '08000', inseeCode: '08105'));
+        $em->persist(Spot::create('Mon mouillage', 'mon-mouillage', new Geo(43.0, 6.0), SpotType::CUSTOM));
         $em->flush();
 
         $client->request('GET', '/sitemap.xml');
@@ -44,5 +45,7 @@ final class SitemapControllerTest extends WebTestCase
         self::assertStringContainsString('<loc>http://localhost/spots/departement/08</loc>', $content);
         self::assertStringContainsString('<loc>http://localhost/spots/departement/75</loc>', $content);
         self::assertStringNotContainsString('/forecast/48.85/2.35', $content);
+        // Custom visitor-created spots are private — never in the sitemap.
+        self::assertStringNotContainsString('mon-mouillage', $content);
     }
 }

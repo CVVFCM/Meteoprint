@@ -84,6 +84,17 @@ final class SpotRepositoryTest extends KernelTestCase
             $repository->findAllDepartmentCodesWithCount(),
         );
 
+        // Custom visitor-created spots stay out of public listings and search.
+        $repository->save(Spot::create('Mon mouillage', 'mon-mouillage', new Geo(43.0, 6.0), SpotType::CUSTOM));
+        self::assertSame([], $repository->search('mouillage'));
+        self::assertNotContains(
+            'mon-mouillage',
+            array_map(static fn (Spot $s): string => $s->slug, $repository->findAllOrderedBySlug()),
+        );
+        $bySlug = $repository->findOneBySlug('mon-mouillage');
+        self::assertNotNull($bySlug, 'custom spots stay resolvable by slug');
+        self::assertTrue($bySlug->isCustom());
+
         // INSEE-keyed preload used by the import command (PHP casts the all-numeric
         // key to int; string lookups still hit thanks to key coercion).
         $indexed = $repository->findAllCitiesIndexedByInseeCode();

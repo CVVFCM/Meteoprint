@@ -23,6 +23,19 @@
         </section>
 
         <section class="home__content">
+            {# Identical HTML for every visitor (the service worker caches navigations);
+               the list is fetched client-side with the localStorage visitor id. #}
+            <section class="home__favorites"
+                     data-controller="favorites-list"
+                     data-favorites-list-confirm-value="{{ 'homepage.favorites.delete_confirm'|trans }}"
+                     data-favorites-list-delete-label-value="{{ 'homepage.favorites.delete'|trans }}"
+                     data-favorites-list-hours-label-value="{{ 'forecast.hours.link'|trans }}">
+                <h2>{{ 'homepage.favorites.title'|trans }}</h2>
+                <ul class="home__favorites-list" data-favorites-list-target="list" hidden></ul>
+                <p class="home__favorites-empty" data-favorites-list-target="empty" hidden>{{ 'homepage.favorites.empty'|trans }}</p>
+                <p class="home__favorites-add"><a href="{{ path('spot_new') }}">{{ 'homepage.favorites.add_spot'|trans }}</a></p>
+            </section>
+
             <p class="home__lead">{{ 'homepage.intro.lead'|trans }}</p>
             <p class="home__browse">
                 <a href="{{ path('spot_departments') }}">{{ 'homepage.browse_departments'|trans }}</a>
