@@ -1549,6 +1549,8 @@ body {
 }
 
 @media screen {
+    /* Baseline-aligned like the sibling anchor pills (vertical-align: middle sat the
+       button ~7px lower); buttons don't inherit the body font either. */
     .forecast__favorite {
         display: inline-block;
         margin: 0.75rem 0.2rem 0;
@@ -1556,12 +1558,12 @@ body {
         border: 1.5px solid var(--line);
         border-radius: 999px;
         color: var(--ink);
+        font-family: inherit;
         font-weight: 600;
         font-size: 0.85rem;
         background: none;
         cursor: pointer;
         line-height: 1.4;
-        vertical-align: middle;
         transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
 
