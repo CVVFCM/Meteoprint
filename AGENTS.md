@@ -75,6 +75,10 @@ App served at `https://localhost` (ports 80/443 configurable via `HTTP_PORT`/`HT
 - `templates/` — Twig
 - `assets/` — JS/CSS served via AssetMapper
 - `.infra/docker/` — Caddyfile, entrypoint, TLS certs
+- `.infra/helm/meteoprint/` — prod chart (web + consumer + migrate hook). No bundled
+  database: `externalDatabase.url` (full Doctrine DSN) is required; CD passes the
+  `DATABASE_URL` GitHub environment secret via `--set-file` (not `--set` — helm treats
+  commas/backslashes specially and a DSN password may contain them).
 
 ## Conventions
 

@@ -102,25 +102,19 @@ jobs:
                     echo "${{ secrets.OKE_KUBECONFIG }}" > ~/.kube/config
                     chmod 600 ~/.kube/config
 
-            -   name: Update chart dependencies
-                run: helm dependency update .infra/helm/meteoprint
-            -   name: Ensure DB credentials secret
-                run: |
-                    kubectl create namespace meteoprint --dry-run=client -o yaml | kubectl apply -f -
-                    kubectl -n meteoprint create secret generic meteoprint-pg-auth \
-                      --from-literal=password="${{ secrets.DATABASE_PASSWORD }}" \
-                      --from-literal=postgres-password="${{ secrets.DATABASE_PASSWORD }}" \
-                      --dry-run=client -o yaml | kubectl apply -f -
             -   name: Helm deploy
                 run: |
+                    # --set-file, not --set: helm gives commas and backslashes special
+                    # meaning in --set values, and a DSN password may contain either.
+                    printf '%s' "${{ secrets.DATABASE_URL }}" > "$RUNNER_TEMP/database-url"
                     helm upgrade --install meteoprint .infra/helm/meteoprint \
                       --namespace meteoprint --create-namespace \
                       --set image.tag="${{ github.sha }}" \
-                      --set postgresql.enabled=true \
-                      --set postgresql.auth.existingSecret=meteoprint-pg-auth \
+                      --set-file externalDatabase.url="$RUNNER_TEMP/database-url" \
                       --set secrets.appSecret="${{ secrets.APP_SECRET }}" \
                       --set secrets.mercureJwtSecret="${{ secrets.MERCURE_JWT_SECRET }}" \
                       --wait --rollback-on-failure --timeout 5m
+                    rm -f "$RUNNER_TEMP/database-url"
             -   name: Purge Cloudflare cache
                 env:
                     CF_ZONE: ${{ secrets.CLOUDFLARE_ZONE_ID }}

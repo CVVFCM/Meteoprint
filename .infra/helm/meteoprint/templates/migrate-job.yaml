@@ -6,8 +6,8 @@ metadata:
   labels:
     {{- include "meteoprint.labels" . | nindent 4 }}
   annotations:
-    # post-install/post-upgrade: runs after the bundled Postgres (a normal resource)
-    # exists. The entrypoint waits for the DB to be reachable before migrating.
+    # post-install/post-upgrade against the external database; the deployments roll in
+    # parallel, so migrations must stay backward-compatible with the previous release.
     helm.sh/hook: post-install,post-upgrade
     helm.sh/hook-weight: "-5"
     helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
@@ -41,10 +41,6 @@ spec:
                 name: {{ include "meteoprint.fullname" . }}-config
             - secretRef:
                 name: {{ include "meteoprint.fullname" . }}-secret
-          {{- if .Values.postgresql.enabled }}
-          env:
-            {{- include "meteoprint.dbEnv" . | nindent 12 }}
-          {{- end }}
           resources:
             {{- toYaml .Values.migrations.resources | nindent 12 }}
 {{- end }}

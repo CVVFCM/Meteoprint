@@ -67,50 +67,12 @@ app:
   # Base URL for URLs generated in CLI context. Empty → derived as https://<host>.
   defaultUri: ""
 
-# Bundled PostgreSQL (Bitnami subchart). When enabled, DATABASE_URL is derived
-# automatically from postgresql.auth below and externalDatabase.url is ignored.
-postgresql:
-  enabled: false
-  auth:
-    username: meteoprint
-    database: meteoprint
-    # Name of a pre-existing Secret holding the DB credentials (keys: "password",
-    # "postgres-password"). Owned outside the helm release so it survives uninstall
-    # and never regenerates — both the subchart and the app read it. Created by CD.
-    # If empty, the subchart auto-generates a password (not stable across uninstalls).
-    existingSecret: ""
-    secretKeys:
-      userPasswordKey: password
-      adminPasswordKey: postgres-password
-    password: ""
-  primary:
-    persistence:
-      enabled: true
-      storageClass: longhorn
-      size: 8Gi
-    resources:
-      requests:
-        cpu: 250m
-        memory: 256Mi
-      limits:
-        cpu: 500m
-        memory: 2Gi
-  # Bitnami relocated its free images to docker.io/bitnamilegacy in Aug 2025. The
-  # pinned chart (~18.7) still references valid images; if pulls fail, switch to the
-  # legacy repo and allow it:
-  #   image:
-  #     repository: bitnamilegacy/postgresql
-  #   global:
-  #     security:
-  #       allowInsecureImages: true
-
-# External PostgreSQL — used only when postgresql.enabled is false.
+# External PostgreSQL — the chart no longer bundles a database.
 externalDatabase:
-  # Full Doctrine DSN, e.g.
+  # Full Doctrine DSN (required), e.g.
   #   postgresql://meteoprint:secret@db.internal:5432/meteoprint?serverVersion=18&charset=utf8
+  # Secret material: supply via --set-file / a values.local.yaml, never commit it.
   url: ""
-  # serverVersion advertised in the DATABASE_URL derived for the bundled DB.
-  serverVersion: "18"
 
 # Secret values. Supply via --set, a values.local.yaml, or a sealed-secret.
 secrets:
