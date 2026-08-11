@@ -13,17 +13,11 @@ use App\Bridge\OpenMeteo\OpenMeteoClient;
 use App\Bridge\OpenMeteo\Request\ForecastRequest;
 use App\Bridge\OpenMeteo\Response\VariableBlock;
 use App\Entity\HourlyForecast;
-use App\Forecast\HourlyForecastChannel;
 use App\Repository\HourlyForecastRepository;
 use App\ValueObject\ForecastSlot;
 use App\Weather\WeatherCode;
 use Symfony\Component\Clock\ClockInterface;
-use Symfony\Component\Mercure\HubInterface;
-use Symfony\Component\Mercure\Update;
-use Symfony\Component\Messenger\Attribute\AsMessageHandler;
-use Twig\Environment;
 
-#[AsMessageHandler]
 final readonly class FetchHourlyForecastHandler
 {
     /**
@@ -35,8 +29,6 @@ final readonly class FetchHourlyForecastHandler
     public function __construct(
         private OpenMeteoClient $client,
         private HourlyForecastRepository $repository,
-        private HubInterface $hub,
-        private Environment $twig,
         private ClockInterface $clock,
     ) {
     }
@@ -46,7 +38,6 @@ final readonly class FetchHourlyForecastHandler
         $position = $message->position;
         $day = $message->day;
         // Local calendar date: drives the OpenMeteo day fetch and the displayed day.
-        // The Turbo target id is keyed in UTC in the template (matches the page).
         $date = $day->format('Y-m-d');
 
         $request = (new ForecastRequest($position->latitude, $position->longitude))
@@ -125,14 +116,6 @@ final readonly class FetchHourlyForecastHandler
         }
 
         $this->repository->save($forecast);
-
-        $this->hub->publish(new Update(
-            HourlyForecastChannel::topic($position),
-            $this->twig->render('forecast/_hours.stream.html.twig', [
-                'day' => $day,
-                'forecast' => $forecast,
-            ]),
-        ));
     }
 
     private static function valueAt(mixed $series, int $index): float

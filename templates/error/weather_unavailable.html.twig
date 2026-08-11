@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'error.weather.meta_title'|trans }}{% endblock %}
+{% block meta_description %}{{ 'error.weather.meta_description'|trans }}{% endblock %}
+{% block meta_robots %}noindex,follow{% endblock %}
+
+{% block body %}
+    <main id="main" class="weather-error">
+        {# Oversized duotone storm mark in the house icon grammar: line-art cloud,
+           signal-red bolt striking the sea. Parts reuse the .wi-part--* screen colors. #}
+        <svg class="weather-error__art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 26h15a7 7 0 0 0 1.4-13.86A10.4 10.4 0 0 0 14 10a6.8 6.8 0 0 0 4 16z"/>
+            <path class="wi-part wi-part--rain" d="M13.5 29.5 12 33.5" stroke-width="2.4"/>
+            <path class="wi-part wi-part--rain" d="M34.5 29.5 33 33.5" stroke-width="2.4"/>
+            <path class="wi-part wi-part--bolt" d="M25.4 27 18 38h5.4l-2 8 9.2-12h-5.6l2.8-7z" fill="currentColor" stroke="none"/>
+            <path class="weather-error__sea" d="M6 45c2.5-1.8 5-1.8 7.5 0s5 1.8 7.5 0 5-1.8 7.5 0 5 1.8 7.5 0 5-1.8 7.5 0"/>
+        </svg>
+        <h1 class="weather-error__title">{{ 'error.weather.title'|trans }}</h1>
+        <p class="weather-error__lead">{{ 'error.weather.lead'|trans }}</p>
+        {# Empty href reloads the current URL — failures are never cached, so the
+           reload re-attempts the fetch. No JS: works on AMP-linked visits too. #}
+        <a class="weather-error__retry" href="">{{ 'error.weather.retry'|trans }}</a>
+    </main>
+{% endblock %}

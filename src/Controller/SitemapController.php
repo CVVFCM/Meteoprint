@@ -32,11 +32,6 @@ final readonly class SitemapController
             fn (Spot $spot): string => $this->urlGenerator->generate('forecast_spot', ['slug' => $spot->slug], UrlGeneratorInterface::ABSOLUTE_URL),
             $spots,
         );
-        /** @var list<string> $spotHoursUrls */
-        $spotHoursUrls = array_map(
-            fn (Spot $spot): string => $this->urlGenerator->generate('forecast_spot_hours', ['slug' => $spot->slug], UrlGeneratorInterface::ABSOLUTE_URL),
-            $spots,
-        );
         /** @var list<string> $departmentUrls */
         $departmentUrls = array_map(
             fn (string $department): string => $this->urlGenerator->generate('spot_department', ['department' => $department], UrlGeneratorInterface::ABSOLUTE_URL),
@@ -48,7 +43,6 @@ final readonly class SitemapController
             'departmentUrls' => $departmentUrls,
             'homepageUrl' => $this->urlGenerator->generate('homepage', [], UrlGeneratorInterface::ABSOLUTE_URL),
             'legalUrl' => $this->urlGenerator->generate('legal', [], UrlGeneratorInterface::ABSOLUTE_URL),
-            'spotHoursUrls' => $spotHoursUrls,
             'spotUrls' => $spotUrls,
         ]));
         $response->headers->set('Content-Type', 'application/xml; charset=UTF-8');

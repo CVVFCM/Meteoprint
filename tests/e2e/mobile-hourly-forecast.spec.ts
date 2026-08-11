@@ -10,7 +10,7 @@ test.describe('Mobile hourly forecast view', () => {
         await expect(page.locator('h1')).toBeVisible();
 
         // Hide the third-party consent widget and the dev toolbar BEFORE measuring overflow:
-        // the toolbar's AJAX-request table (a Mercure/Turbo request in flight) is wider than
+        // the toolbar's AJAX-request table (a Turbo request in flight) is wider than
         // a phone viewport and would flakily fail the check. Also keeps the snapshot stable
         // across environments (the consent script may not load in CI).
         await page.addStyleTag({content: 'uzu-consent, .sf-toolbar { display: none !important; }'});

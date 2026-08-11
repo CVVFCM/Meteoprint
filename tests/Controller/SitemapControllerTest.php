@@ -37,11 +37,12 @@ final class SitemapControllerTest extends WebTestCase
         self::assertStringContainsString('<loc>http://localhost/</loc>', $content);
         self::assertStringContainsString('<loc>http://localhost/forecast/cnhs</loc>', $content);
         self::assertStringContainsString('<loc>http://localhost/forecast/bairon-nautic-club</loc>', $content);
-        self::assertStringContainsString('<loc>http://localhost/forecast/cnhs/hours</loc>', $content);
-        self::assertStringContainsString('<loc>http://localhost/forecast/bairon-nautic-club/hours</loc>', $content);
-        // Imported cities are spots too — both their URL variants are listed.
+        // Hourly pages are robots-disallowed (/forecast/*/*) — never in the sitemap.
+        self::assertStringNotContainsString('<loc>http://localhost/forecast/cnhs/hours</loc>', $content);
+        self::assertStringNotContainsString('<loc>http://localhost/forecast/bairon-nautic-club/hours</loc>', $content);
+        // Imported cities are spots too.
         self::assertStringContainsString('<loc>http://localhost/forecast/charleville-mezieres-08000</loc>', $content);
-        self::assertStringContainsString('<loc>http://localhost/forecast/charleville-mezieres-08000/hours</loc>', $content);
+        self::assertStringNotContainsString('<loc>http://localhost/forecast/charleville-mezieres-08000/hours</loc>', $content);
         self::assertStringContainsString('<loc>http://localhost/spots/departement/08</loc>', $content);
         self::assertStringContainsString('<loc>http://localhost/spots/departement/75</loc>', $content);
         self::assertStringNotContainsString('/forecast/48.85/2.35', $content);

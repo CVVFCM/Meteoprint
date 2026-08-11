@@ -112,7 +112,6 @@ jobs:
                       --set image.tag="${{ github.sha }}" \
                       --set-file externalDatabase.url="$RUNNER_TEMP/database-url" \
                       --set secrets.appSecret="${{ secrets.APP_SECRET }}" \
-                      --set secrets.mercureJwtSecret="${{ secrets.MERCURE_JWT_SECRET }}" \
                       --wait --rollback-on-failure --timeout 5m
                     rm -f "$RUNNER_TEMP/database-url"
             -   name: Purge Cloudflare cache

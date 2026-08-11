@@ -22,16 +22,14 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * Backs the `weather_forecast` MCP tool: today + tomorrow for a coordinate pair.
  *
  * Reuses the exact pipeline of the web pages: same repository cache, and — on a miss or a
- * stale entry — the same FetchForecastHandler, invoked directly (synchronously) instead of
- * through the async messenger transport, because an MCP client waits for the answer. The
- * side effects (persisted forecast, Mercure publish) are shared with and harmless to the
- * web flow: they warm the cache for everyone.
+ * stale entry — the same FetchForecastHandler, invoked synchronously. The persisted
+ * forecast is shared with and harmless to the web flow: it warms the cache for everyone.
  *
  * @implements ProcessorInterface<WeatherForecastQuery, WeatherForecastResult>
  */
 final readonly class WeatherForecastProcessor implements ProcessorInterface
 {
-    /** Same grid precision as ForecastPageRenderer / Mercure topics / the DB unique key. */
+    /** Same grid precision as ForecastPageRenderer / the DB unique key. */
     private const int PRECISION = 2;
 
     public function __construct(

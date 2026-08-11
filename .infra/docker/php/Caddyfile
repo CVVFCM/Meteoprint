@@ -25,12 +25,6 @@
 	root /app/public
 	encode zstd br gzip
 
-	mercure {
-		publisher_jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT_ALG}
-		subscriber_jwt {env.MERCURE_SUBSCRIBER_JWT_KEY} {env.MERCURE_SUBSCRIBER_JWT_ALG}
-		{$MERCURE_EXTRA_DIRECTIVES}
-	}
-
 	{$CADDY_SERVER_EXTRA_DIRECTIVES}
 
 	# Enable the Souin HTTP cache handler for this site.
@@ -41,7 +35,6 @@
 	header ?Permissions-Policy "browsing-topics=()"
 
 	@phpRoute {
-		not path /.well-known/mercure*
 		not file {path}
 	}
 	rewrite @phpRoute index.php

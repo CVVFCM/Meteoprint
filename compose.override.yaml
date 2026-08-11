@@ -3,15 +3,15 @@ services:
     environment:
       APP_ENV: dev
       APP_DEBUG: true
+      # No FRANKENPHP_SITE_CONFIG: hot_reload — it needs the Mercure Caddy module,
+      # which left with the live-update flow. `watch` still restarts workers on change.
       FRANKENPHP_WORKER_CONFIG: watch
-      FRANKENPHP_SITE_CONFIG: hot_reload
       # See https://xdebug.org/docs/all_settings#mode
       XDEBUG_MODE: "${XDEBUG_MODE:-develop}"
       CADDY_EXTRA_CONFIG: |
         https:// {
             tls /app/.infra/docker/tls/cert.pem /app/.infra/docker/tls/cert.key
         }
-      MERCURE_EXTRA_DIRECTIVES: anonymous
     ports:
       - target: 32000
         published: ${MATE_PORT:-32000}
@@ -19,9 +19,6 @@ services:
     volumes:
       - '.:/app:rw'
       - './.infra/docker/php/conf.d/symfony.dev.ini:/usr/local/etc/php/conf.d/symfony.ini:ro'
-
-  consumer:
-    profiles: [ 'do-no-start' ]
 
   database:
     ports:

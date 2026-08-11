@@ -9,7 +9,7 @@ image:
 
 imagePullSecrets: []
 
-# FrankenPHP web server (serves the Symfony app and the Mercure hub).
+# FrankenPHP web server (serves the Symfony app).
 # Resources: memory request==limit (Guaranteed memory QoS); cpu request only, no cpu
 # limit (avoids CFS throttling). Starting points — tune from `kubectl top`.
 web:
@@ -31,20 +31,6 @@ web:
   tolerations: []
   affinity: {}
 
-# Symfony Messenger consumer (php bin/console messenger:consume async).
-consumer:
-  replicaCount: 1
-  resources:
-    requests:
-      cpu: 50m
-      memory: 192Mi
-    limits:
-      cpu: 250m
-      memory: 512Mi
-  nodeSelector: {}
-  tolerations: []
-  affinity: {}
-
 # Public hostname served by the app.
 host: meteoprint.cvvfcm.fr
 
@@ -54,16 +40,7 @@ app:
   debug: "false"
   # ":80" → plain HTTP only; Caddy will not attempt auto-HTTPS (TLS is at the Gateway).
   serverName: ":80"
-  # Internal URL the app POSTs Mercure updates to. MUST be the in-cluster web Service
-  # (the FrankenPHP pod that hosts the hub) — NOT localhost, because the consumer runs
-  # in a separate pod with no local hub. Empty → derived as
-  # http://<release>-web/.well-known/mercure.
-  mercureUrl: ""
-  # Public URL the browser connects to for Mercure. Empty → derived as
-  # https://<host>/.well-known/mercure.
-  mercurePublicUrl: ""
   openMeteoBaseUrl: https://api.open-meteo.com
-  messengerTransportDsn: doctrine://default?auto_setup=0
   # Base URL for URLs generated in CLI context. Empty → derived as https://<host>.
   defaultUri: ""
 
@@ -77,7 +54,6 @@ externalDatabase:
 # Secret values. Supply via --set, a values.local.yaml, or a sealed-secret.
 secrets:
   appSecret: ""
-  mercureJwtSecret: "!ChangeThisMercureHubJWTSecretKey!"
 
 # Database migration job (Helm post-install/post-upgrade hook).
 migrations:

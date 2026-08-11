@@ -1,9 +1,9 @@
 <section class="hours" id="forecast-hours-{{ day|date('Ymd', 'UTC') }}">
     <h2 class="hours__title">
         {{ 'forecast.today'|trans({}, 'messages', 'fr') }}
-        {# Explicit locale + timezone: this partial is also rendered by the worker (no
-           request context). The id above keys the day in UTC (matches the Turbo target);
-           the date is shown in Europe/Paris for the reader. #}
+        {# Explicit locale + timezone: the bulletin is fr-only regardless of the request
+           locale. The id above keys the day in UTC (a stable anchor); the date is shown
+           in Europe/Paris for the reader. #}
         <span class="hours__date">{{ day|format_date(pattern: 'EEEE d MMMM', locale: 'fr', timezone: 'Europe/Paris') }}</span>
     </h2>
 

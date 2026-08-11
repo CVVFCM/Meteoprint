@@ -9,8 +9,13 @@ framework:
         scoped_clients:
             open_meteo.client:
                 base_uri: '%env(OPEN_METEO_BASE_URL)%'
+                # Called synchronously while rendering forecast pages: bound the worst case
+                # (2 attempts × 5 s + retry delay ≈ 11 s) so slow upstreams can't pin the
+                # few FrankenPHP worker threads.
+                timeout: 5
+                max_duration: 5
                 retry_failed:
-                    max_retries: 2
+                    max_retries: 1
             ffvoile.client:
                 base_uri: 'https://carto.ffvoile.fr'
                 headers:

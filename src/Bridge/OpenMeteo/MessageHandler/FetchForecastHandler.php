@@ -13,17 +13,11 @@ use App\Bridge\OpenMeteo\OpenMeteoClient;
 use App\Bridge\OpenMeteo\Request\ForecastRequest;
 use App\Bridge\OpenMeteo\Response\VariableBlock;
 use App\Entity\Forecast as ForecastEntity;
-use App\Forecast\ForecastChannel;
 use App\Repository\ForecastRepository;
 use App\ValueObject\ForecastSlot;
 use App\Weather\WeatherCode;
 use Symfony\Component\Clock\ClockInterface;
-use Symfony\Component\Mercure\HubInterface;
-use Symfony\Component\Mercure\Update;
-use Symfony\Component\Messenger\Attribute\AsMessageHandler;
-use Twig\Environment;
 
-#[AsMessageHandler]
 final readonly class FetchForecastHandler
 {
     /**
@@ -36,8 +30,6 @@ final readonly class FetchForecastHandler
     public function __construct(
         private OpenMeteoClient $client,
         private ForecastRepository $repository,
-        private HubInterface $hub,
-        private Environment $twig,
         private ClockInterface $clock,
     ) {
     }
@@ -47,7 +39,6 @@ final readonly class FetchForecastHandler
         $position = $message->position;
         $day = $message->day;
         // Local calendar date: drives the OpenMeteo day fetch and the displayed day.
-        // The Turbo target id is keyed in UTC in the template (matches the page).
         $date = $day->format('Y-m-d');
 
         $request = (new ForecastRequest($position->latitude, $position->longitude))
@@ -126,18 +117,6 @@ final readonly class FetchForecastHandler
         }
 
         $this->repository->save($forecast);
-
-        $today = $now->setTime(0, 0);
-        $label = $day->format('Ymd') === $today->format('Ymd') ? 'forecast.today' : 'forecast.tomorrow';
-
-        $this->hub->publish(new Update(
-            ForecastChannel::topic($position),
-            $this->twig->render('forecast/_day.stream.html.twig', [
-                'day' => $day,
-                'forecast' => $forecast,
-                'label' => $label,
-            ]),
-        ));
     }
 
     private static function valueAt(mixed $series, int $index): float

@@ -18,9 +18,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
-use Symfony\Component\Mercure\HubInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use Twig\Environment;
 
 final class WeatherForecastProcessorTest extends KernelTestCase
 {
@@ -39,9 +37,7 @@ final class WeatherForecastProcessorTest extends KernelTestCase
         $repository->save(Forecast::create($position, new \DateTimeImmutable('2026-06-18'), $this->slots(), $clock->now()));
 
         // Zero queued responses: any fetch attempt would throw — asserts the cache-hit path.
-        $hub = $this->createMock(HubInterface::class);
-        $hub->expects(self::never())->method('publish');
-        $processor = $this->processor($container->get(ForecastRepository::class), new MockHttpClient([]), $hub, $clock);
+        $processor = $this->processor($container->get(ForecastRepository::class), new MockHttpClient([]), $clock);
 
         $query = new WeatherForecastQuery();
         $query->latitude = 48.8566;
@@ -84,10 +80,7 @@ final class WeatherForecastProcessorTest extends KernelTestCase
             ]),
         ], 'https://api.open-meteo.com');
 
-        // The fetch path publishes one Mercure update per fetched day (shared web pipeline).
-        $hub = $this->createMock(HubInterface::class);
-        $hub->expects(self::exactly(2))->method('publish')->willReturn('id');
-        $processor = $this->processor($container->get(ForecastRepository::class), $httpClient, $hub, $clock);
+        $processor = $this->processor($container->get(ForecastRepository::class), $httpClient, $clock);
 
         $query = new WeatherForecastQuery();
         $query->latitude = 48.85;
@@ -104,15 +97,13 @@ final class WeatherForecastProcessorTest extends KernelTestCase
         self::assertNotNull($stored, 'The synchronous fetch persisted the forecast for the web cache too');
     }
 
-    private function processor(ForecastRepository $repository, MockHttpClient $httpClient, HubInterface $hub, MockClock $clock): WeatherForecastProcessor
+    private function processor(ForecastRepository $repository, MockHttpClient $httpClient, MockClock $clock): WeatherForecastProcessor
     {
         $container = static::getContainer();
 
         $handler = new FetchForecastHandler(
             new OpenMeteoClient($httpClient),
             $repository,
-            $hub,
-            $container->get(Environment::class),
             $clock,
         );
 

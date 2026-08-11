@@ -168,3 +168,11 @@ spot_new:
         label: Place
     submit: Create the spot
     back: Back to home
+
+error:
+    weather:
+        meta_title: 'Squall warning | Meteoprint'
+        meta_description: 'Our weather source is temporarily unreachable. Try again in a moment.'
+        title: Squall warning
+        lead: 'Our weather source is not answering right now. Squalls pass quickly: try again in a moment.'
+        retry: Try again

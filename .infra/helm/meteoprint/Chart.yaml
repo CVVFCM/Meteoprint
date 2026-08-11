@@ -1,6 +1,6 @@
 apiVersion: v2
 name: meteoprint
-description: Printable weather reports — Symfony + FrankenPHP app (web + messenger consumer)
+description: Printable weather reports — Symfony + FrankenPHP app (web + migrate hook)
 type: application
 version: 0.1.0
 # Matches the application image, not the chart.

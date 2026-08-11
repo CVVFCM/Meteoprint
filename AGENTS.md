@@ -12,9 +12,11 @@ A simple weather website — **no map, no complex features**. Core goal: generat
 a **highly readable, printable summary** of today's and tomorrow's weather.
 
 - **Data source**: [Open-Meteo](https://open-meteo.com/) (via `symfony/http-client`).
-- **On-demand generation**: a report is requested by the user, then computed
-  asynchronously. Use **Messenger** to handle the (deliberately delayed) fetch +
-  render, and **Mercure** to push the result to the browser when ready.
+- **On-demand generation**: a missing or stale forecast is fetched **synchronously
+  while rendering** (short HTTP timeout), persisted in Postgres (fresh ≤ 1 h), and the
+  complete page is served with a public TTL so Souin caches it. No queue, no worker:
+  the previous async Messenger + Mercure pipeline kept the (serverless) database awake
+  around the clock.
 - **Frontend**: AssetMapper + importmap only (no Node/bundler). Keep it light;
   the print stylesheet is a first-class concern.
 
@@ -29,7 +31,7 @@ Bridge pattern for third-party integrations. Each external service lives under `
 **Layer separation:**
 - **Bridge** — external service adapters (SDK, provider-specific types)
 - **Entity** — domain model (core business entities)
-- **Message/MessageHandler** — application layer (CQRS commands)
+- **Message/MessageHandler** — application layer (CQRS commands, invoked synchronously)
 - **Controller** — presentation layer (HTTP handlers)
 - **Command** — CLI entry points (orchestration, stays in Bridge subnamespace)
 
@@ -42,7 +44,6 @@ Bridge pattern for third-party integrations. Each external service lives under `
 - **PHP 8.5+**, Symfony 8.1.*
 - **Doctrine ORM 3** + migrations + fixtures (dev/test), **PostgreSQL 18**
 - **FrankenPHP** (Caddy) as the runtime — see `Dockerfile`, `.infra/docker/php/Caddyfile`
-- **Mercure** for real-time updates, **Messenger** (sync transport + scheduler)
 - **AssetMapper** + importmap for frontend (`assets/`, `importmap.php`); no Node build
 - Translations via `symfony/translation`
 
@@ -75,7 +76,7 @@ App served at `https://localhost` (ports 80/443 configurable via `HTTP_PORT`/`HT
 - `templates/` — Twig
 - `assets/` — JS/CSS served via AssetMapper
 - `.infra/docker/` — Caddyfile, entrypoint, TLS certs
-- `.infra/helm/meteoprint/` — prod chart (web + consumer + migrate hook). No bundled
+- `.infra/helm/meteoprint/` — prod chart (web + migrate hook). No bundled
   database: `externalDatabase.url` (full Doctrine DSN) is required; CD passes the
   `DATABASE_URL` GitHub environment secret via `--set-file` (not `--set` — helm treats
   commas/backslashes specially and a DSN password may contain them).
@@ -128,8 +129,8 @@ App served at `https://localhost` (ports 80/443 configurable via `HTTP_PORT`/`HT
 not finished — same rule as the linters.
 
 - **Unit/integration**: `KernelTestCase` for services (real repository + DB,
-  `MockHttpClient` for outbound HTTP, `MockClock` for time, mock `HubInterface`
-  for Mercure) — see `tests/Bridge/OpenMeteo/MessageHandler/FetchForecastHandlerTest.php`,
+  `MockHttpClient` for outbound HTTP, `MockClock` for time) — see
+  `tests/Bridge/OpenMeteo/MessageHandler/FetchForecastHandlerTest.php`,
   `tests/State/WeatherForecastProcessorTest.php`.
 - **Functional**: `WebTestCase` through the real HTTP entry point (controllers,
   `/mcp` JSON-RPC) — see `tests/Controller/`.
@@ -162,25 +163,22 @@ mirror the other:
 | Entity / repo | `Forecast` / `ForecastRepository` | `HourlyForecast` / `HourlyForecastRepository` |
 | Message / handler | `FetchForecast` / `FetchForecastHandler` | `FetchHourlyForecast` / `FetchHourlyForecastHandler` |
 | Renderer | `ForecastPageRenderer` | `HourlyForecastPageRenderer` |
-| Mercure topic | `forecast/%.2f/%.2f` (`ForecastChannel`) | `forecast/hourly/%.2f/%.2f` (`HourlyForecastChannel`) |
-| Turbo target id | `forecast-day-<Ymd UTC>` | `forecast-hours-<Ymd UTC>` |
+| Section anchor id | `forecast-day-<Ymd UTC>` | `forecast-hours-<Ymd UTC>` |
 | Routes | `forecast`, `forecast_spot`, `forecast_spot_amp` | `forecast_hours`, `forecast_spot_hours`, `forecast_spot_hours_amp` |
 | MCP tool | `weather_forecast` (`WeatherForecastProcessor`) | `weather_forecast_hourly` (`WeatherForecastHourlyProcessor`) |
 
 Shared invariants (both pipelines):
 
 - **2-decimal grid** everywhere (`PRECISION = 2`): rounded position is the DB unique key
-  `(position, day)`, the Mercure topic, and the route requirement (`\.\d{1,2}`) — keep
-  them in sync or links 404 / topics mismatch.
-- **Freshness**: `STALE_AFTER = 'PT1H'` on the entity; fresh page → `public` +
-  `max-age`/`s-maxage` until `staleAt()` (Souin caches it); missing/stale → replay cursor
-  publish + async Messenger dispatch + Turbo stream live patch, response NOT cached
-  (the Mercure cookie's `Set-Cookie` keeps Souin away).
-- **Turbo ids are keyed in UTC** (`day|date('Ymd', 'UTC')`) because the worker renders the
-  stream partial without request context — Paris midnight is the *previous* UTC day; tests
-  must compute the id via `$day->setTimezone(UTC)`, not hardcode the local date.
-- MCP processors call the fetch handler **synchronously** (direct invocation, not the bus)
-  and share the same DB cache as the web pages.
+  `(position, day)` and the route requirement (`\.\d{1,2}`) — keep them in sync or
+  links 404.
+- **Freshness**: `STALE_AFTER = 'PT1H'` on the entity; missing/stale → the renderer
+  invokes the fetch handler **synchronously** (OpenMeteo client capped at 5 s
+  timeout/max_duration, 1 retry), re-reads the row, and serves the complete page with
+  `public` + `max-age`/`s-maxage` until `staleAt()` (Souin caches it). If the fetch
+  fails (or OpenMeteo returns no hourly block), render whatever exists — stale row or
+  `.day__loading` placeholder — with NO cache headers so the next visitor retries.
+- MCP processors and web renderers share the same handlers and DB cache.
 
 ## "Regatta signal flags" design system (screen only)
 
@@ -213,10 +211,7 @@ Shared invariants (both pipelines):
 - After visual changes: regenerate the 6 mobile e2e snapshots; the 6 print snapshots
   must pass WITHOUT regeneration. **Souin caches page HTML ≤1 h** — after template/CSS
   changes, restart the php container (clears the in-memory cache) or you'll screenshot
-  and print-test stale markup. **The dev messenger consumer also holds compiled Twig in
-  memory** — restart it after template changes
-  (`docker compose exec -d php bin/console messenger:consume async`) or Mercure-patched
-  forecast sections keep emitting the old markup.
+  and print-test stale markup.
 - TomSelect's vendor sheet loads *after* app.css: overriding `.ts-control`/`.ts-dropdown`
   needs ≥ (0,4,0) specificity (e.g. `.home__field .ts-wrapper.single .ts-control`), never
   `!important` (AMP). Don't put `overflow: hidden` on `.home__hero` — it clips the
@@ -290,10 +285,6 @@ Shared invariants (both pipelines):
 - Hide `uzu-consent` and `.sf-toolbar` **before** measuring layout in specs: the dev
   toolbar's AJAX-request table is wider than a phone viewport and flakily breaks
   horizontal-overflow assertions.
-- In dev the `consumer` service is disabled (`compose.override.yaml` profile); async
-  messages need a manually started consumer with current code:
-  `docker compose exec -d php bin/console messenger:consume async`. A stale prod-image
-  consumer container cannot decode newly added Message classes.
 
 ## Notes
 

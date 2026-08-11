@@ -53,11 +53,3 @@ Web component selector labels.
 {{ include "meteoprint.selectorLabels" . }}
 app.kubernetes.io/component: web
 {{- end }}
-
-{{/*
-Consumer component selector labels.
-*/}}
-{{- define "meteoprint.consumer.selectorLabels" -}}
-{{ include "meteoprint.selectorLabels" . }}
-app.kubernetes.io/component: consumer
-{{- end }}

@@ -1717,3 +1717,77 @@ body {
         justify-self: start;
     }
 }
+
+/* --------------------- weather-unavailable error page ---------------------- */
+
+/* Screen-only styling; on paper the page falls back to plain line art + text. */
+@media screen {
+    .weather-error {
+        max-width: 32rem;
+        margin: 0 auto;
+        padding: 3.5rem 1.25rem 5rem;
+        text-align: center;
+    }
+
+    .weather-error__art {
+        width: 8.5rem;
+        height: 8.5rem;
+        color: var(--ink);
+    }
+
+    .weather-error__sea {
+        stroke: var(--primary);
+    }
+
+    .weather-error__title {
+        margin: 1.25rem 0 0.5rem;
+        font-size: clamp(1.7rem, 5vw, 2.2rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+
+    .weather-error__lead {
+        margin: 0 auto 1.75rem;
+        max-width: 26rem;
+        color: var(--muted);
+        line-height: 1.55;
+    }
+
+    .weather-error__retry {
+        display: inline-block;
+        padding: 0.55rem 1.4rem;
+        border-radius: 999px;
+        background: var(--primary);
+        color: var(--paper);
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+        box-shadow: var(--shadow-1);
+        transition: filter 0.15s ease;
+    }
+
+    .weather-error__retry:hover {
+        filter: brightness(1.12);
+        text-decoration: none;
+    }
+}
+
+/* The bolt flickers like distant lightning — the page's one moving part. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes weather-error-bolt {
+        0%,
+        86%,
+        94%,
+        100% {
+            opacity: 1;
+        }
+
+        90% {
+            opacity: 0.25;
+        }
+    }
+
+    .weather-error__art .wi-part--bolt {
+        animation: weather-error-bolt 3.4s ease-in-out infinite;
+    }
+}

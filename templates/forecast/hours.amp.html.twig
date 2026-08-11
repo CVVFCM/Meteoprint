@@ -12,9 +12,8 @@
 {% endblock %}
 
 {% block body %}
-    {# No <turbo-mercure-stream-source>: AMP forbids custom JS. This template is only
-       rendered for fresh forecasts (the renderer 302-redirects to the canonical page
-       while a fetch is pending), so no live updates are needed. #}
+    {# AMP forbids custom JS; the forecast is fetched synchronously while rendering,
+       so the page is complete on first paint anyway. #}
     <main id="main" class="forecast forecast--hours">
         <header class="forecast__head">
             {% if spot is not null %}

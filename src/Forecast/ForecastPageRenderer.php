@@ -4,17 +4,16 @@ declare(strict_types=1);
 
 namespace App\Forecast;
 
+use App\Bridge\OpenMeteo\Exception\OpenMeteoExceptionInterface;
 use App\Bridge\OpenMeteo\Message\FetchForecast;
+use App\Bridge\OpenMeteo\MessageHandler\FetchForecastHandler;
 use App\Entity\Spot;
 use App\Geocoding\ReverseGeocoder;
 use App\Repository\ForecastRepository;
 use App\ValueObject\Geo;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\Clock\ClockInterface;
-use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Mercure\HubInterface;
-use Symfony\Component\Mercure\Update;
-use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Translation\LocaleSwitcher;
 use Twig\Environment;
@@ -23,20 +22,19 @@ final readonly class ForecastPageRenderer
 {
     /**
      * Meteo-France seamless keeps high-resolution local detail; 2 decimals (~1.1 km) is enough
-     * and keeps geocoder/topic/cache keys stable.
+     * and keeps geocoder/cache keys stable.
      */
     private const int PRECISION = 2;
-    private const string REPLAY_CURSOR_EVENT_TYPE = 'forecast.cursor';
 
     public function __construct(
         private Environment $twig,
         private ForecastRepository $repository,
-        private MessageBusInterface $bus,
+        private FetchForecastHandler $fetchForecast,
         private ClockInterface $clock,
-        private HubInterface $hub,
         private ReverseGeocoder $reverseGeocoder,
         private LocaleSwitcher $localeSwitcher,
         private UrlGeneratorInterface $urlGenerator,
+        private LoggerInterface $logger,
     ) {
     }
 
@@ -46,32 +44,33 @@ final readonly class ForecastPageRenderer
             round($rawPosition->latitude, self::PRECISION),
             round($rawPosition->longitude, self::PRECISION),
         );
-        $topic = ForecastChannel::topic($position);
         $now = $this->clock->now();
         $today = $now->setTime(0, 0);
-        $lastEventId = null;
-        $dispatchedFetch = false;
+        $fetchFailed = false;
         $staleAt = null;
 
         $days = [];
         foreach ([$today, $today->modify('+1 day')] as $day) {
             $forecast = $this->repository->findOneForDay($position, $day);
 
+            // Missing or stale: fetch synchronously (short HTTP timeout bounds the wait),
+            // then re-read — the handler persisted the fresh row.
             if (null === $forecast || $forecast->isStale($now)) {
-                // Only when something is actually being fetched: publish a replay
-                // cursor so the client can catch the fetch-complete update via
-                // Last-Event-ID. Fresh pages need no stream replay (avoids resurrecting
-                // stale history). The Turbo target id is keyed in UTC in the template,
-                // so it matches the worker's publish regardless of process timezone.
-                if (!$dispatchedFetch) {
-                    $lastEventId = $this->hub->publish(new Update(
-                        $topic,
-                        type: self::REPLAY_CURSOR_EVENT_TYPE,
-                    ));
-                    $dispatchedFetch = true;
+                try {
+                    ($this->fetchForecast)(new FetchForecast($position, $day));
+                    $forecast = $this->repository->findOneForDay($position, $day);
+                } catch (OpenMeteoExceptionInterface $e) {
+                    $this->logger->warning('Forecast fetch failed, rendering without fresh data.', [
+                        'day' => $day->format('Y-m-d'),
+                        'exception' => $e,
+                    ]);
                 }
+            }
 
-                $this->bus->dispatch(new FetchForecast($position, $day));
+            if (null === $forecast || $forecast->isStale($now)) {
+                // Still nothing fresh (fetch failed, or the API returned no hourly block):
+                // render what we have, uncached, so the next visitor retries.
+                $fetchFailed = true;
             } else {
                 // Track the earliest staleness deadline across the displayed days.
                 $deadline = $forecast->staleAt();
@@ -83,16 +82,13 @@ final readonly class ForecastPageRenderer
             $days[] = ['day' => $day, 'forecast' => $forecast];
         }
 
-        // Live (Mercure stream + auth cookie) only while a fetch is pending; a fully
-        // fresh page is static for the rest of its freshness window.
-        $live = $dispatchedFetch;
-
-        // AMP carries no custom JS, so it can't run the live stream. Serve AMP only for a
-        // fully fresh (cacheable) page; while a fetch is pending, redirect to the canonical
-        // page so a JS client gets the live updates. AMP is only wired for saved spots.
-        if ($amp && $live && null !== $spot) {
-            return new RedirectResponse(
-                $this->urlGenerator->generate('forecast_spot', ['slug' => $spot->slug]),
+        // No fresh data to show: dedicated storm page, 503 so crawlers retry later.
+        // Never cached (no public headers), so the next visit re-attempts the fetch.
+        if ($fetchFailed) {
+            return new Response(
+                $this->twig->render('error/weather_unavailable.html.twig'),
+                Response::HTTP_SERVICE_UNAVAILABLE,
+                ['Retry-After' => '60'],
             );
         }
 
@@ -100,9 +96,8 @@ final readonly class ForecastPageRenderer
             ? $this->reverseGeocoder->address($position, $this->localeSwitcher->getLocale())
             : null;
 
-        // Advertise the AMP variant only when the canonical page is fresh (so the linked AMP
-        // page won't itself redirect) and indexable (saved spots only).
-        $amphtml = !$amp && !$live && null !== $spot
+        // AMP is only wired for saved spots.
+        $amphtml = !$amp && null !== $spot
             ? $this->urlGenerator->generate('forecast_spot_amp', ['slug' => $spot->slug], UrlGeneratorInterface::ABSOLUTE_URL)
             : null;
 
@@ -112,17 +107,13 @@ final readonly class ForecastPageRenderer
             'address' => $address,
             'amphtml' => $amphtml,
             'days' => $days,
-            'lastEventId' => $lastEventId,
-            'live' => $live,
             'position' => $position,
             'spot' => $spot,
-            'topic' => $topic,
         ]));
 
-        // Cache only when fully fresh (no loading state, no Set-Cookie from the stream):
-        // public for the remaining freshness window, so Souin serves it until the
-        // forecast goes stale (≤ 1 h after it was fetched).
-        if (!$live && null !== $staleAt) {
+        // Cache only when fully fresh: public for the remaining freshness window, so Souin
+        // serves it until the forecast goes stale (≤ 1 h after it was fetched).
+        if (null !== $staleAt) {
             $maxAge = max(0, $staleAt->getTimestamp() - $now->getTimestamp());
             $response->setPublic();
             $response->setMaxAge($maxAge);

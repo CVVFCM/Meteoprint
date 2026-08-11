@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
-use App\Bridge\OpenMeteo\Message\FetchForecast;
+use App\Bridge\OpenMeteo\OpenMeteoClient;
 use App\Entity\Forecast;
 use App\Entity\Spot;
 use App\Entity\SpotType;
@@ -12,33 +12,40 @@ use App\ValueObject\ForecastSlot;
 use App\ValueObject\Geo;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
-use Symfony\Component\Mercure\HubInterface;
-use Symfony\Component\Mercure\Jwt\LcobucciFactory;
-use Symfony\Component\Mercure\Jwt\TokenFactoryInterface;
-use Symfony\Component\Mercure\Update;
-use Symfony\Component\Messenger\Transport\InMemory\InMemoryTransport;
+use Symfony\Component\HttpClient\Exception\TransportException;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
 
 final class ForecastControllerTest extends WebTestCase
 {
-    public function testRendersTwoLoadingColumnsAndDispatchesPerDay(): void
+    public function testMissFetchesSynchronouslyAndRendersCacheablePage(): void
     {
         $client = static::createClient();
-        $hub = new TestHub('forecast-cursor-1');
-        static::getContainer()->set(HubInterface::class, $hub);
 
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $em->createQuery('DELETE FROM '.Forecast::class)->execute();
 
+        // One OpenMeteo response per missing day (today, then tomorrow).
+        static::getContainer()->set(OpenMeteoClient::class, new OpenMeteoClient(new MockHttpClient([
+            $this->openMeteoResponse(new \DateTimeImmutable('today')),
+            $this->openMeteoResponse(new \DateTimeImmutable('tomorrow')),
+        ], 'https://api.open-meteo.com')));
+
         $crawler = $client->request('GET', '/forecast/48.85/2.35');
 
         self::assertResponseIsSuccessful();
-        self::assertCount(1, $crawler->filter('turbo-mercure-stream-source'));
+        // The fetch happened during the request: page is complete and cacheable.
         self::assertCount(2, $crawler->filter('.day'));
-        self::assertCount(2, $crawler->filter('.day__loading'));
-        self::assertSame(
-            'https://localhost/.well-known/mercure?topic=forecast%2F48.85%2F2.35&lastEventID=forecast-cursor-1&Last-Event-ID=forecast-cursor-1',
-            (string) $crawler->filter('turbo-mercure-stream-source')->attr('src'),
+        self::assertCount(0, $crawler->filter('.day__loading'));
+        $cacheControl = (string) $client->getResponse()->headers->get('Cache-Control');
+        self::assertStringContainsString('public', $cacheControl);
+        self::assertGreaterThan(0, $client->getResponse()->getMaxAge());
+        $weatherLabels = array_map(
+            $this->normalizeText(...),
+            $crawler->filter('.slot__weather-label')->each(static fn ($node): string => $node->text()),
         );
+        self::assertContains('Plutot degage', $weatherLabels);
+        self::assertContains('Pluie moderee', $weatherLabels);
         self::assertStringContainsString('Meteoprint', trim($crawler->filter('title')->text()));
         self::assertNotSame('', (string) $crawler->filter('meta[name="description"]')->attr('content'));
         self::assertSame('noindex,follow', (string) $crawler->filter('meta[name="robots"]')->attr('content'));
@@ -46,27 +53,46 @@ final class ForecastControllerTest extends WebTestCase
         self::assertCount(0, $crawler->filter('meta[property="og:url"]'));
         // Coordinate pages have no saved spot — nothing to star.
         self::assertCount(0, $crawler->filter('.forecast__favorite'));
-        self::assertCount(1, $hub->updates);
-        self::assertSame(['forecast/48.85/2.35'], $hub->updates[0]->getTopics());
-        self::assertSame('forecast.cursor', $hub->updates[0]->getType());
-
-        $transport = static::getContainer()->get('messenger.transport.async');
-        self::assertInstanceOf(InMemoryTransport::class, $transport);
-        $sent = $transport->getSent();
-        self::assertCount(2, $sent, 'one FetchForecast dispatched per missing day');
-        foreach ($sent as $envelope) {
-            self::assertInstanceOf(FetchForecast::class, $envelope->getMessage());
-        }
     }
 
-    public function testFreshForecastsRenderWithoutReplayCursorOrDispatch(): void
+    public function testOpenMeteoFailureRendersStormErrorPage(): void
     {
         $client = static::createClient();
-        $hub = new TestHub('forecast-cursor-1');
-        static::getContainer()->set(HubInterface::class, $hub);
 
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $em->createQuery('DELETE FROM '.Forecast::class)->execute();
+
+        static::getContainer()->set(OpenMeteoClient::class, new OpenMeteoClient(new MockHttpClient(
+            static fn (): MockResponse => throw new TransportException('Connection timed out'),
+            'https://api.open-meteo.com',
+        )));
+
+        $crawler = $client->request('GET', '/forecast/48.85/2.35');
+
+        // Dedicated storm page: 503 (crawlers retry later), never cached, reload link.
+        self::assertResponseStatusCodeSame(503);
+        self::assertSame('60', $client->getResponse()->headers->get('Retry-After'));
+        self::assertCount(1, $crawler->filter('.weather-error'));
+        self::assertCount(1, $crawler->filter('.weather-error__art .wi-part--bolt'));
+        self::assertCount(1, $crawler->filter('a.weather-error__retry'));
+        self::assertSame('noindex,follow', (string) $crawler->filter('meta[name="robots"]')->attr('content'));
+        $cacheControl = (string) $client->getResponse()->headers->get('Cache-Control');
+        self::assertStringNotContainsString('public', $cacheControl);
+        self::assertStringNotContainsString('max-age', $cacheControl);
+    }
+
+    public function testFreshForecastsRenderCacheableWithoutFetching(): void
+    {
+        $client = static::createClient();
+
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $em->createQuery('DELETE FROM '.Forecast::class)->execute();
+
+        // Any HTTP call would fail loudly: fresh rows must be served straight from the DB.
+        static::getContainer()->set(OpenMeteoClient::class, new OpenMeteoClient(new MockHttpClient(
+            static fn (): MockResponse => throw new TransportException('unexpected OpenMeteo call'),
+            'https://api.open-meteo.com',
+        )));
 
         $position = new Geo(48.85, 2.35);
         $generatedAt = new \DateTimeImmutable('now');
@@ -78,8 +104,7 @@ final class ForecastControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/forecast/48.85/2.35');
 
         self::assertResponseIsSuccessful();
-        // Fully fresh → static, cacheable page: no live stream source, public TTL.
-        self::assertCount(0, $crawler->filter('turbo-mercure-stream-source'));
+        // Fully fresh → static, cacheable page with a public TTL.
         $cacheControl = (string) $client->getResponse()->headers->get('Cache-Control');
         self::assertStringContainsString('public', $cacheControl);
         self::assertGreaterThan(0, $client->getResponse()->getMaxAge());
@@ -92,18 +117,11 @@ final class ForecastControllerTest extends WebTestCase
         self::assertContains('Pluie moderee', $weatherLabels);
         // The daily page must never reference the hourly portrait print stylesheet.
         self::assertCount(0, $crawler->filter('link[rel="stylesheet"][href*="forecast-hours"]'));
-        self::assertCount(0, $hub->updates);
-
-        $transport = static::getContainer()->get('messenger.transport.async');
-        self::assertInstanceOf(InMemoryTransport::class, $transport);
-        self::assertCount(0, $transport->getSent());
     }
 
     public function testSlugRouteRendersSpotNameAndReusesRoundedForecastCoordinates(): void
     {
         $client = static::createClient();
-        $hub = new TestHub('forecast-cursor-1');
-        static::getContainer()->set(HubInterface::class, $hub);
 
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $em->createQuery('DELETE FROM '.Forecast::class)->execute();
@@ -122,8 +140,7 @@ final class ForecastControllerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSame('CNHS', trim($crawler->filter('.forecast__spot')->text()));
-        // Fully fresh forecast → static, cacheable page: no live stream, public TTL.
-        self::assertCount(0, $crawler->filter('turbo-mercure-stream-source'));
+        // Fully fresh forecast → static, cacheable page with a public TTL.
         $cacheControl = (string) $client->getResponse()->headers->get('Cache-Control');
         self::assertStringContainsString('public', $cacheControl);
         self::assertGreaterThan(0, $client->getResponse()->getMaxAge());
@@ -147,11 +164,6 @@ final class ForecastControllerTest extends WebTestCase
         );
         self::assertContains('Plutot degage', $weatherLabels);
         self::assertContains('Pluie moderee', $weatherLabels);
-        self::assertCount(0, $hub->updates);
-
-        $transport = static::getContainer()->get('messenger.transport.async');
-        self::assertInstanceOf(InMemoryTransport::class, $transport);
-        self::assertCount(0, $transport->getSent());
     }
 
     public function testUnknownSpotSlugIsRejected(): void
@@ -176,6 +188,49 @@ final class ForecastControllerTest extends WebTestCase
         $client->request('GET', '/forecast/48.853/2.35');
 
         self::assertResponseStatusCodeSame(404);
+    }
+
+    private function openMeteoResponse(\DateTimeImmutable $day): MockResponse
+    {
+        return new MockResponse(
+            json_encode($this->forecastBody($day->format('Y-m-d')), \JSON_THROW_ON_ERROR),
+            ['response_headers' => ['content-type' => 'application/json']],
+        );
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function forecastBody(string $date): array
+    {
+        $times = $codes = $isDay = $temperatures = $windSpeeds = $windDirections = $windGusts = [];
+        for ($hour = 0; $hour < 24; ++$hour) {
+            $times[] = \sprintf('%sT%02d:00', $date, $hour);
+            $codes[] = match ($hour) {
+                9 => 1,
+                12 => 63,
+                default => 0,
+            };
+            $isDay[] = $hour >= 7 && $hour < 23 ? 1 : 0;
+            $temperatures[] = 10 + $hour * 0.1;
+            $windSpeeds[] = 5 + $hour;
+            $windDirections[] = ($hour * 10) % 360;
+            $windGusts[] = 14 + $hour;
+        }
+
+        return [
+            'latitude' => 48.85,
+            'longitude' => 2.35,
+            'hourly' => [
+                'time' => $times,
+                'weather_code' => $codes,
+                'is_day' => $isDay,
+                'temperature_2m' => $temperatures,
+                'wind_speed_10m' => $windSpeeds,
+                'wind_direction_10m' => $windDirections,
+                'wind_gusts_10m' => $windGusts,
+            ],
+        ];
     }
 
     /**
@@ -210,37 +265,5 @@ final class ForecastControllerTest extends WebTestCase
             ['e', 'e', 'e', 'a', 'u', 'o', 'i', 'i', ' '],
             trim($text),
         );
-    }
-}
-
-final class TestHub implements HubInterface
-{
-    /**
-     * @var list<Update>
-     */
-    public array $updates = [];
-
-    public function __construct(
-        private readonly string $eventId,
-    ) {
-    }
-
-    public function getPublicUrl(): string
-    {
-        return 'https://localhost/.well-known/mercure';
-    }
-
-    public function getFactory(): TokenFactoryInterface
-    {
-        // The forecast page mints a subscriber-authorization cookie
-        // (mercure(..., {subscribe})), which requires a token factory on the hub.
-        return new LcobucciFactory('!ChangeThisMercureHubJWTSecretKey!');
-    }
-
-    public function publish(Update $update): string
-    {
-        $this->updates[] = $update;
-
-        return $this->eventId;
     }
 }

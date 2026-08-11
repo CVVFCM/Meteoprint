@@ -22,16 +22,15 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * pair.
  *
  * Reuses the exact pipeline of the /hours web pages: same repository cache, and — on a miss
- * or a stale entry — the same FetchHourlyForecastHandler, invoked directly (synchronously)
- * instead of through the async messenger transport, because an MCP client waits for the
- * answer. The side effects (persisted forecast, Mercure publish) are shared with and
- * harmless to the web flow: they warm the cache for everyone.
+ * or a stale entry — the same FetchHourlyForecastHandler, invoked synchronously. The
+ * persisted forecast is shared with and harmless to the web flow: it warms the cache for
+ * everyone.
  *
  * @implements ProcessorInterface<WeatherForecastHourlyQuery, WeatherForecastHourlyResult>
  */
 final readonly class WeatherForecastHourlyProcessor implements ProcessorInterface
 {
-    /** Same grid precision as HourlyForecastPageRenderer / Mercure topics / the DB unique key. */
+    /** Same grid precision as HourlyForecastPageRenderer / the DB unique key. */
     private const int PRECISION = 2;
 
     public function __construct(

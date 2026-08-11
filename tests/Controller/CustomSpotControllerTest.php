@@ -146,7 +146,7 @@ final class CustomSpotControllerTest extends WebTestCase
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $custom = Spot::create('Mon mouillage', 'mon-mouillage', new Geo(43.0, 6.0), SpotType::CUSTOM, createdBy: Uuid::v7());
         $em->persist($custom);
-        // Fresh forecasts for both days keep the page static (no Mercure hub needed).
+        // Fresh forecasts for both days keep the page static (no fetch attempted).
         $slots = [new \App\ValueObject\ForecastSlot(hour: 9, weatherCode: 1, temperature: 15.0, windSpeed: 12.0, windDirection: 90, windGust: 18.0)];
         $em->persist(\App\Entity\Forecast::create($custom->position, new \DateTimeImmutable('today'), $slots, new \DateTimeImmutable('now')));
         $em->persist(\App\Entity\Forecast::create($custom->position, new \DateTimeImmutable('tomorrow'), $slots, new \DateTimeImmutable('now')));

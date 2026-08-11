@@ -168,3 +168,11 @@ spot_new:
         label: Lieu
     submit: Créer le spot
     back: Retour à l'accueil
+
+error:
+    weather:
+        meta_title: 'Avis de grain | Meteoprint'
+        meta_description: 'Notre source météo est momentanément injoignable. Réessayez dans un instant.'
+        title: Avis de grain
+        lead: 'Notre source météo ne répond plus pour le moment. Les grains passent vite : réessayez dans un instant.'
+        retry: Réessayer
