@@ -6,8 +6,9 @@ metadata:
   labels:
     {{- include "meteoprint.labels" . | nindent 4 }}
   annotations:
-    # post-install/post-upgrade against the external database; the deployments roll in
-    # parallel, so migrations must stay backward-compatible with the previous release.
+    # post-install/post-upgrade: runs after the CNPG Cluster (a normal resource) exists.
+    # The deployments roll in parallel, so migrations must stay backward-compatible with
+    # the previous release.
     helm.sh/hook: post-install,post-upgrade
     helm.sh/hook-weight: "-5"
     helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
@@ -36,6 +37,9 @@ spec:
             - doctrine:migrations:migrate
             - --no-interaction
             - --all-or-nothing
+          # DATABASE_URL, from the Secret CNPG generates. See _helpers.tpl.
+          env:
+            {{- include "meteoprint.database.env" . | nindent 12 }}
           envFrom:
             - configMapRef:
                 name: {{ include "meteoprint.fullname" . }}-config

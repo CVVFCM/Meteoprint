@@ -32,7 +32,7 @@ Generate a **highly readable, printable weather summary** for a French location:
 
 Durable constraints (confirmed, future work must respect):
 
-- **Near-zero hosting cost** — free tiers (Neon serverless Postgres, small OKE nodes) are permanent, not a phase. Features must stay cheap: aggressive caching, no always-on workers, DB must be able to autosuspend.
+- **Near-zero hosting cost** — free tiers (small OKE nodes, which also run Postgres) are permanent, not a phase. Features must stay cheap: aggressive caching, no always-on workers, a small database volume.
 - **Printed bulletin content stays French-only** regardless of UI locale (race committees are French). UI chrome is fr+en.
 - **No user accounts, ever** — localStorage visitor UUID is a product stance (privacy, zero friction), not a shortcut. Favorites/custom spots key on it.
 - **Print output is frozen** — the A4 layouts are validated with real users; print snapshots must pass unregenerated. Changes need explicit sign-off.

@@ -104,16 +104,11 @@ jobs:
 
             -   name: Helm deploy
                 run: |
-                    # --set-file, not --set: helm gives commas and backslashes special
-                    # meaning in --set values, and a DSN password may contain either.
-                    printf '%s' "${{ secrets.DATABASE_URL }}" > "$RUNNER_TEMP/database-url"
                     helm upgrade --install meteoprint .infra/helm/meteoprint \
                       --namespace meteoprint --create-namespace \
                       --set image.tag="${{ github.sha }}" \
-                      --set-file externalDatabase.url="$RUNNER_TEMP/database-url" \
                       --set secrets.appSecret="${{ secrets.APP_SECRET }}" \
                       --wait --rollback-on-failure --timeout 5m
-                    rm -f "$RUNNER_TEMP/database-url"
             -   name: Purge Cloudflare cache
                 env:
                     CF_ZONE: ${{ secrets.CLOUDFLARE_ZONE_ID }}

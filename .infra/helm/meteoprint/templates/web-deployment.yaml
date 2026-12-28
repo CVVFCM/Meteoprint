@@ -41,17 +41,23 @@ spec:
             - name: admin
               containerPort: 2019
               protocol: TCP
+          # DATABASE_URL, from the Secret CNPG generates. See _helpers.tpl.
+          env:
+            {{- include "meteoprint.database.env" . | nindent 12 }}
           envFrom:
             - configMapRef:
                 name: {{ include "meteoprint.fullname" . }}-config
             - secretRef:
                 name: {{ include "meteoprint.fullname" . }}-secret
+          # Generous on purpose: docker-entrypoint waits for the database and applies the
+          # migrations BEFORE FrankenPHP binds :80, so nothing answers until then. A
+          # shorter budget kills the pod mid-wait and restarts the whole sequence.
           startupProbe:
             httpGet:
               path: /
               port: http
-            periodSeconds: 3
-            failureThreshold: 20
+            periodSeconds: 5
+            failureThreshold: 60
           readinessProbe:
             httpGet:
               path: /

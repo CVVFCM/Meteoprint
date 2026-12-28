@@ -1,0 +1,37 @@
+# The application's PostgreSQL, run by the CloudNativePG operator already installed in
+# the cluster (cnpg-system). The operator creates the -rw Service and the -app Secret
+# holding the owner's generated credentials, which the pods build DATABASE_URL from —
+# no database credential passes through CD.
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: {{ include "meteoprint.database.clusterName" . }}
+  labels:
+    {{- include "meteoprint.labels" . | nindent 4 }}
+    app.kubernetes.io/component: database
+  annotations:
+    # The data outlives the release: `helm uninstall` and rollbacks must never take the
+    # database with them. Deleting it is a deliberate `kubectl delete cluster`.
+    helm.sh/resource-policy: keep
+spec:
+  instances: {{ .Values.database.instances }}
+  imageName: {{ include "meteoprint.database.image" . | quote }}
+  bootstrap:
+    initdb:
+      database: {{ .Values.database.name | quote }}
+      owner: {{ .Values.database.owner | quote }}
+      # CNPG defaults to the "C" locale, where lower('É') stays 'É' and the
+      # case-insensitive spot search misses accented names. The builtin provider does not
+      # depend on the image's libc, so an image update can never invalidate text indexes.
+      # Only read when the database is created: changing it later has no effect.
+      encoding: UTF8
+      localeProvider: builtin
+      builtinLocale: C.UTF-8
+  storage:
+    storageClass: {{ .Values.database.storage.storageClass | quote }}
+    size: {{ .Values.database.storage.size | quote }}
+  postgresql:
+    parameters:
+      {{- toYaml .Values.database.parameters | nindent 6 }}
+  resources:
+    {{- toYaml .Values.database.resources | nindent 4 }}
