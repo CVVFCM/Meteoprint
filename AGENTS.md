@@ -42,7 +42,7 @@ Bridge pattern for third-party integrations. Each external service lives under `
 ## Stack
 
 - **PHP 8.5+**, Symfony 8.2.*
-- **Doctrine ORM 3** + migrations + fixtures (dev/test), **PostgreSQL 18**
+- **Doctrine ORM 3** + migrations + fixtures (dev/test), **PostgreSQL 19**
 - **FrankenPHP** (Caddy) as the runtime — see `Dockerfile`, `.infra/docker/php/Caddyfile`
 - **AssetMapper** + importmap for frontend (`assets/`, `importmap.php`); no Node build
 - Translations via `symfony/translation`

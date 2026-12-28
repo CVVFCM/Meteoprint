@@ -55,11 +55,11 @@ database:
   instances: 1
   # The serverVersion Doctrine is told: keep it in line with image.tag. Raising the major
   # makes CNPG run pg_upgrade in place, with an outage and no way back.
-  postgresMajor: 18
+  postgresMajor: 19
   # CNPG only upgrades majors between images of the same Debian release: keep the suffix.
   image:
     repository: ghcr.io/cloudnative-pg/postgresql
-    tag: 18-standard-trixie
+    tag: 19-standard-trixie
   name: meteoprint
   owner: meteoprint
   # The class allows expansion: raising `size` grows the volume in place.
