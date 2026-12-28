@@ -1,13 +1,18 @@
 mcp:
-    app: 'meteoprint'
-    version: '1.0.0'
-    description: 'Bulletin météo pour la voile : prévisions du jour et du lendemain par coordonnées.'
-    client_transports:
-        stdio: false
-        http: true
-    http:
-        path: '/mcp'
-        session:
-            store: 'file'
-            directory: '%kernel.cache_dir%/mcp-sessions'
-            ttl: 3600
+    servers:
+        default:
+            name: 'meteoprint'
+            version: '1.0.0'
+            description: 'Bulletin météo pour la voile : prévisions du jour et du lendemain par coordonnées.'
+            transports:
+                stdio: false
+                http: true
+            http:
+                path: '/mcp'
+                # Anything but localhost is refused (403) unless listed here.
+                allowed_hosts: ['meteoprint.cvvfcm.fr', 'localhost', '127.0.0.1']
+            session:
+                store: 'file'
+                directory: '%kernel.cache_dir%/mcp-sessions'
+                ttl: 3600
+            registry: '*'

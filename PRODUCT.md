@@ -37,7 +37,7 @@ Durable constraints (confirmed, future work must respect):
 - **No user accounts, ever** — localStorage visitor UUID is a product stance (privacy, zero friction), not a shortcut. Favorites/custom spots key on it.
 - **Print output is frozen** — the A4 layouts are validated with real users; print snapshots must pass unregenerated. Changes need explicit sign-off.
 
-Technical facts: Symfony 8.1 / FrankenPHP (worker mode), AssetMapper + importmap (no Node build), Turbo Drive, AMP variants of forecast pages (75 KB style cap, no inline styles/JS), pages byte-identical for every visitor (shared caches) — personalization is client-side only. Forecast pages 503 with a themed error page when the weather source is unreachable.
+Technical facts: Symfony 8.2 / FrankenPHP (worker mode), AssetMapper + importmap (no Node build), Turbo Drive, AMP variants of forecast pages (75 KB style cap, no inline styles/JS), pages byte-identical for every visitor (shared caches) — personalization is client-side only. Forecast pages 503 with a themed error page when the weather source is unreachable.
 
 ## Brand Commitments
 

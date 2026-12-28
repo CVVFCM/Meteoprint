@@ -1,11 +1,5 @@
 {
     "mcpServers": {
-        "symfony-ai-mate": {
-            "command": "make",
-            "args": [
-                "mate"
-            ]
-        },
         "chrome-devtools": {
             "command": "npx",
             "args": [

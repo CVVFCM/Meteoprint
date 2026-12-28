@@ -86,10 +86,6 @@ test: vendor/
 stan: vendor/
 	@$(DOCKER_COMPOSE) exec -T php ./vendor/bin/phpstan analyse --ansi --memory-limit 1G
 
-.PHONY: mate
-mate: ## Run the mate command
-	@$(DOCKER_COMPOSE) exec php ./vendor/bin/mate serve --force-keep-alive
-
 node_modules/: ## Install node modules (Playwright stack)
 	@npx -y playwright install --with-deps
 	@npm install
