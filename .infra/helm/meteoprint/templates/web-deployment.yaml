@@ -57,6 +57,8 @@ spec:
               path: /
               port: http
             periodSeconds: 5
+            # The first request after a start can take more than the default 1s.
+            timeoutSeconds: 5
             failureThreshold: 60
           readinessProbe:
             httpGet:

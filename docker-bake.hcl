@@ -17,7 +17,8 @@ group "default" {
 target "app" {
     tags = [for t in split(",", TAGS) : "${IMAGE_PREFIX}app:${t}"]
 
-    platforms = ["linux/amd64", "linux/arm64"]
+    # Production nodes are arm64 only. Add amd64 back on a native runner, not under QEMU.
+    platforms = ["linux/arm64"]
 
     args = {
         EXTERNAL_USER_ID = EXTERNAL_USER_ID

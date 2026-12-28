@@ -5,24 +5,27 @@ on:
         types: [ published ]
     push:
         branches: [ main ]
+        # Root-level docs are not part of the image.
+        paths-ignore: [ '*.md' ]
     workflow_dispatch:
 
 concurrency:
-    group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
-    cancel-in-progress: true
+    # One deploy at a time, and never killed halfway through a Helm upgrade.
+    group: ${{ github.workflow }}
+    cancel-in-progress: false
 
 jobs:
     build:
         name: Build prod images
-        runs-on: ubuntu-latest
+        # The cluster nodes are arm64: build natively. Compiling FrankenPHP and the PHP
+        # extensions under QEMU took over 30 minutes.
+        runs-on: ubuntu-24.04-arm
         permissions:
             contents: read
             packages: write
         steps:
             -   name: Checkout
                 uses: actions/checkout@v7
-            -   name: Set up QEMU
-                uses: docker/setup-qemu-action@v4
             -   name: Set up Docker Buildx
                 uses: docker/setup-buildx-action@v4
             -   name: Docker login
@@ -50,10 +53,6 @@ jobs:
                         docker-bake.hcl
                     targets: app
                     push: true
-                    set: |
-                        app.cache-from=type=gha,scope=app-main
-                        app.cache-from=type=gha,scope=app-${{ github.ref_name }}
-                        app.cache-to=type=gha,scope=app-${{ github.ref_name }},mode=max
     deploy-prod:
         name: Deploy to PROD
         runs-on: ubuntu-latest
