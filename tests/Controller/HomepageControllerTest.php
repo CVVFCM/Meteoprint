@@ -30,6 +30,25 @@ final class HomepageControllerTest extends WebTestCase
         self::assertNotSame('', (string) $crawler->filter('meta[property="og:description"]')->attr('content'));
     }
 
+    public function testHomepageShowsThePrintedSheetAndItsEntryPanels(): void
+    {
+        $client = static::createClient();
+        $crawler = $client->request('GET', '/');
+
+        self::assertResponseIsSuccessful();
+        self::assertNotSame('', (string) $crawler->filter('input[name="place_search[place]"]')->attr('placeholder'));
+        self::assertNotSame('', (string) $crawler->filter('img.home__sheet')->attr('alt'));
+
+        $departments = $crawler->filter('.home__departments-list a');
+        self::assertSame('/spots/departement/08', (string) $departments->first()->attr('href'));
+        self::assertCount(9, $departments);
+        self::assertSame('/forecast/cvvfcm/hours', (string) $crawler->filter('.home__hourly .home__panel-link')->attr('href'));
+
+        // Same bytes for everyone: the favorites panel ships empty and hydrates client-side.
+        self::assertCount(1, $crawler->filter('.home__favorites[data-controller="favorites-list"]'));
+        self::assertCount(0, $crawler->filter('.home__favorites-item'));
+    }
+
     public function testValidSelectionRedirectsToForecast(): void
     {
         $client = static::createClient();

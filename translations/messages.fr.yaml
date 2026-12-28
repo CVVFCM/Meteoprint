@@ -4,6 +4,12 @@ seo:
 a11y:
     skip_to_content: Aller au contenu
 
+nav:
+    departments: Clubs et villes
+
+footer:
+    club: Un outil du Club de Voile des Vieilles-Forges
+
 homepage:
     title: Météo imprimable
     subtitle: Recherchez un lieu pour générer son bulletin météo.
@@ -12,21 +18,30 @@ homepage:
     submit: Voir la météo
     search:
         label: Lieu
+        placeholder: Club, ville ou lieu
         group:
             spots: Clubs FFVoile
             cities: Villes
             places: Lieux
-    intro:
-        lead: Meteoprint génère un bulletin météo clair et imprimable, pour aujourd'hui et demain, sur n'importe quel lieu ou club FFVoile — pensé pour être affiché.
     browse_departments: 'Parcourir les clubs et villes par département'
+    sheet:
+        daily_alt: "Exemple de bulletin imprimé sur une feuille A4 : aujourd'hui et demain, cinq créneaux par jour, avec le temps, la température et le vent."
+    departments:
+        title: Par département
+        link_label: 'Département %code%'
+        all: Tous les départements
+    hourly:
+        title: Heure par heure
+        body: De 6 h à 20 h, sur une feuille A4 portrait.
+        example: "Voir l'exemple du CVVFCM"
     uses:
         title: Pour le comité de course
-        body: Pendant une régate, le comité de course doit afficher la météo du jour au tableau officiel. Les sites météo grand public sont chargés et s'impriment mal. Meteoprint produit un bulletin propre au format A4 paysage — vent en nœuds, direction, rafales, par créneaux (matin, midi, après-midi, soir) — prêt à être imprimé et épinglé.
+        body: Pendant une régate, le comité de course doit afficher la météo du jour au tableau officiel. Les sites météo grand public sont chargés et s'impriment mal. Meteoprint produit un bulletin propre au format A4 paysage — vent en nœuds, direction, rafales, par créneaux — prêt à être imprimé et épinglé.
     how:
         title: Comment ça marche
         step1: Recherchez un lieu ou un club FFVoile.
         step2: Le bulletin d'aujourd'hui et de demain se génère automatiquement.
-        step3: Imprimez (Ctrl/Cmd + P) — la mise en page paysage est déjà prête.
+        step3: "Imprimez : la mise en page paysage est déjà prête."
     favorites:
         title: Mes spots favoris
         empty: Aucun favori pour l'instant. Ouvrez la météo d'un lieu et touchez l'étoile pour l'ajouter ici.
@@ -49,7 +64,7 @@ legal:
     back: Retour à l'accueil
     editor:
         title: Éditeur
-        body: 'Le site Meteoprint est édité à titre personnel et non commercial par Yohan Giarelli, directeur de la publication. Contact via le dépôt du projet : github.com/cvvfcm/meteoprint.'
+        body: 'Le site Meteoprint est un outil du Club de Voile des Vieilles-Forges de Charleville-Mézières (CVVFCM), qui l''édite à titre non commercial. Directeur de la publication : Yohan Giarelli. Contact via le dépôt du projet : github.com/cvvfcm/meteoprint.'
     host:
         title: Hébergeur
         body: "Le site est hébergé sur Oracle Cloud Infrastructure (région de Paris, eu-paris-1) — Oracle France SAS, 15 boulevard Charles de Gaulle, 92700 Colombes, France, +33 (0)1 57 60 20 20."
@@ -79,8 +94,8 @@ forecast:
     meta_description_spot: 'Bulletin météo imprimable pour %spot%, avec les prévisions d''aujourd''hui et de demain.'
     meta_description_coordinates: 'Bulletin météo imprimable pour les coordonnées %latitude%, %longitude%, avec les prévisions d''aujourd''hui et de demain.'
     coordinates: 'Coordonnées : %latitude%, %longitude%'
-    department_link: 'Voir la météo du département %department%'
-    back: Retour à l'accueil
+    department_link: 'Département %department%'
+    print: Imprimer le bulletin
     today: Aujourd'hui
     tomorrow: Demain
     loading: Récupération de la météo…
@@ -103,8 +118,8 @@ forecast:
         meta_title_spot: 'Météo heure par heure de %spot% | Meteoprint'
         meta_description_spot: 'Météo heure par heure imprimable pour %spot%, avec les prévisions d''aujourd''hui de 6h à 20h.'
         meta_description_coordinates: 'Météo heure par heure imprimable pour les coordonnées %latitude%, %longitude%, avec les prévisions d''aujourd''hui de 6h à 20h.'
-        link: Voir la météo heure par heure
-        daily_link: Voir le bulletin par créneaux
+        link: Heure par heure
+        daily_link: Aujourd'hui et demain
 
 weather:
     code:

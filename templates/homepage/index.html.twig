@@ -7,6 +7,7 @@
 {% block body %}
     <main id="main" class="home">
         <section class="home__hero">
+            {{ include('homepage/_sky.svg.twig') }}
             <header class="home__intro">
                 <h1 class="home__title">{{ 'homepage.title'|trans }}</h1>
                 <p class="home__subtitle">{{ 'homepage.subtitle'|trans }}</p>
@@ -20,40 +21,64 @@
                 <div class="home__field">{{ form_row(form.place) }}</div>
                 <button type="submit" class="home__submit">{{ 'homepage.submit'|trans }}</button>
             {{ form_end(form) }}
+
+            {# The product itself: a real printed bulletin, kept as a dated example. #}
+            <img class="home__sheet" src="{{ asset('images/bulletin-jour.webp') }}" width="1120" height="792" alt="{{ 'homepage.sheet.daily_alt'|trans }}">
+            {{ include('homepage/_lake.svg.twig') }}
         </section>
 
         <section class="home__content">
-            {# Identical HTML for every visitor (the service worker caches navigations);
-               the list is fetched client-side with the localStorage visitor id. #}
-            <section class="home__favorites"
-                     data-controller="favorites-list"
-                     data-favorites-list-confirm-value="{{ 'homepage.favorites.delete_confirm'|trans }}"
-                     data-favorites-list-delete-label-value="{{ 'homepage.favorites.delete'|trans }}"
-                     data-favorites-list-hours-label-value="{{ 'forecast.hours.link'|trans }}">
-                <h2>{{ 'homepage.favorites.title'|trans }}</h2>
-                <ul class="home__favorites-list" data-favorites-list-target="list" hidden></ul>
-                <p class="home__favorites-empty" data-favorites-list-target="empty" hidden>{{ 'homepage.favorites.empty'|trans }}</p>
-                <p class="home__favorites-add"><a href="{{ path('spot_new') }}">{{ 'homepage.favorites.add_spot'|trans }}</a></p>
-            </section>
+            <div class="home__panels">
+                {# Identical HTML for every visitor (the service worker caches navigations);
+                   the list is fetched client-side with the localStorage visitor id. #}
+                <section class="home__favorites"
+                         data-controller="favorites-list"
+                         data-favorites-list-confirm-value="{{ 'homepage.favorites.delete_confirm'|trans }}"
+                         data-favorites-list-delete-label-value="{{ 'homepage.favorites.delete'|trans }}"
+                         data-favorites-list-hours-label-value="{{ 'forecast.hours.link'|trans }}">
+                    <h2>{{ 'homepage.favorites.title'|trans }}</h2>
+                    <ul class="home__favorites-list" data-favorites-list-target="list" hidden></ul>
+                    <p class="home__favorites-empty" data-favorites-list-target="empty" hidden>{{ 'homepage.favorites.empty'|trans }}</p>
+                    <p class="home__favorites-add"><a href="{{ path('spot_new') }}">{{ 'homepage.favorites.add_spot'|trans }}</a></p>
+                </section>
 
-            <p class="home__lead">{{ 'homepage.intro.lead'|trans }}</p>
-            <p class="home__browse">
-                <a href="{{ path('spot_departments') }}">{{ 'homepage.browse_departments'|trans }}</a>
-            </p>
+                {# Static shortcuts to coastal departments (and the home club's): the homepage
+                   must not depend on the database. #}
+                <section class="home__departments">
+                    <h2>{{ 'homepage.departments.title'|trans }}</h2>
+                    <ul class="home__departments-list">
+                        {% for code in ['08', '13', '17', '22', '29', '35', '44', '56', '83'] %}
+                            <li><a href="{{ path('spot_department', {department: code}) }}" aria-label="{{ 'homepage.departments.link_label'|trans({'%code%': code}) }}">{{ code }}</a></li>
+                        {% endfor %}
+                    </ul>
+                    <p><a class="home__panel-link" href="{{ path('spot_departments') }}">{{ 'homepage.departments.all'|trans }}</a></p>
+                </section>
 
-            <article class="home__block">
-                <h2>{{ 'homepage.uses.title'|trans }}</h2>
-                <p>{{ 'homepage.uses.body'|trans }}</p>
-            </article>
+                <section class="home__hourly">
+                    <h2>{{ 'homepage.hourly.title'|trans }}</h2>
+                    <p>{{ 'homepage.hourly.body'|trans }}</p>
+                    <p><a class="home__panel-link" href="{{ path('forecast_spot_hours', {slug: 'cvvfcm'}) }}">{{ 'homepage.hourly.example'|trans }}</a></p>
+                    <div class="home__hourly-sheet">
+                        <img src="{{ asset('images/bulletin-heures.webp') }}" width="640" height="905" alt="" loading="lazy">
+                    </div>
+                </section>
+            </div>
 
-            <article class="home__block">
-                <h2>{{ 'homepage.how.title'|trans }}</h2>
-                <ol class="home__steps">
-                    <li>{{ 'homepage.how.step1'|trans }}</li>
-                    <li>{{ 'homepage.how.step2'|trans }}</li>
-                    <li>{{ 'homepage.how.step3'|trans }}</li>
-                </ol>
-            </article>
+            <div class="home__about">
+                <article class="home__block">
+                    <h2>{{ 'homepage.uses.title'|trans }}</h2>
+                    <p>{{ 'homepage.uses.body'|trans }}</p>
+                </article>
+
+                <article class="home__block">
+                    <h2>{{ 'homepage.how.title'|trans }}</h2>
+                    <ol class="home__steps">
+                        <li>{{ 'homepage.how.step1'|trans }}</li>
+                        <li>{{ 'homepage.how.step2'|trans }}</li>
+                        <li>{{ 'homepage.how.step3'|trans }}</li>
+                    </ol>
+                </article>
+            </div>
 
             <article class="home__block home__faq">
                 <h2>{{ 'homepage.faq.title'|trans }}</h2>

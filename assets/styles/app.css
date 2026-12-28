@@ -8,54 +8,66 @@
 }
 
 /* ------------------------------------------------------------------------- *
- * « La Livrée » design tokens — the racing-dinghy livery.
+ * « Le Plan d'eau » design tokens: the club lake.
  *
  * Screen-scoped ON PURPOSE: print (and only print) must keep resolving the
- * legacy values above, because the @media print block at the end of this file
- * does not override every property that reads these variables (e.g. the
- * .day__title border, .forecast__coords color). Printing from a browser in
- * dark mode also falls back to the legacy values, since the dark blocks below
- * match "screen" only. Do not move these out of @media screen.
+ * legacy values above, because the @media print block of this file does not
+ * override every property that reads these variables (e.g. the .day__title
+ * border, .forecast__coords color). Printing from a browser in dark mode also
+ * falls back to the legacy values, since the dark blocks below match "screen"
+ * only. Do not move these out of @media screen.
  *
- * Theme model: light is the daytime regatta (sail-white ground, four role
- * colors: regatta blue, spinnaker coral, lime signal, sun gold); dark is the
- * night race (deep navy water, livery colors stay lit). Auto follows
- * prefers-color-scheme unless the visitor pinned a theme: the pre-paint script
- * in base.html.twig stamps <html data-theme="light|dark">, so the dark set is
- * declared twice — once for the auto path (guarded against a pinned light) and
- * once for the pinned dark.
+ * Theme model: light is the lake by day, dark is the lake at night. Auto
+ * follows prefers-color-scheme unless the visitor pinned a theme: the
+ * pre-paint script in base.html.twig stamps <html data-theme="light|dark">, so
+ * the dark set is declared twice, once for the auto path (guarded against a
+ * pinned light) and once for the pinned dark.
  * ------------------------------------------------------------------------- */
 @media screen {
     :root {
         color-scheme: light;
 
         /* legacy names remapped so untouched base rules pick up the new palette */
-        --ink: #12203a;
-        --muted: #55647e;
-        --line: #dbe4f0;
-        --bg: #f7f9fc;
-        --accent: #0b5fce;
-        --accent-strong: #0a4aa6;
+        --ink: #114079;
+        --muted: #46627f;
+        --line: #c9dde6;
+        --bg: #fff;
+        --accent: #166d96;
+        --accent-strong: #114079;
 
-        /* livery tokens */
-        --paper: #eef3fa;
+        /* lake tokens: ground, scenery, panels */
+        --sky: #e4f6ef;
         --surface: #fff;
-        --primary: #0b5fce;
-        --hot: #f4502e;
+        --zebra: #f1f9f6;
+        --facet-clear: #6dcfe3;
+        --facet-deep: #3fb2d2;
+        --facet-mist: #abe3dd;
+        --facet-haze: #85d4de;
+        --hill: #54c164;
+        --hill-lit: #79cd5e;
+        --water: #45b5d4;
+        --water-lit: #66dce9;
+        --water-deep: #2c9fc4;
+        --meadow: #54c164;
+        --on-meadow: #0b2a52;
+        --deep: #114079;
+        --on-deep: #fff;
+        --shallow: #a9e3ee;
+        --on-shallow: #0b2a52;
+        --action: #114079;
+        --action-hover: #0b2a52;
+        --on-action: #fff;
+        --rain: #2c9fc4;
+        --sun: #e9a800;
+        --hot: #c92a3d;
+        --focus: #114079;
+        --shadow-paper: 0 30px 44px -22px rgb(11 42 82 / 55%);
+        --shadow-float: 0 18px 30px -20px rgb(17 64 121 / 50%);
 
-        /* Band variant of the coral: deep enough for the bg-colored band text. */
-        --hot-band: #c93f1c;
-        --lime: #5cb800;
-        --sun: #f5b40a;
-
-        /* type & shape scale — hull curves, soft modern depth */
+        /* type & layout */
         --font-display: "Archivo", system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif;
-        --fs-hero: clamp(2.2rem, 5.5vw, 3.2rem);
-        --radius-s: 6px;
-        --radius-m: 10px;
-        --radius-l: 16px;
-        --shadow-1: 0 1px 3px rgb(18 32 58 / 8%);
-        --shadow-2: 0 12px 32px -14px rgb(18 32 58 / 25%);
+        --gutter: max(1.25rem, calc((100% - 82rem) / 2));
+        --header-height: 4.7rem;
     }
 }
 
@@ -63,44 +75,80 @@
     :root:not([data-theme="light"]) {
         color-scheme: dark;
 
-        --ink: #e9eefb;
-        --muted: #9aabc7;
-        --line: #24365c;
-        --bg: #0a1428;
-        --accent: #4d94ff;
-        --accent-strong: #79b0ff;
-        --paper: #101d38;
-        --surface: #15264a;
-        --primary: #4d94ff;
-        --hot: #ff7a58;
-        --hot-band: #ff7a58;
-        --lime: #86d93c;
+        --ink: #e6f1f7;
+        --muted: #a3bccd;
+        --line: #2b4a66;
+        --bg: #081527;
+        --accent: #7dd3ea;
+        --accent-strong: #b5e7f2;
+        --sky: #0d2038;
+        --surface: #1b3a5e;
+        --zebra: #0e2138;
+        --facet-clear: #1b4a6b;
+        --facet-deep: #16395c;
+        --facet-mist: #17405a;
+        --facet-haze: #14344f;
+        --hill: #1f6a4a;
+        --hill-lit: #2c8257;
+        --water: #17567a;
+        --water-lit: #1f6d90;
+        --water-deep: #114463;
+        --meadow: #1a5b41;
+        --on-meadow: #eefaf3;
+        --deep: #0c2c55;
+        --on-deep: #eaf4fb;
+        --shallow: #154763;
+        --on-shallow: #e6f1f7;
+        --action: #7dd3ea;
+        --action-hover: #b5e7f2;
+        --on-action: #081527;
+        --rain: #6fc7e2;
         --sun: #ffc94d;
-        --shadow-1: 0 1px 3px rgb(0 0 0 / 45%);
-        --shadow-2: 0 12px 32px -14px rgb(0 0 0 / 60%);
+        --hot: #ff8d98;
+        --focus: #ffc94d;
+        --shadow-paper: 0 30px 44px -22px rgb(0 0 0 / 80%);
+        --shadow-float: 0 18px 30px -20px rgb(0 0 0 / 80%);
     }
 }
 
-/* Pinned dark: identical to the auto-dark set above — keep both in sync. */
+/* Pinned dark: identical to the auto-dark set above. Keep both in sync. */
 @media screen {
     :root[data-theme="dark"] {
         color-scheme: dark;
 
-        --ink: #e9eefb;
-        --muted: #9aabc7;
-        --line: #24365c;
-        --bg: #0a1428;
-        --accent: #4d94ff;
-        --accent-strong: #79b0ff;
-        --paper: #101d38;
-        --surface: #15264a;
-        --primary: #4d94ff;
-        --hot: #ff7a58;
-        --hot-band: #ff7a58;
-        --lime: #86d93c;
+        --ink: #e6f1f7;
+        --muted: #a3bccd;
+        --line: #2b4a66;
+        --bg: #081527;
+        --accent: #7dd3ea;
+        --accent-strong: #b5e7f2;
+        --sky: #0d2038;
+        --surface: #1b3a5e;
+        --zebra: #0e2138;
+        --facet-clear: #1b4a6b;
+        --facet-deep: #16395c;
+        --facet-mist: #17405a;
+        --facet-haze: #14344f;
+        --hill: #1f6a4a;
+        --hill-lit: #2c8257;
+        --water: #17567a;
+        --water-lit: #1f6d90;
+        --water-deep: #114463;
+        --meadow: #1a5b41;
+        --on-meadow: #eefaf3;
+        --deep: #0c2c55;
+        --on-deep: #eaf4fb;
+        --shallow: #154763;
+        --on-shallow: #e6f1f7;
+        --action: #7dd3ea;
+        --action-hover: #b5e7f2;
+        --on-action: #081527;
+        --rain: #6fc7e2;
         --sun: #ffc94d;
-        --shadow-1: 0 1px 3px rgb(0 0 0 / 45%);
-        --shadow-2: 0 12px 32px -14px rgb(0 0 0 / 60%);
+        --hot: #ff8d98;
+        --focus: #ffc94d;
+        --shadow-paper: 0 30px 44px -22px rgb(0 0 0 / 80%);
+        --shadow-float: 0 18px 30px -20px rgb(0 0 0 / 80%);
     }
 }
 
@@ -122,11 +170,11 @@
     }
 
     .wi-part--rain {
-        stroke: var(--primary);
+        stroke: var(--rain);
     }
 
     .wi-part--snow {
-        fill: var(--primary);
+        fill: var(--rain);
     }
 
     .wi-part--bolt {
@@ -900,20 +948,38 @@ body {
 }
 
 /* ========================================================================== *
- * « La Livrée » theme — screen only.
+ * « Le Plan d'eau » theme: screen only.
  *
  * Everything below is deliberately wrapped in @media screen (or is a base
  * display:none for elements that must not exist on paper): the print output
  * above must remain byte-identical, and @media print never matches these.
  *
- * Grammar: the racing-dinghy livery. Saturated color-blocked panels, hull-curve
- * radii, soft modern depth, lowercase type, wind as barb notation + numerals.
- * Four role colors: regatta blue, spinnaker coral, lime signal, sun gold.
+ * Grammar: a flat landscape (sky, hills, water) made of straight-cut facets.
+ * Color lives in scenery and in the homepage panels; figures sit on plain
+ * ground. No rounded corners, no uppercase, no gauges, no ruled rows.
  * ========================================================================== */
 
-/* New chrome element: never on paper. */
-.site-header {
+/* Ordered by component, and each BEM element has a single owner: the rule only
+   fires here on unrelated components that happen to share a trailing "a" or state. */
+/* stylelint-disable no-descending-specificity */
+
+/* Screen-only elements: never on paper. */
+.site-header,
+.lake,
+.home__sheet,
+.home__favorites,
+.home__departments,
+.home__hourly,
+.forecast__favorite,
+.forecast__print {
     display: none;
+}
+
+/* The search hint is a screen affordance; the printed homepage keeps its empty field. */
+@media print {
+    .home__field input::placeholder {
+        color: transparent;
+    }
 }
 
 @media screen {
@@ -921,23 +987,140 @@ body {
         font-family: var(--font-display);
     }
 
-    /* --------------------------- chrome band header ----------------------- */
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-display);
+        font-weight: 850;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        text-wrap: balance;
+    }
 
+    /* ------------------------------- scenery ------------------------------ */
+
+    .lake {
+        display: block;
+        pointer-events: none;
+    }
+
+    .lake--sky {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .lake--shore {
+        position: absolute;
+        inset: auto 0 0;
+        width: 100%;
+        height: 3.25rem;
+    }
+
+    .lake__facet {
+        opacity: 0.6;
+    }
+
+    .lake__facet--clear {
+        fill: var(--facet-clear);
+    }
+
+    .lake__facet--deep {
+        fill: var(--facet-deep);
+        opacity: 0.42;
+    }
+
+    .lake__facet--mist {
+        fill: var(--facet-mist);
+    }
+
+    .lake__facet--haze {
+        fill: var(--facet-haze);
+        opacity: 0.42;
+    }
+
+    .lake__hill {
+        fill: var(--hill);
+    }
+
+    .lake__hill--lit {
+        fill: var(--hill-lit);
+        opacity: 0.92;
+    }
+
+    .lake__water {
+        fill: var(--water);
+    }
+
+    .lake__water--lit {
+        fill: var(--water-lit);
+        opacity: 0.5;
+    }
+
+    .lake__water--deep {
+        fill: var(--water-deep);
+        opacity: 0.5;
+    }
+
+    .lake__sail {
+        fill: #fff;
+    }
+
+    .lake__sail--jib,
+    .lake__wake {
+        fill: #fff;
+        opacity: 0.82;
+    }
+
+    .mark {
+        display: block;
+        flex: none;
+        width: 2.35rem;
+        height: 2.35rem;
+    }
+
+    .mark__main {
+        fill: #3fb2d2;
+    }
+
+    .mark__sheet {
+        fill: #fff;
+    }
+
+    .mark__lines {
+        fill: none;
+        stroke: #114079;
+        stroke-width: 3;
+    }
+
+    .mark__jib {
+        fill: #54c164;
+    }
+
+    /* ---------------------------- site header ----------------------------- */
+
+    /* Floats over the scenery so the facets rise behind it: every page opens on a
+       sky-colored head that leaves --header-height free. */
     .site-header {
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 4;
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 0.5rem 1.25rem;
-        padding: 0.8rem 1.25rem;
-        background: var(--primary);
+        gap: 1rem;
+        padding: 1.1rem var(--gutter);
+        color: var(--ink);
     }
 
     .site-header__brand {
-        color: #fff;
-        font-weight: 800;
-        font-stretch: 105%;
-        font-size: 1.25rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        color: inherit;
+        font-weight: 850;
+        font-size: 1.5rem;
         letter-spacing: -0.02em;
         text-decoration: none;
     }
@@ -945,23 +1128,23 @@ body {
     .site-header__nav {
         display: flex;
         align-items: center;
-        gap: 1.25rem;
+        gap: 1.6rem;
     }
 
     .site-header__nav a {
-        color: rgb(255 255 255 / 85%);
+        color: inherit;
         font-weight: 600;
-        font-size: 0.9rem;
+        font-size: 1rem;
         text-decoration: none;
-        transition: color 0.15s ease;
 
-        /* ≥ 24px hit area (WCAG 2.5.8) without moving the visual layout. */
+        /* At least 24px of hit area (WCAG 2.5.8) without moving the layout. */
         padding: 0.5rem 0.25rem;
         margin: -0.5rem -0.25rem;
     }
 
     .site-header__nav a:hover {
-        color: #fff;
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
     }
 
     /* Theme switch: auto (half + rays) / light (rays) / dark (half). */
@@ -969,25 +1152,23 @@ body {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 2.2rem;
-        height: 2.2rem;
+        width: 2.5rem;
+        height: 2.5rem;
         padding: 0;
-        border: 1.5px solid rgb(255 255 255 / 45%);
-        border-radius: 999px;
+        border: 0;
         background: none;
-        color: #fff;
+        color: inherit;
         cursor: pointer;
-        transition: border-color 0.15s ease, background-color 0.15s ease;
+        transition: background-color 0.15s ease;
     }
 
     .site-header__theme:hover {
-        border-color: #fff;
-        background: rgb(255 255 255 / 12%);
+        background: color-mix(in srgb, var(--ink) 10%, transparent);
     }
 
     .site-header__theme-icon {
-        width: 1.15rem;
-        height: 1.15rem;
+        width: 1.4rem;
+        height: 1.4rem;
     }
 
     .site-header__theme[data-theme-state="light"] .theme-icon__half {
@@ -998,49 +1179,196 @@ body {
         opacity: 0;
     }
 
-    /* ------------------------------- headings ----------------------------- */
+    /* --------------------------- shared controls -------------------------- */
 
-    h1,
-    h2,
-    h3 {
-        font-family: var(--font-display);
-        font-stretch: 96%;
-        letter-spacing: -0.015em;
+    /* The cut edge is painted by ::before so clip-path never clips the focus ring. */
+    .home__submit,
+    .forecast__print,
+    .weather-error__retry,
+    .home__favorites-add a {
+        position: relative;
+        z-index: 0;
+        display: inline-block;
+        padding: 0.8rem 1.9rem 0.8rem 1.3rem;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        color: var(--on-action);
+        font-family: inherit;
+        font-weight: 750;
+        font-size: 1.05rem;
+        line-height: 1.4;
+        text-decoration: none;
+        cursor: pointer;
+        transition: none;
+    }
+
+    .home__submit::before,
+    .forecast__print::before,
+    .weather-error__retry::before,
+    .home__favorites-add a::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--action);
+        clip-path: polygon(0 0, 100% 0, calc(100% - 0.7rem) 100%, 0 100%);
+        transition: background-color 0.15s ease;
+    }
+
+    .home__submit:hover,
+    .forecast__print:hover,
+    .weather-error__retry:hover {
+        background: none;
+    }
+
+    .home__submit:hover::before,
+    .forecast__print:hover::before,
+    .weather-error__retry:hover::before {
+        background: var(--action-hover);
+    }
+
+    /* Secondary actions: plain sheets of surface color. */
+    .forecast__back,
+    .forecast__directory,
+    .forecast__view-switch,
+    .forecast__favorite,
+    .spot-departments__back,
+    .spot-directory__back,
+    .spot-new__back,
+    .legal__back {
+        display: inline-block;
+        margin: 0;
+        padding: 0.8rem 1.15rem;
+        border: 0;
+        background: var(--surface);
+        color: var(--ink);
+        font-family: inherit;
+        font-weight: 650;
+        font-size: 1.05rem;
+        line-height: 1.4;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+    }
+
+    .forecast__back:hover,
+    .forecast__directory:hover,
+    .forecast__view-switch:hover,
+    .forecast__favorite:hover,
+    .spot-departments__back:hover,
+    .spot-directory__back:hover,
+    .spot-new__back:hover,
+    .legal__back:hover {
+        background: color-mix(in srgb, var(--surface) 78%, var(--facet-deep));
+        text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    .home__field .ts-control:focus-within {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
     }
 
     /* ------------------------------- homepage ----------------------------- */
 
-    /* The hero is a livery block: a deeper blue than the masthead so the
-       chrome band keeps its seam, with the search card floating white on it.
-       Ground-colored text clears 4.5:1 on both hero blues in both themes. */
     .home__hero {
         position: relative;
-        background: var(--accent-strong);
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        grid-template-rows: 1fr auto auto 1fr auto;
+        gap: 0 4.5rem;
+        justify-items: start;
+        padding: calc(var(--header-height) + 1.25rem) var(--gutter) 0;
+        background: var(--sky);
+        text-align: left;
     }
 
-    /* Overrides the frozen base's gradient text — solid, lowercase-as-written. */
+    .home__intro {
+        position: relative;
+        grid-area: 2 / 1;
+        max-width: none;
+    }
+
+    /* Overrides the frozen base's gradient text. */
     .home__title {
+        /* One word per line at every width: the first is light, the rest heavy. */
+        max-width: min-content;
+        margin: 0;
         background: none;
-        color: var(--bg);
-        font-weight: 800;
-        font-size: var(--fs-hero);
-        letter-spacing: -0.02em;
+        color: var(--ink);
+        font-weight: 850;
+        font-size: clamp(3rem, 6.6vw, 6rem);
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+    }
+
+    .home__title::first-line {
+        font-weight: 300;
     }
 
     .home__subtitle {
-        color: color-mix(in srgb, var(--bg) 85%, transparent);
+        max-width: none;
+        margin: 1.1rem 0 0;
+        color: var(--ink);
+        font-size: 1.35rem;
     }
 
     .home__form {
-        background: var(--surface);
+        --field-border: 0;
+        --field-bg: transparent;
+        --field-size: 1.3rem;
+
+        position: relative;
+        z-index: 3;
+        grid-area: 3 / 1;
+        align-items: stretch;
+        gap: 0;
+        max-width: 41rem;
+        margin-top: 1.6rem;
+        padding: 0;
         border: 0;
-        border-radius: var(--radius-l);
-        box-shadow: var(--shadow-2);
+        border-radius: 0;
+        background: var(--surface);
+        box-shadow: var(--shadow-float);
+    }
+
+    .home__form .home__submit {
+        padding: 1.4rem 2rem 1.4rem 2.7rem;
+        font-size: 1.25rem;
+    }
+
+    .home__form .home__submit::before {
+        clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .home__sheet {
+        position: relative;
+        z-index: 1;
+        display: block;
+        grid-area: 1 / 2 / 5 / 3;
+        place-self: center end;
+        width: 100%;
+        max-width: 35rem;
+        height: auto;
+        box-shadow: var(--shadow-paper);
+    }
+
+    /* Above the sky facets, whose lower edge the hills cover. */
+    .lake--fleet {
+        position: relative;
+        grid-area: 5 / 1 / 6 / 3;
+        width: 100vw;
+        height: clamp(12rem, 18vw, 22rem);
+        margin: 1.25rem calc(50% - 50vw) 0;
     }
 
     /* Selector depth on purpose: TomSelect's own sheet loads after app.css and
        carries rules up to (0,4,0) like `.ts-wrapper.single.input-active .ts-control
-       { background: #fff }` — ours must reach (0,5,0) to win in dark mode. */
+       { background: #fff }`; ours must reach (0,5,0) to win in dark mode. */
     .home__field input,
     .home__field .ts-control,
     .home__field .ts-control > input,
@@ -1050,14 +1378,53 @@ body {
     .home__field .ts-wrapper.input-active .ts-control,
     .home__field .ts-wrapper.single.input-active .ts-control,
     .home__field .ts-wrapper.single.focus .ts-control {
-        border: 1px solid var(--line);
-        border-radius: var(--radius-m);
-        background: var(--bg);
+        border: var(--field-border, 1.5px solid var(--muted));
+        border-radius: 0;
+        background: var(--field-bg, var(--bg));
+        box-shadow: none;
         color: var(--ink);
         caret-color: var(--ink);
+        font-size: var(--field-size, 1.15rem);
     }
 
-    .home__field .ts-control input::placeholder {
+    /* A search, not a drop-down: no caret. */
+    .home__field .ts-wrapper.single .ts-control::after {
+        display: none;
+    }
+
+    .home__form .home__field,
+    .home__form .home__field > div,
+    .home__form .home__field .ts-wrapper {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .home__form .home__field .ts-wrapper.single .ts-control,
+    .home__form .home__field > div > input {
+        align-items: center;
+        min-height: 4.75rem;
+        padding: 0 1.4rem;
+    }
+
+    /* Validation message: hangs below the search bar instead of squeezing the field. */
+    .home__form .home__field ul {
+        position: absolute;
+        inset: 100% 0 auto;
+        margin: 0;
+        padding: 0.7rem 1.4rem;
+        background: var(--surface);
+        color: var(--hot);
+        font-weight: 650;
+        list-style: none;
+    }
+
+    .home__field .ts-dropdown .ts-dropdown-content {
+        max-height: 22rem;
+    }
+
+    .home__field .ts-control input::placeholder,
+    .home__field input::placeholder {
         color: var(--muted);
         opacity: 1;
     }
@@ -1065,239 +1432,813 @@ body {
     .ts-dropdown,
     .home__field .ts-dropdown,
     .home__field .ts-wrapper .ts-dropdown {
+        margin: 0;
+        border: 0;
+        border-radius: 0;
         background: var(--surface);
+        box-shadow: var(--shadow-float);
         color: var(--ink);
-        border-color: var(--line);
     }
 
     .home__field .ts-dropdown .option,
     .home__field .ts-dropdown .no-results,
     .home__field .ts-dropdown .create {
+        padding: 0.6rem 1.4rem;
         color: var(--ink);
     }
 
     .home__field .ts-dropdown .optgroup-header {
-        background: var(--paper);
-        color: var(--muted);
-        font-weight: 600;
+        padding: 0.6rem 1.4rem;
+        background: var(--sky);
+        color: var(--ink);
+        font-weight: 700;
         border-bottom: 0;
     }
 
     .home__field .ts-dropdown .active,
     .home__field .ts-dropdown .option.active,
     .home__field .ts-dropdown .option.selected {
-        background: var(--paper);
+        background: color-mix(in srgb, var(--surface) 72%, var(--facet-deep));
         color: var(--ink);
     }
 
-    .home__submit {
-        background: var(--primary);
+    /* ---- one panel per job, cut from the shoreline ---- */
 
-        /* Ground color on the regatta blue: ~6.9:1 light, ~5.5:1 dark. */
-        color: var(--bg);
-        border-radius: 999px;
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: 1rem;
-        letter-spacing: -0.01em;
+    .home__content {
+        max-width: none;
+        padding: 0;
     }
 
-    .home__submit:hover {
-        background: var(--accent-strong);
-    }
-
-    .home__block h2 {
-        font-size: 1.35rem;
-        font-weight: 800;
-        letter-spacing: -0.015em;
-        color: var(--primary);
-    }
-
-    .home__faq dt {
-        font-weight: 700;
-    }
-
-    /* --------------------------- forecast pages --------------------------- */
-
-    .forecast__head {
-        border-bottom: 0;
-    }
-
-    /* Overrides the frozen base's gradient text — solid ink, lowercase station name. */
-    .forecast__head h1 {
-        background: none;
-        color: var(--ink);
-        font-weight: 800;
-        letter-spacing: -0.02em;
-    }
-
-    .forecast__title {
-        color: var(--primary);
-        font-weight: 700;
-        font-size: 1rem;
-    }
-
-    .forecast__coords {
-        font-variant-numeric: tabular-nums;
-        font-size: 0.9rem;
-    }
-
-    /* Rounded livery pills on tinted grounds. */
-    .forecast__back,
-    .forecast__directory,
-    .forecast__view-switch,
-    .spot-departments__back,
-    .spot-directory__back,
-    .spot-new__back,
-    .legal__back {
-        display: inline-block;
-        margin: 0.75rem 0.2rem 0;
-        padding: 0.4rem 0.9rem;
-        border: 0;
-        border-radius: 999px;
-        background: color-mix(in srgb, var(--primary) 12%, transparent);
-        color: var(--accent-strong);
-        font-weight: 600;
-        font-size: 0.85rem;
-        text-decoration: none;
-        transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .forecast__back:hover,
-    .forecast__directory:hover,
-    .forecast__view-switch:hover,
-    .spot-departments__back:hover,
-    .spot-directory__back:hover,
-    .spot-new__back:hover,
-    .legal__back:hover {
-        background: color-mix(in srgb, var(--primary) 22%, transparent);
-        color: var(--accent-strong);
-        text-decoration: none;
-    }
-
-    /* A day is a livery panel: tinted hull wearing a colored header band, one
-       bow-curve corner. No ruled rows — zebra carries the row rhythm. */
-    .day {
-        background: color-mix(in srgb, var(--surface) 94%, var(--primary));
-        border: 0;
-        border-radius: var(--radius-l) var(--radius-l) var(--radius-l) 2.5rem;
-        box-shadow: var(--shadow-1);
+    .home__panels {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.08fr 1fr 1fr;
+        margin-top: -2.5rem;
+        padding: 0 var(--gutter);
         overflow: hidden;
     }
 
-    .day:hover {
-        box-shadow: var(--shadow-2);
-        transform: none;
+    .home__favorites,
+    .home__departments,
+    .home__hourly {
+        --panel-cut: 2.25rem;
+
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: 21rem;
+        padding: 4.25rem 0 2.5rem;
     }
 
-    /* The header band bleeds to the card edges over the frozen base padding
-       (1.25rem 1.5rem): negative margins. Today wears the spinnaker coral;
-       tomorrow (second panel) wears the regatta blue. Band text takes the
-       ground color: ≥4.5:1 on both band hues in both themes. */
-    .day__title {
-        margin: -1.25rem -1.5rem 1rem;
-        padding: 0.8rem 1.5rem;
-        border-bottom: 0;
-        background: var(--hot-band);
-        color: var(--bg);
-        font-weight: 800;
-        font-size: 1.2rem;
-        letter-spacing: -0.01em;
+    /* Backgrounds overlap leftwards: each panel's slanted edge covers its
+       neighbour's straight one, so no seam can open between them. */
+    .home__favorites::before,
+    .home__departments::before,
+    .home__hourly::before {
+        content: "";
+        position: absolute;
+        inset: 0 -1px 0 0;
+        z-index: -1;
     }
 
-    .forecast__grid .day:nth-child(2) .day__title {
-        background: var(--primary);
+    .home__panels,
+    .home__favorites,
+    .home__departments,
+    .home__hourly {
+        isolation: isolate;
     }
 
-    .day__date {
-        color: color-mix(in srgb, var(--bg) 88%, transparent);
-        font-size: 0.95rem;
+    .home__favorites {
+        --focus: var(--on-meadow);
+
+        padding-right: 2.5rem;
+        color: var(--on-meadow);
     }
 
-    .slot {
-        border-top: 0;
-        border-radius: var(--radius-s);
+    .home__favorites::before {
+        left: -50vw;
+        background: var(--meadow);
+        clip-path: polygon(0 var(--panel-cut), 50vw var(--panel-cut), 100% 0, 100% 100%, 0 100%);
     }
 
-    .slot:nth-child(even) {
-        background: color-mix(in srgb, var(--primary) 6%, transparent);
+    .home__departments {
+        --focus: var(--on-deep);
+
+        padding-right: 2.5rem;
+        padding-left: 2.5rem;
+        color: var(--on-deep);
     }
 
-    .slot:hover {
-        background: color-mix(in srgb, var(--primary) 10%, transparent);
+    .home__departments::before {
+        left: -2.75rem;
+        background: var(--deep);
+        clip-path: polygon(2.75rem 0, 100% var(--panel-cut), 100% 100%, 0 100%);
+    }
+
+    .home__hourly {
+        --focus: var(--on-shallow);
+
+        padding-bottom: 0;
+        padding-left: 2.5rem;
+        color: var(--on-shallow);
+    }
+
+    .home__hourly::before {
+        right: -50vw;
+        left: -2.75rem;
+        background: var(--shallow);
+        clip-path: polygon(2.75rem var(--panel-cut), calc(100% - 50vw) 0.4rem, 100% 0.4rem, 100% 100%, 0 100%);
+    }
+
+    .home__favorites h2,
+    .home__departments h2,
+    .home__hourly h2 {
+        margin: 0 0 0.9rem;
+        font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+    }
+
+    .home__favorites p,
+    .home__departments p,
+    .home__hourly p {
         margin: 0;
-        padding: 0.75rem 0;
     }
 
-    .slot__when {
-        font-family: var(--font-display);
-        font-weight: 700;
+    .home__favorites-list {
+        align-self: stretch;
+        list-style: none;
+        margin: 0;
+        padding: 0;
     }
 
-    .slot__temp {
-        font-family: var(--font-display);
+    .home__favorites-item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.1rem 1rem;
+        padding: 0.25rem 0;
+    }
+
+    .home__favorites-link {
+        padding: 0.2rem 0;
+        color: inherit;
         font-weight: 700;
         font-size: 1.35rem;
-        font-variant-numeric: tabular-nums;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+        text-decoration: none;
     }
 
-    /* Barbs + knots are the story: knots rival the temperature, gusts recede. */
-    .slot__wind-speed {
-        color: var(--ink);
-        font-weight: 700;
+    .home__favorites-hours,
+    .home__favorites-delete {
+        padding: 0.25rem 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        font-size: 1rem;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+        cursor: pointer;
+    }
+
+    .home__favorites-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .home__favorites-hours:hover,
+    .home__favorites-delete:hover,
+    .home__panel-link:hover {
+        text-decoration-thickness: 3px;
+    }
+
+    .home__favorites-empty {
+        max-width: 24rem;
         font-size: 1.1rem;
     }
 
-    .slot__gust {
-        color: var(--muted);
-        font-weight: 400;
-        font-size: 0.9rem;
+    .home__favorites .home__favorites-add {
+        margin-top: 1.1rem;
     }
 
-    .slot__icon {
-        filter: none;
+    .home__favorites-add a {
+        color: var(--bg);
+        font-weight: 700;
     }
 
-    .slot__icon .wi {
-        width: 2.1rem;
-        height: 2.1rem;
+    .home__favorites-add a::before {
+        background: var(--on-meadow);
     }
 
-    .slot__arrow {
-        color: var(--primary);
+    .home__departments-list {
+        display: grid;
+        grid-template-columns: repeat(5, auto);
+        gap: 0.1rem 1.4rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
     }
 
-    /* ------------------------- directories & legal ------------------------ */
+    .home__departments-list a {
+        display: block;
+        color: inherit;
+        font-weight: 800;
+        font-size: clamp(2rem, 3.1vw, 2.75rem);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+        text-decoration: none;
+    }
 
-    .spot-departments__item,
-    .spot-directory__item {
-        background: var(--surface);
+    .home__departments-list a:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 4px;
+        text-underline-offset: 0.12em;
+    }
+
+    .home__panel-link {
+        display: inline-block;
+        padding: 0.4rem 0;
+        color: inherit;
+        font-weight: 650;
+        font-size: 1.05rem;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.25em;
+    }
+
+    .home__departments p {
+        margin-top: 0.6rem;
+    }
+
+    .home__hourly-sheet {
+        position: relative;
+        flex: 1;
+        align-self: stretch;
+        min-height: 9rem;
+        margin-top: 0.9rem;
+        overflow: hidden;
+    }
+
+    .home__hourly-sheet img {
+        position: absolute;
+        top: 0;
+        left: 1.75rem;
+        width: 17rem;
+        height: auto;
+        box-shadow: var(--shadow-paper);
+    }
+
+    /* ---- reading part ---- */
+
+    .home__about {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 0 6rem;
+        padding: 5.5rem var(--gutter) 5rem;
+    }
+
+    .home__block {
+        margin: 0;
+    }
+
+    .home__block h2 {
+        margin: 0 0 1.25rem;
+        font-size: clamp(2rem, 3.6vw, 3.1rem);
+    }
+
+    .home__block p,
+    .home__faq dd {
+        max-width: 62ch;
+        color: var(--ink);
+        font-size: 1.12rem;
+        line-height: 1.55;
+    }
+
+    .home__steps {
+        gap: 1.1rem;
+        padding: 0;
+        color: var(--ink);
+        counter-reset: step;
+        list-style: none;
+    }
+
+    .home__steps li {
+        display: grid;
+        grid-template-columns: 2.4rem 1fr;
+        gap: 1rem;
+        align-items: center;
+        font-weight: 600;
+        font-size: 1.2rem;
+        line-height: 1.35;
+        counter-increment: step;
+    }
+
+    .home__steps li::before {
+        content: counter(step);
+        color: var(--accent);
+        font-weight: 850;
+        font-size: 3rem;
+        line-height: 1;
+    }
+
+    .home__faq {
+        padding: 5rem var(--gutter) 2.5rem;
+        background: var(--sky);
+    }
+
+    .home__faq dl {
+        display: grid;
+        grid-template-rows: auto auto;
+        grid-auto-flow: column;
+        grid-template-columns: 1.25fr 1fr 0.85fr;
+        gap: 0.4rem 3.25rem;
+    }
+
+    .home__faq dt {
+        align-self: end;
+        margin: 0;
+        font-weight: 750;
+        font-size: 1.2rem;
+        line-height: 1.3;
+    }
+
+    /* ------------------------------ page heads ---------------------------- */
+
+    .forecast,
+    .legal,
+    .spot-departments,
+    .spot-directory,
+    .spot-new {
+        max-width: none;
+        margin: 0;
+        padding: 0 0 2rem;
+    }
+
+    .forecast__head,
+    .legal__head,
+    .spot-departments__head,
+    .spot-directory__head,
+    .spot-new__head {
+        position: relative;
+        margin: 0;
+        padding: calc(var(--header-height) + 1.5rem) var(--gutter) 5.5rem;
         border: 0;
-        border-radius: var(--radius-m);
-        box-shadow: var(--shadow-1);
+        background: var(--sky);
+        color: var(--ink);
+        text-align: left;
     }
 
+    /* Text and controls ride above the scenery. */
+    .forecast__head > :not(.lake),
+    .legal__head > :not(.lake),
+    .spot-departments__head > :not(.lake),
+    .spot-directory__head > :not(.lake),
+    .spot-new__head > :not(.lake) {
+        position: relative;
+    }
+
+    /* Overrides the frozen base's gradient text. */
+    .forecast__head h1,
     .legal__head h1,
     .spot-departments__head h1,
     .spot-directory__head h1,
     .spot-new__head h1 {
-        font-weight: 800;
-        letter-spacing: -0.02em;
+        max-width: 22ch;
+        margin: 0;
+        background: none;
+        color: var(--ink);
+        font-weight: 850;
+        font-size: clamp(2.3rem, 5.4vw, 4.5rem);
+        letter-spacing: -0.035em;
+        line-height: 1;
+        overflow-wrap: break-word;
+    }
+
+    .spot-departments__head p,
+    .spot-directory__head p,
+    .spot-new__head p {
+        max-width: 44rem;
+        margin: 0.9rem 0 0;
+        color: var(--ink);
+        font-size: 1.2rem;
+    }
+
+    .legal__back,
+    .spot-departments__back,
+    .spot-directory__back,
+    .spot-new__back {
+        margin-top: 1.25rem;
+    }
+
+    .forecast__head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto auto;
+        gap: 0 2.5rem;
+    }
+
+    /* Club names run long: the name takes the full width, the actions sit beside
+       the lines under it, so the first weather row stays on the first screen. */
+    .forecast__head h1 {
+        grid-column: 1 / -1;
+        max-width: none;
+        font-size: clamp(2.1rem, 4.4vw, 3.75rem);
+    }
+
+    .forecast__title,
+    .forecast__coords {
+        grid-column: 1;
+    }
+
+    .forecast__title {
+        margin: 0.75rem 0 0;
+        font-weight: 700;
+        font-size: 1.15rem;
+    }
+
+    .forecast__coords {
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        font-size: 1.05rem;
+    }
+
+    .forecast__actions {
+        display: flex;
+        flex-wrap: wrap;
+        grid-column: 2;
+        grid-row: 2 / 4;
+        gap: 0.6rem;
+        align-self: end;
+        justify-content: flex-end;
+        max-width: 52rem;
+    }
+
+    .forecast__favorite-icon {
+        display: block;
+        width: 1.45em;
+        height: 1.4em;
+        fill: none;
+        stroke: currentcolor;
+        stroke-width: 1.8;
+        stroke-linejoin: round;
+    }
+
+    .forecast__favorite[aria-pressed="true"] .forecast__favorite-icon {
+        fill: var(--sun);
+    }
+
+    /* --------------------------- daily bulletin --------------------------- */
+
+    .forecast__grid {
+        gap: 3.75rem;
+        padding: 3rem var(--gutter) 0;
+    }
+
+    .day,
+    .day:hover {
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .day__title {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 0.1rem 0.75rem;
+        margin: 0 0 1rem;
+        padding: 0;
+        border: 0;
+        font-size: clamp(2rem, 2.9vw, 2.5rem);
+    }
+
+    .day__date {
+        color: var(--ink);
+        font-weight: 500;
+        font-size: 1.15rem;
+        letter-spacing: 0;
+    }
+
+    .day__loading {
+        margin: 0;
+        color: var(--ink);
+        font-style: normal;
+        font-size: 1.15rem;
+    }
+
+    .slot,
+    .slot:hover {
+        grid-template-columns: 6.5rem minmax(0, 1fr) 4.75rem auto;
+        gap: 0.75rem;
+        min-height: 6.1rem;
+        margin: 0 -1rem;
+        padding: 0.5rem 1rem;
+        border: 0;
+        border-radius: 0;
+        background: none;
+    }
+
+    .slot:nth-child(even) {
+        background: var(--zebra);
+    }
+
+    .slot__when {
+        font-weight: 700;
+        font-size: 1.2rem;
+        white-space: nowrap;
+    }
+
+    .slot__weather {
+        flex-direction: row;
+        gap: 0.7rem;
+        text-align: left;
+    }
+
+    .slot__weather-label {
+        color: var(--ink);
+        font-size: 1rem;
+        line-height: 1.2;
+    }
+
+    .slot__icon {
+        flex: none;
+        filter: none;
+    }
+
+    .slot__icon .wi {
+        display: block;
+        width: 2.3rem;
+        height: 2.3rem;
+    }
+
+    .slot__temp {
+        font-weight: 700;
+        font-size: 1.4rem;
+        white-space: nowrap;
+    }
+
+    /* Knots are the figure that decides: the largest thing in the row. */
+    .slot__wind {
+        display: grid;
+        grid-template-columns: 6.75rem 5.5rem;
+        gap: 0.75rem;
+        align-items: center;
+    }
+
+    .slot__wind-speed {
+        grid-area: 1 / 1;
+        color: var(--ink);
+        font-weight: 650;
+        font-size: 1.05rem;
+        line-height: 1.15;
+    }
+
+    .slot__knots {
+        font-weight: 850;
+        font-size: 2.8rem;
+        letter-spacing: -0.03em;
+        line-height: 1;
+    }
+
+    .slot__gust {
+        display: block;
+        font-weight: 450;
+    }
+
+    .slot__wind-dir {
+        grid-area: 1 / 2;
+        font-weight: 600;
+        font-size: 0.95rem;
+        line-height: 1.15;
+        text-align: center;
+    }
+
+    .forecast__source {
+        margin: 2rem 0 0;
+        padding: 0 var(--gutter);
+        color: var(--muted);
+        font-size: 0.95rem;
+    }
+
+    /* ------------------------- directories & legal ------------------------ */
+
+    .spot-departments__list,
+    .spot-directory__list {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr));
+        gap: 0.6rem;
+    }
+
+    .spot-departments__list {
+        padding: 3rem var(--gutter) 0;
+    }
+
+    .spot-departments__item,
+    .spot-directory__item {
+        position: relative;
+        padding: 0.85rem 1.1rem;
+        border: 0;
+        border-radius: 0;
+        background: var(--zebra);
+        box-shadow: none;
+    }
+
+    .spot-departments__item:hover,
+    .spot-directory__item:hover {
+        background: color-mix(in srgb, var(--zebra) 80%, var(--facet-deep));
+        box-shadow: none;
+    }
+
+    .spot-departments__link,
+    .spot-directory__link {
+        min-width: 0;
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 1.1rem;
+        overflow-wrap: anywhere;
+    }
+
+    /* The whole tile is the target. */
+    .spot-departments__link::after,
+    .spot-directory__link::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    .spot-departments__link:hover,
+    .spot-directory__link:hover {
+        color: var(--ink);
+    }
+
+    .spot-departments__count,
+    .spot-directory__postcode {
+        color: var(--ink);
+        font-size: 1rem;
+    }
+
+    .spot-directory__section {
+        padding: 3rem var(--gutter) 0;
+    }
+
+    .spot-directory__section-title {
+        margin: 0 0 1.1rem;
+        font-size: clamp(1.8rem, 2.9vw, 2.5rem);
+    }
+
+    .legal__block {
+        max-width: calc(46rem + 2 * var(--gutter));
+        margin: 0;
+        padding: 2.75rem var(--gutter) 0;
+    }
+
+    .legal__block h2 {
+        margin: 0 0 0.7rem;
+        font-size: 1.7rem;
+    }
+
+    .legal__block p,
+    .legal__block li {
+        max-width: 46rem;
+        margin: 0;
+        color: var(--ink);
+        font-size: 1.08rem;
+        line-height: 1.55;
+        overflow-wrap: break-word;
+    }
+
+    .legal__block ul {
+        margin-top: 0.6rem;
+    }
+
+    .spot-new__form {
+        display: grid;
+        gap: 1.5rem;
+        max-width: calc(36rem + 2 * var(--gutter));
+        padding: 3rem var(--gutter) 0;
+    }
+
+    /* The reused .home__field wrapper hides labels (sr-only for the hero search);
+       here the labels must be visible: undo every sr-only property. */
+    .spot-new__field label {
+        position: static;
+        display: block;
+        width: auto;
+        height: auto;
+        margin: 0 0 0.45rem;
+        padding: 0;
+        overflow: visible;
+        clip-path: none;
+        white-space: normal;
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+
+    .spot-new__field ul {
+        margin: 0.4rem 0 0;
+        padding: 0;
+        color: var(--hot);
+        font-weight: 600;
+        list-style: none;
+    }
+
+    .spot-new__submit {
+        justify-self: start;
     }
 
     /* -------------------------------- footer ------------------------------ */
 
     .site-footer {
-        background: var(--primary);
-        border-top: 0;
-        padding-top: 1.25rem;
-        padding-bottom: 1.25rem;
-        color: rgb(255 255 255 / 85%);
+        --focus: var(--on-meadow);
+
+        padding: 0;
+        border: 0;
+        color: var(--on-meadow);
+        font-weight: 600;
+        font-size: 1rem;
+        text-align: left;
     }
 
-    /* stylelint-disable-next-line no-descending-specificity */
+    .home + .site-footer,
+    .weather-error + .site-footer {
+        background: var(--sky);
+    }
+
+    .lake--footer {
+        width: 100%;
+        height: clamp(3rem, 8vw, 8rem);
+        margin-bottom: -1px;
+    }
+
+    /* The hills run into the footer band without a seam. */
+    .lake--footer .lake__hill:not(.lake__hill--lit) {
+        fill: var(--meadow);
+    }
+
+    .site-footer__band {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 2.5rem;
+        padding: 1.4rem var(--gutter) 1.6rem;
+        background: var(--meadow);
+    }
+
+    .site-footer__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+    }
+
+    /* The header's green jib would vanish on the green band. */
+    .site-footer .mark__main {
+        fill: currentcolor;
+    }
+
+    .site-footer .mark__jib {
+        fill: #9fd622;
+    }
+
+    .site-footer__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.6rem;
+    }
+
+    .site-footer__links a {
+        padding: 0.25rem 0;
+    }
+
+    /* Under weather figures the page stays calm: no hills, no color field. */
+    .forecast + .site-footer {
+        --focus: var(--ink);
+
+        color: var(--ink);
+    }
+
+    .forecast + .site-footer .lake--footer {
+        display: none;
+    }
+
+    .forecast + .site-footer .site-footer__band {
+        background: var(--sky);
+    }
+
     .site-footer a {
-        color: #fff;
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.25em;
+    }
+
+    .site-footer a:hover {
+        text-decoration-thickness: 3px;
     }
 }
 
@@ -1313,23 +2254,38 @@ body {
     /* The barb is the row's wind graphic: notation, not a gauge. */
     .slot__arrow-mark {
         display: inline-block;
-        color: var(--primary);
+        color: var(--accent);
     }
 
     .slot__arrow-mark .wind-barb {
-        display: inline-block;
-        width: 2em;
-        height: 2em;
-        vertical-align: -0.55em;
+        display: block;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin: 0 auto;
+    }
+
+    /* In the daily rows the barb sits above its compass point and bearing. */
+    .slot__wind-dir .slot__arrow-mark {
+        display: block;
+        flex: 0 0 100%;
+    }
+
+    .slot__wind-dir {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 0.3rem;
+        justify-content: center;
+    }
+
+    .slot__wind-dir .slot__arrow-mark,
+    .slot__wind-dir .slot__arrow {
+        order: -1;
     }
 
     /* Compass point ahead of the degree figure. */
     .slot__cardinal,
     .hour__cardinal {
         display: inline;
-        font-weight: 700;
-        font-size: 0.85rem;
-        margin-right: 0.3rem;
     }
 
     /* The print ↓ glyph is hidden on screen; the barb above replaces it. */
@@ -1338,61 +2294,281 @@ body {
     }
 }
 
-/* Small screens: compact head actions so the first ruled row crests a phone fold.
-   Legacy max-width notation on purpose — the AMP parser rejects range syntax. */
+/* Two bulletin columns need about 75rem; below that the days stack.
+   Legacy max-width notation on purpose: the AMP parser rejects range syntax. */
 /* stylelint-disable-next-line media-feature-range-notation */
-@media screen and (max-width: 40rem) {
-    .site-header {
-        gap: 0.25rem 1rem;
-        padding: 0.7rem 1rem;
-    }
-
-    .site-header__nav {
-        gap: 0.9rem;
-    }
-
-    .site-header__nav a {
-        font-size: 0.82rem;
+@media screen and (max-width: 75rem) {
+    .forecast__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.75rem;
     }
 
     .forecast__head {
-        margin-bottom: 1.25rem;
-        padding-bottom: 1rem;
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .forecast__head h1 {
-        font-size: 1.6rem;
+    .forecast__actions {
+        grid-column: 1;
+        grid-row: auto;
+        justify-content: flex-start;
+        max-width: none;
+        margin-top: 1.25rem;
+    }
+}
+
+/* stylelint-disable-next-line media-feature-range-notation */
+@media screen and (max-width: 62rem) {
+    .home__hero {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+    }
+
+    .home__intro,
+    .home__form,
+    .home__sheet,
+    .lake--fleet {
+        grid-area: auto;
+    }
+
+    .home__sheet {
+        justify-self: center;
+        margin-top: 2rem;
+    }
+
+    .home__panels {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: -1.5rem;
+    }
+
+    .home__favorites,
+    .home__departments,
+    .home__hourly {
+        --panel-cut: 1.25rem;
+
+        min-height: 0;
+        padding: 2.75rem 0;
+    }
+
+    /* Stacked: every panel's sloped top edge covers the one above. */
+    .home__departments,
+    .home__hourly {
+        margin-top: calc(-1 * var(--panel-cut));
+    }
+
+    .home__hourly {
+        padding-bottom: 0;
+    }
+
+    .home__favorites::before,
+    .home__departments::before,
+    .home__hourly::before {
+        right: -50vw;
+        left: -50vw;
+        clip-path: polygon(0 var(--panel-cut), 50vw var(--panel-cut), calc(100% - 50vw) 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .home__hourly-sheet {
+        flex: none;
+        height: 12rem;
+    }
+
+    .home__about {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3.5rem;
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .home__faq {
+        padding-top: 3.5rem;
+    }
+
+    .home__faq dl {
+        display: block;
+    }
+
+    .home__faq dd + dt {
+        margin-top: 1.75rem;
+    }
+}
+
+/* stylelint-disable-next-line media-feature-range-notation */
+@media screen and (max-width: 40rem) {
+    :root {
+        --header-height: 4.1rem;
+    }
+
+    .site-header {
+        padding-top: 0.8rem;
+        padding-bottom: 0.8rem;
+    }
+
+    .site-header__brand {
+        gap: 0.5rem;
+        font-size: 1.25rem;
+    }
+
+    .site-header__nav {
+        gap: 0.75rem;
+    }
+
+    .mark {
+        width: 1.9rem;
+        height: 1.9rem;
+    }
+
+    /* The footer keeps the legal link; the phone header has no room for it. */
+    .site-header__legal {
+        display: none;
+    }
+
+    .home__subtitle {
+        margin-top: 0.8rem;
+        font-size: 1.15rem;
+    }
+
+    .home__form {
+        --field-size: 1.1rem;
+
+        flex-direction: row;
+    }
+
+    .home__form .home__field .ts-wrapper.single .ts-control,
+    .home__form .home__field > div > input {
+        min-height: 4rem;
+        padding: 0 0.9rem;
+    }
+
+    .home__form .home__submit {
+        width: auto;
+        padding: 1rem 1.1rem 1rem 1.75rem;
+        font-size: 1.05rem;
+    }
+
+    .forecast__head,
+    .legal__head,
+    .spot-departments__head,
+    .spot-directory__head,
+    .spot-new__head {
+        padding-top: calc(var(--header-height) + 0.4rem);
+        padding-bottom: 3.5rem;
+    }
+
+    .lake--shore {
+        height: 2.25rem;
+    }
+
+    .forecast__title {
+        margin-top: 0.5rem;
+    }
+
+    .forecast__actions {
+        gap: 0.5rem;
+        margin-top: 0.9rem;
+    }
+
+    .forecast__print {
+        padding: 0.6rem 1.4rem 0.6rem 0.9rem;
+        font-size: 1rem;
     }
 
     .forecast__back,
     .forecast__directory,
     .forecast__view-switch,
     .forecast__favorite {
-        margin-top: 0.5rem;
-        padding: 0.3rem 0.7rem;
+        padding: 0.6rem 0.8rem;
+        font-size: 1rem;
+    }
+
+    .forecast__grid {
+        padding-top: 1.75rem;
+    }
+
+    /* Phone rows keep the desktop reading order on one line: slot over weather
+       label, icon and temperature, knots over gusts, barb over bearing. */
+    .slot,
+    .slot:hover {
+        grid-template-columns: minmax(0, 1fr) 3.9rem auto;
+        gap: 0 0.5rem;
+        min-height: 5.6rem;
+        margin: 0 -0.6rem;
+        padding: 0.5rem 0.6rem;
+    }
+
+    .slot__when {
+        grid-area: 1 / 1;
+        align-self: end;
+        font-size: 1.05rem;
+    }
+
+    .slot__weather {
+        display: contents;
+    }
+
+    .slot__weather-label {
+        grid-area: 2 / 1;
+        align-self: start;
+        padding-top: 0.15rem;
+        font-size: 0.95rem;
+    }
+
+    .slot__icon {
+        grid-area: 1 / 2;
+        place-self: end center;
+    }
+
+    .slot__icon .wi {
+        width: 1.9rem;
+        height: 1.9rem;
+    }
+
+    .slot__temp {
+        grid-area: 2 / 2;
+        place-self: start center;
+        padding-top: 0.15rem;
+        font-size: 1.15rem;
+    }
+
+    .slot__wind {
+        grid-area: 1 / 3 / 3 / 4;
+        grid-template-columns: 5.1rem 4.5rem;
+        gap: 0.3rem;
+    }
+
+    .slot__wind-speed {
+        font-size: 0.95rem;
+    }
+
+    .slot__knots {
+        font-size: 2.4rem;
+    }
+
+    .slot__wind-dir {
+        font-size: 0.9rem;
+    }
+
+    .spot-departments__item,
+    .spot-directory__item {
+        flex-direction: row;
+        align-items: baseline;
     }
 }
 
-/* The page's one authored moment: the hero settles like a hull finding trim.
+/* The page's one authored moment: the fleet sails in while the title settles.
    Nothing moves for reduced-motion readers; print never matches. */
 @media screen and (prefers-reduced-motion: no-preference) {
-    @keyframes settle {
+    @keyframes sail-in {
         from {
-            opacity: 0;
-            transform: translateY(12px);
+            transform: translateX(-9rem);
         }
     }
 
-    .home__title {
-        animation: settle 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    .lake__boat {
+        animation: sail-in 2.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
     }
 
-    .home__subtitle {
-        animation: settle 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.07s backwards;
-    }
-
-    .home__form {
-        animation: settle 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.14s backwards;
+    g:nth-of-type(even) > .lake__boat {
+        animation-duration: 3.4s;
     }
 }
 
@@ -1415,248 +2591,12 @@ body {
         z-index: 100;
         width: auto;
         height: auto;
-        padding: 0.6rem 1rem;
+        padding: 0.7rem 1.1rem;
         margin: 0;
         clip-path: none;
-        background: var(--surface);
-        color: var(--primary);
-        font-family: var(--font-display);
+        background: var(--action);
+        color: var(--on-action);
         font-weight: 700;
-        border: 2px solid var(--primary);
-        border-radius: var(--radius-m);
-        box-shadow: var(--shadow-2);
-    }
-
-    /* One visible, branded focus indicator everywhere (keyboard users only):
-       the lime signal flag — visible on white cards, blue bands and navy night. */
-    a:focus-visible,
-    button:focus-visible,
-    input:focus-visible,
-    .home__field .ts-control:focus-within {
-        outline: 3px solid var(--lime);
-        outline-offset: 2px;
-    }
-
-    /* ≥ 24px hit areas (WCAG 2.5.8) without moving the visual layout. */
-    .spot-departments__link,
-    .spot-directory__link {
-        display: inline-block;
-        padding: 0.5rem 0;
-        margin: -0.5rem 0;
-    }
-}
-
-/* Department directory: clubs and cities live in separate sections. Screen-scoped
-   like every other livery rule; print output stays untouched. */
-@media screen {
-    .spot-directory__section + .spot-directory__section {
-        margin-top: 2rem;
-    }
-
-    .spot-directory__section-title {
-        margin: 0 0 0.75rem;
-        font-size: 1.25rem;
-        font-weight: 800;
-        letter-spacing: -0.015em;
-        color: var(--primary);
-    }
-}
-
-/* Favorites: star pill + homepage list + custom-spot form. Base display:none keeps
-   the new elements off paper without touching the frozen print block. */
-.forecast__favorite,
-.home__favorites {
-    display: none;
-}
-
-@media screen {
-    /* Baseline-aligned like the sibling anchor pills (vertical-align: middle sat the
-       button ~7px lower); buttons don't inherit the body font either. */
-    .forecast__favorite {
-        display: inline-block;
-        margin: 0.75rem 0.2rem 0;
-        padding: 0.4rem 0.9rem;
-        border: 0;
-        border-radius: 999px;
-        color: var(--accent-strong);
-        font-family: inherit;
-        font-weight: 600;
-        font-size: 0.85rem;
-        background: color-mix(in srgb, var(--primary) 12%, transparent);
-        cursor: pointer;
-        line-height: 1.4;
-        transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .forecast__favorite:hover {
-        background: color-mix(in srgb, var(--primary) 22%, transparent);
-        color: var(--accent-strong);
-    }
-
-    .forecast__favorite-icon {
-        width: 1.1em;
-        height: 1.1em;
-        vertical-align: -0.18em;
-        fill: none;
-        stroke: currentcolor;
-        stroke-width: 1.8;
-        stroke-linejoin: round;
-    }
-
-    /* Starred = confirmed: the lime signal carries the pill, gold fills the star. */
-    .forecast__favorite[aria-pressed="true"] {
-        background: color-mix(in srgb, var(--lime) 18%, transparent);
-    }
-
-    .forecast__favorite[aria-pressed="true"] .forecast__favorite-icon {
-        fill: var(--sun);
-        stroke: var(--sun);
-    }
-
-    /* Favorites: a livery card with a coral section header. */
-    .home__favorites {
-        display: block;
-        margin: 0 0 2rem;
-        padding: 1.1rem 1.35rem;
-        background: var(--surface);
-        border: 0;
-        border-radius: var(--radius-l);
-        box-shadow: var(--shadow-1);
-    }
-
-    .home__favorites h2 {
-        margin: 0 0 0.5rem;
-        font-size: 1.25rem;
-        font-weight: 800;
-        letter-spacing: -0.015em;
-        color: var(--hot);
-    }
-
-    .home__favorites-list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-    }
-
-    .home__favorites-item {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0.35rem 0.9rem;
-        padding: 0.5rem 0.6rem;
-        border-radius: var(--radius-s);
-    }
-
-    .home__favorites-item:nth-child(even) {
-        background: color-mix(in srgb, var(--primary) 6%, transparent);
-    }
-
-    .home__favorites-link {
-        color: var(--ink);
-        font-weight: 600;
-        text-decoration: none;
-    }
-
-    .home__favorites-link:hover {
-        color: var(--primary);
-    }
-
-    .home__favorites-hours {
-        color: var(--primary);
-        font-size: 0.85rem;
-    }
-
-    .home__favorites-delete {
-        margin-left: auto;
-        padding: 0.2rem 0.7rem;
-        border: 0;
-        border-radius: 999px;
-        background: color-mix(in srgb, var(--hot) 12%, transparent);
-        color: var(--muted);
-        font-size: 0.8rem;
-        cursor: pointer;
-        transition: color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .home__favorites-delete:hover {
-        color: var(--hot);
-        border-color: var(--hot);
-    }
-
-    .home__favorites-empty {
-        margin: 0;
-        color: var(--muted);
-    }
-
-    .home__favorites-add {
-        margin: 0.75rem 0 0;
-    }
-
-    /* The lime signal's always-visible role: the "go" action of the favorites
-       panel, a lime field with ink text (the hue carries, the text stays safe). */
-    .home__favorites-add a {
-        display: inline-block;
-        padding: 0.35rem 0.9rem;
-        border-radius: 999px;
-        background: color-mix(in srgb, var(--lime) 22%, transparent);
-        color: var(--ink);
-        font-weight: 600;
-        text-decoration: none;
-    }
-
-    .home__favorites-add a:hover {
-        background: color-mix(in srgb, var(--lime) 34%, transparent);
-        text-decoration: none;
-    }
-
-    .spot-new {
-        max-width: 34rem;
-        margin: 0 auto;
-        padding: 2rem 1rem 4rem;
-    }
-
-    .spot-new__head {
-        margin-bottom: 1.5rem;
-    }
-
-    .spot-new__head h1 {
-        margin: 0 0 0.5rem;
-        font-size: 2rem;
-    }
-
-    .spot-new__head p {
-        margin: 0;
-        color: var(--muted);
-    }
-
-    .spot-new__form {
-        display: grid;
-        gap: 1rem;
-        padding: 1.25rem;
-        background: var(--surface);
-        border: 0;
-        border-radius: var(--radius-l);
-        box-shadow: var(--shadow-2);
-    }
-
-    /* The reused .home__field wrapper hides labels (sr-only for the hero search);
-       here the labels must be visible — undo every sr-only property. */
-    .spot-new__field label {
-        position: static;
-        display: block;
-        width: auto;
-        height: auto;
-        margin: 0 0 0.3rem;
-        padding: 0;
-        overflow: visible;
-        clip-path: none;
-        white-space: normal;
-        font-weight: 600;
-        font-size: 0.9rem;
-    }
-
-    .spot-new__submit {
-        justify-self: start;
     }
 }
 
@@ -1665,56 +2605,46 @@ body {
 /* Screen-only styling; on paper the page falls back to plain line art + text. */
 @media screen {
     .weather-error {
-        max-width: 32rem;
-        margin: 0 auto;
-        padding: 3.5rem 1.25rem 5rem;
+        position: relative;
+        padding: calc(var(--header-height) + 2rem) 1.25rem 4rem;
+        background: var(--sky);
         text-align: center;
     }
 
+    /* The footer hills close this scene; a second shoreline would double them. */
+    .weather-error .lake--shore {
+        display: none;
+    }
+
+    .weather-error > :not(.lake) {
+        position: relative;
+        z-index: 1;
+    }
+
     .weather-error__art {
-        width: 8.5rem;
-        height: 8.5rem;
+        width: 9.5rem;
+        height: 9.5rem;
         color: var(--ink);
     }
 
     .weather-error__sea {
-        stroke: var(--primary);
+        stroke: var(--accent);
     }
 
     .weather-error__title {
-        margin: 1.25rem 0 0.5rem;
-        font-size: clamp(1.7rem, 5vw, 2.2rem);
-        font-weight: 800;
-        letter-spacing: -0.02em;
+        margin: 1rem 0 0.75rem;
+        font-size: clamp(2.6rem, 7vw, 4.5rem);
     }
 
     .weather-error__lead {
         margin: 0 auto 1.75rem;
-        max-width: 26rem;
-        color: var(--muted);
-        line-height: 1.55;
-    }
-
-    .weather-error__retry {
-        display: inline-block;
-        padding: 0.6rem 1.5rem;
-        border-radius: 999px;
-        background: var(--primary);
-        color: var(--bg);
-        font-weight: 700;
-        font-size: 0.95rem;
-        letter-spacing: -0.01em;
-        text-decoration: none;
-        transition: background-color 0.15s ease;
-    }
-
-    .weather-error__retry:hover {
-        background: var(--accent-strong);
-        text-decoration: none;
+        max-width: 32rem;
+        font-size: 1.2rem;
+        line-height: 1.5;
     }
 }
 
-/* The bolt flickers like distant lightning — the page's one moving part. */
+/* The bolt flickers like distant lightning: the page's one moving part. */
 @media screen and (prefers-reduced-motion: no-preference) {
     @keyframes weather-error-bolt {
         0%,
@@ -1733,3 +2663,4 @@ body {
         animation: weather-error-bolt 3.4s ease-in-out infinite;
     }
 }
+/* stylelint-enable no-descending-specificity */

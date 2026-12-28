@@ -9,8 +9,8 @@
     "scope": "/",
     "display": "standalone",
     "orientation": "any",
-    "background_color": "#f7f9fc",
-    "theme_color": "#0b5fce",
+    "background_color": "#e4f6ef",
+    "theme_color": "#e4f6ef",
     "categories": ["weather", "sports", "utilities"],
     "icons": [
         {

@@ -142,6 +142,8 @@ final class HourlyForecastControllerTest extends WebTestCase
         // Link back to the daily spot view.
         self::assertSame('/forecast/cnhs', (string) $crawler->filter('.forecast__view-switch')->attr('href'));
         // Star button: identical for every visitor (page is shared-cached) — never pre-pressed.
+        // Print is the product: every canonical bulletin carries the button.
+        self::assertCount(1, $crawler->filter('button.forecast__print[data-controller="print"][data-action="print#open"]'));
         $star = $crawler->filter('.forecast__favorite');
         self::assertCount(1, $star);
         self::assertSame('false', $star->attr('aria-pressed'));
@@ -212,6 +214,10 @@ final class HourlyForecastControllerTest extends WebTestCase
         self::assertSame('http://localhost/forecast/cnhs/hours', (string) $crawler->filter('link[rel="canonical"]')->attr('href'));
         // The hourly stylesheet rides along inside the single <style amp-custom>.
         self::assertStringContainsString('a4 portrait', (string) $client->getResponse()->getContent());
+        // AMP rejects the whole page above 75,000 bytes of custom CSS. This is the heaviest one.
+        self::assertLessThan(75_000, \strlen($crawler->filter('style[amp-custom]')->text(null, false)));
+        // The print button needs custom JS: canonical pages only.
+        self::assertCount(0, $crawler->filter('.forecast__print'));
     }
 
     public function testUnknownSpotSlugIsRejected(): void

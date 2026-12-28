@@ -198,23 +198,34 @@ Shared invariants (both pipelines):
   `.day__loading` placeholder — with NO cache headers so the next visitor retries.
 - MCP processors and web renderers share the same handlers and DB cache.
 
-## « La Livrée » design system (screen only)
+## « Le Plan d'eau » design system (screen only)
 
 Full visual reference: `DESIGN.md`. Mechanics that bite:
 
-- **All screen styling lives in `@media screen { }` blocks** appended to
-  `assets/styles/app.css` / `forecast-hours.css`. The legacy `:root` values (app.css
-  lines 1–8) and every pre-redesign base rule are frozen: print inherits them for
-  properties the `@media print` block doesn't override, so editing them changes paper
-  output. New screen elements get an unscoped `display: none` base rule and are
-  enabled under `@media screen` (`.site-header`, `.slot__cardinal`,
-  `.slot__arrow-mark`).
+- **All screen styling lives in `@media screen { }` blocks** in `assets/styles/app.css` /
+  `forecast-hours.css`. The legacy `:root` values (app.css lines 1–8) and every
+  pre-redesign base rule are frozen: print inherits them for properties the
+  `@media print` block doesn't override, so editing them changes paper output. New
+  screen elements join the unscoped `display: none` list at the top of the theme section
+  and are enabled under `@media screen` (`.site-header`, `.lake`, `.home__sheet`,
+  `.forecast__print`, …).
 - Tokens: legacy names (`--ink/--muted/--line/--bg/--accent`) are *remapped* under
-  `@media screen`; livery tokens `--paper/--surface/--primary/--hot/--hot-band/--lime/--sun`
-  (four role colors: regatta blue, spinnaker coral, lime signal, sun gold), hull-curve
-  radii 6/10/16px + the panels' asymmetric 2.5rem bow corner, `--font-display`
-  (Archivo variable, wght+wdth axes). User bans in force: **no gauges/meters, no
-  `text-transform: uppercase`, no ruled-line grammar** (rows separate by zebra tint).
+  `@media screen`; lake tokens cover ground (`--sky/--surface/--zebra`), scenery
+  (`--facet-*/--hill*/--water*`) and panels, always used in pairs (`--meadow` with
+  `--on-meadow`, `--deep` with `--on-deep`, `--shallow` with `--on-shallow`). User bans in
+  force: **no gauges/meters, no `text-transform: uppercase`, no ruled-line grammar, no
+  colored fields behind weather data** (rows separate by zebra tint).
+- **Slanted buttons paint their cut on `::before`**: `clip-path` on the control itself
+  would clip its focus ring.
+- **Header, footer and scenery are partials** shared by canonical and AMP layouts
+  (`templates/partials/_site_header.html.twig`, `_site_footer.html.twig`,
+  `_lake_head.svg.twig`, `_mark.svg.twig`). The logo inside `.forecast__print-footer` is
+  the previous one on purpose: it is printed, so it is frozen.
+- **`.site-header` is absolutely positioned and transparent**: every page's first block must
+  be sky-colored and add `--header-height` to its top padding.
+- **The homepage makes no database query**: department shortcuts and the CVVFCM hourly
+  example are static links, the boats are decorative, and `assets/images/bulletin-*.webp`
+  are dated captures of the real printed pages.
 - **Theme**: light on `:root` in `@media screen`; the dark set is declared TWICE and
   must stay in sync — `prefers-color-scheme: dark` guarded by
   `:root:not([data-theme="light"])`, and `:root[data-theme="dark"]`. A pre-paint inline
@@ -230,7 +241,7 @@ Full visual reference: `DESIGN.md`. Mechanics that bite:
   name from `WeatherCode::iconName()` / `weather_icon_name` filter. Full inline SVG (no
   sprite/`<use>`: shadow-DOM blocks per-part CSS colors; inline `style` is banned by AMP
   and by the `[style]`-count test). Duotone `.wi-part--*` colors are screen-scoped
-  (sun/moon gold, rain/snow blue, bolt coral); icons print as currentColor line art
+  (sun/moon gold, rain/snow blue, bolt red); icons print as currentColor line art
   inside masked rows (`.wi` 1em box pins print geometry).
 - **Wind barbs** (`templates/weather/_wind_barb.svg.twig`, counts from
   `windSpeed|wind_barbs` / `App\Weather\Wind::barbs()`): pennant 50 kn, full feather
@@ -238,7 +249,8 @@ Full visual reference: `DESIGN.md`. Mechanics that bite:
   `|cardinal` are **French marine** (O/SO/NO, not W/SW/NW). The wind-direction `↓`
   glyph prints (frozen text node); on screen it is hidden and `.slot__arrow-mark`
   carries the barb, rotated by inline style (canonical) or `--dir-N` buckets (AMP).
-- AMP `<style amp-custom>` currently ~47 KB of the 75 KB cap; AMP forbids `!important`
+- AMP `<style amp-custom>` is ~67 KB of the 75 KB cap on the hourly page (guarded by
+  `HourlyForecastControllerTest`): add rules sparingly; AMP forbids `!important`
   (two pre-existing ones live in the print block) and range media-query syntax.
 - After visual changes: regenerate the 6 mobile e2e snapshots; the 6 print snapshots
   must pass WITHOUT regeneration. **Souin caches page HTML ≤1 h** — after template/CSS

@@ -1,242 +1,202 @@
 ---
 name: Meteoprint
-description: Print-first regatta weather bulletins wearing a racing-dinghy livery on screen.
+description: Print-first regatta weather bulletins; on screen, a flat lake landscape cut from straight-edged facets.
 colors:
-  regatta-blue: "#0b5fce"
-  regatta-blue-deep: "#0a4aa6"
-  spinnaker-coral: "#f4502e"
-  coral-band: "#c93f1c"
-  lime-signal: "#5cb800"
-  sun-gold: "#f5b40a"
-  ink: "#12203a"
-  muted: "#55647e"
-  line: "#dbe4f0"
-  sail-white: "#f7f9fc"
-  paper: "#eef3fa"
-  surface: "#ffffff"
-  night-navy: "#0a1428"
+  ink: "#114079"
+  ink-deep: "#0b2a52"
+  muted: "#46627f"
+  ground: "#ffffff"
+  sky: "#e4f6ef"
+  zebra: "#f1f9f6"
+  link-blue: "#166d96"
+  meadow: "#54c164"
+  hill-lit: "#79cd5e"
+  water: "#45b5d4"
+  water-lit: "#66dce9"
+  water-deep: "#2c9fc4"
+  shallow: "#a9e3ee"
+  facet-clear: "#6dcfe3"
+  facet-deep: "#3fb2d2"
+  facet-mist: "#abe3dd"
+  facet-haze: "#85d4de"
+  sun: "#e9a800"
+  alert: "#c92a3d"
+  night-ground: "#081527"
+  night-sky: "#0d2038"
 typography:
   display:
     fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "clamp(2.2rem, 5.5vw, 3.2rem)"
-    fontWeight: 800
-    lineHeight: 1.1
-    letterSpacing: "-0.02em"
+    fontSize: "clamp(3rem, 6.6vw, 6rem)"
+    fontWeight: 850
+    lineHeight: 0.98
+    letterSpacing: "-0.035em"
   headline:
     fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "2.25rem"
-    fontWeight: 800
-    letterSpacing: "-0.02em"
+    fontSize: "clamp(2.3rem, 5.4vw, 4.5rem)"
+    fontWeight: 850
+    lineHeight: 1
+    letterSpacing: "-0.035em"
   title:
     fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "1.2rem"
-    fontWeight: 800
-    letterSpacing: "-0.01em"
+    fontSize: "clamp(2rem, 2.9vw, 2.5rem)"
+    fontWeight: 850
+    letterSpacing: "-0.03em"
+  figure:
+    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "2.8rem"
+    fontWeight: 850
+    lineHeight: 1
+    letterSpacing: "-0.03em"
   body:
     fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "1rem"
+    fontSize: "1.12rem"
     fontWeight: 400
-    lineHeight: 1.4
-  label:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "0.85rem"
-    fontWeight: 600
+    lineHeight: 1.55
 rounded:
-  s: "6px"
-  m: "10px"
-  l: "16px"
-  pill: "999px"
+  none: "0"
 components:
   button-primary:
-    backgroundColor: "{colors.regatta-blue}"
-    textColor: "{colors.sail-white}"
-    rounded: "{rounded.pill}"
-    padding: "0.7rem 1.4rem"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.ground}"
+    rounded: "{rounded.none}"
+    padding: "0.8rem 1.9rem 0.8rem 1.3rem"
   button-primary-hover:
-    backgroundColor: "{colors.regatta-blue-deep}"
-  pill-link:
-    backgroundColor: "color-mix(in srgb, #0b5fce 12%, transparent)"
-    textColor: "{colors.regatta-blue-deep}"
-    rounded: "{rounded.pill}"
-    padding: "0.4rem 0.9rem"
-  pill-link-hover:
-    backgroundColor: "color-mix(in srgb, #0b5fce 22%, transparent)"
-  band-today:
-    backgroundColor: "{colors.coral-band}"
-    textColor: "{colors.sail-white}"
-    padding: "0.8rem 1.5rem"
-  band-tomorrow:
-    backgroundColor: "{colors.regatta-blue}"
-    textColor: "{colors.sail-white}"
-    padding: "0.8rem 1.5rem"
+    backgroundColor: "{colors.ink-deep}"
+  button-secondary:
+    backgroundColor: "{colors.ground}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0.8rem 1.15rem"
+  panel-favorites:
+    backgroundColor: "{colors.meadow}"
+    textColor: "{colors.ink-deep}"
+  panel-departments:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.ground}"
+  panel-hourly:
+    backgroundColor: "{colors.shallow}"
+    textColor: "{colors.ink-deep}"
 ---
 
-# Design System: Meteoprint — « La Livrée »
+# Design System: Meteoprint, « Le Plan d'eau »
 
-<!-- Recorded from the built code after the La Livrée finish review (disposition: ship).
-     Direction contract: HTML comment, first child of <body>, templates/base.html.twig
-     (seed 22b684f7 r1). This file replaces the rejected « L'Almanach » system. -->
+<!-- Recorded from the built code. Direction contract: HTML comment, first child of
+     <body>, templates/base.html.twig (seed 91775a82, user-picked merge).
+     This file replaces « La Livrée ». -->
 
 ## Overview
 
-**Creative North Star: "La Livrée" — the racing-dinghy livery.**
+**Creative North Star: the club lake.**
 
-The forecast wears a race livery. Saturated color-blocked panels carry the page the way sponsor paint carries a hull: a solid regatta-blue chrome band as masthead, a deeper blue hero block beneath it, and forecast panels wearing colored header bands (today in spinnaker coral, tomorrow in regatta blue). Wind is professional meteorological barb notation plus bold numerals — never a gauge, never a meter. The system refuses both the ruled-paper heritage of the printed bulletin and the gradient mush of consumer weather apps.
+The interface is a landscape: sky, hills, water. It takes its flat translucent facets, greens and lake blues from the CVVFCM brochure, without wearing the club's name or logo. Meteoprint is a tool made by the club, not the club's site: the only mention is one line in the footer.
 
-Two worlds share the tokens. Light is the daytime regatta: sail-white ground (#f7f9fc), white panel hulls, four saturated role colors. Dark is the night race: deep navy water (#0a1428) with the livery colors staying lit (every role color has a brighter dark-theme value). The visitor's theme is auto by default (prefers-color-scheme); a header toggle can pin light or dark, stamped on `<html data-theme>` by a pre-paint inline script in `templates/base.html.twig` so a pinned theme never flashes.
+Color belongs to scenery and to the homepage panels. Weather figures sit on plain ground. This split is deliberate and user-confirmed: a first round with colored weather pages was rejected as too colored.
 
-Everything above is screen-only. The printed A4 bulletin (the actual product — pinned to a club notice board) is byte-frozen under e2e snapshot guard and keeps resolving a legacy monochrome token set. The livery exists strictly inside `@media screen`.
+Two themes share the tokens: light is the lake by day, dark is the lake at night. Auto follows `prefers-color-scheme`; a header switch can pin either, stamped on `<html data-theme>` by a pre-paint inline script in `templates/base.html.twig`.
 
-**Key Characteristics:**
-- Color-blocked livery panels with colored header bands; band text is always the ground color.
-- Wind as barb notation + numerals; knots in bold ink rival the temperature, gusts recede.
-- Lowercase everywhere on screen — `text-transform: uppercase` is banned.
-- Hull-curve radii with one asymmetric "bow" corner per panel; zebra rows instead of ruled lines.
-- Soft modern depth: two shadow levels, tinted flat surfaces, no borders on livery panels.
-- French marine voice: compass points are N/SO/O/NO (Ouest is O, not W); bulletin content is fr-only.
+Everything here is screen-only. The printed A4 bulletin is the product and is byte-frozen. It keeps resolving a legacy token set and never sees this system.
+
+**Key characteristics:**
+- Flat facets with straight cuts. No rounded corners, no gradients.
+- One panel per job on the homepage; slanted edges join panels to each other and to the shore.
+- The printed sheet is shown as soon as the homepage opens.
+- Knots are the largest figure in every weather row.
+- Light against very heavy Archivo in the hero, heavy everywhere else.
 
 ## Colors
 
-Four saturated role colors on a near-white (or night-navy) ground; each color has one job and a lit dark-theme twin.
+### Ground and text
+- **Ink** (`--ink`, #114079 / night #e6f1f7): all text, and the fill of primary actions in light (`--action`).
+- **Muted** (`--muted`, #46627f / #a3bccd): data source line, placeholders, field borders. Not for weather data.
+- **Ground** (`--bg`, #ffffff / #081527) and **Sky** (`--sky`, #e4f6ef / #0d2038): page ground; header, page heads and FAQ.
+- **Zebra** (`--zebra`, #f1f9f6 / #0e2138): every other weather row, and directory tiles.
+- **Link blue** (`--accent`, #166d96 / #7dd3ea): links on plain ground, wind barbs, step numbers.
 
-### Primary
-- **Regatta Blue** (`--primary`, #0b5fce light / #4d94ff dark): the livery's hull color. Chrome band masthead, footer band, submit button, tomorrow's header band, wind barbs and arrows, section titles, and — at low opacity via `color-mix` — panel tints and zebra rows. Legacy `--accent` is remapped to the same value.
-- **Regatta Blue Deep** (`--accent-strong`, #0a4aa6 light / #79b0ff dark): the hero block under the chrome band (deeper than the masthead so the seam reads), hover state of blue actions, and text color of tinted pill links.
+### Scenery
+- **Facets** (`--facet-clear`, `--facet-deep`, `--facet-mist`, `--facet-haze`): translucent sky shapes.
+- **Hills** (`--hill`, `--hill-lit`) and **water** (`--water`, `--water-lit`, `--water-deep`).
 
-### Secondary
-- **Spinnaker Coral** (`--hot`, #f4502e / #ff7a58): today's energy and alerts. Favorites section heading, thunderstorm bolt fill, delete-pill tint.
-- **Coral Band** (`--hot-band`, #c93f1c light / #ff7a58 dark): the band variant of the coral — deepened in light mode only so ground-colored band text clears 4.5:1. Used exclusively as the "today" header-band background on day and hours panels.
+### Panels
+Each panel fill has its own text token; always use the pair.
+- **Meadow** (`--meadow` / `--on-meadow`): favorites panel and footer.
+- **Deep** (`--deep` / `--on-deep`): departments panel.
+- **Shallow** (`--shallow` / `--on-shallow`): hourly panel.
 
-### Tertiary
-- **Lime Signal** (`--lime`, #5cb800 / #86d93c): the signal flag. Focus-visible outlines everywhere (3px, offset 2px), the starred-favorite confirmation tint (18% mix), and the favorites "go" pill (22% mix with ink text — the hue carries, the text stays safe).
-- **Sun Gold** (`--sun`, #f5b40a / #ffc94d): duotone fill of sun and moon icon parts, and the fill+stroke of a starred favorite's star.
+### Signals
+- **Sun** (`--sun`, #e9a800 / #ffc94d): sun and moon icon parts, starred favorite.
+- **Alert** (`--hot`, #c92a3d / #ff8d98): lightning bolt, form errors.
+- **Rain** (`--rain`): rain and snow icon parts.
 
-### Neutral
-- **Ink** (`--ink`, #12203a / #e9eefb): body text, bold knots figures, temperatures.
-- **Muted** (`--muted`, #55647e / #9aabc7): secondary copy, gusts, weather labels, coords.
-- **Line** (`--line`, #dbe4f0 / #24365c): the few remaining hairlines (dropdown borders); not a row divider.
-- **Sail White** (`--bg`, #f7f9fc light) / **Night Navy** (#0a1428 dark): the page ground — and the text color on every colored band and blue button.
-- **Paper** (`--paper`, #eef3fa / #101d38): dropdown headers, subtle secondary surfaces.
-- **Surface** (`--surface`, #ffffff / #15264a): cards, the floating search form, panel base before tinting.
+### Named rules
+**The Calm Figures Rule.** No color field behind weather data beyond the zebra tint. On weather pages, scenery stays in the head strip, and the footer drops its hills for a plain sky band.
 
-### Named Rules
-**The Ground-on-Band Rule.** Text sitting on a colored band or blue button is `var(--bg)` — the page ground color — never plain white. This is what keeps ≥4.5:1 contrast in both themes (the coral band is pre-deepened in light mode for exactly this reason).
+**The Pair Rule.** Text on a panel uses that panel's `--on-*` token, and the panel sets `--focus` to the same color so focus rings stay visible.
 
-**The Tinted Hull Rule.** Livery panels are not white cards: their background is `color-mix(in srgb, var(--surface) 94%, var(--primary))`, and row rhythm comes from a 6%-primary zebra (`color-mix(in srgb, var(--primary) 6%, transparent)`, 10% on hover).
-
-**The Two Declarations Rule.** The dark token set is declared twice in `assets/styles/app.css` — once for the auto path (`@media screen and (prefers-color-scheme: dark)` guarded by `:root:not([data-theme="light"])`) and once for the pinned path (`:root[data-theme="dark"]` under `@media screen`). Any dark token change must be made in both blocks, byte-identically.
+**The Two Declarations Rule.** The dark set is declared twice in `assets/styles/app.css` (auto path, guarded by `:root:not([data-theme="light"])`, and pinned path `:root[data-theme="dark"]`). Change both, identically.
 
 ## Typography
 
-**Display & Body Font:** Archivo variable (self-hosted `fonts/archivo-latin-var.woff2`, wght 100–900, wdth 62–125%, `font-display: swap`, preloaded; the `@font-face` lives in `templates/partials/_font_face.html.twig` so `asset()` yields AMP-safe absolute URLs) with system-ui fallback.
+**Archivo variable** only (self-hosted, wght 100 to 900), declared in `templates/partials/_font_face.html.twig`.
 
-**Character:** One grotesque doing everything through weight and width, not through case or family changes. Display sits at 800 with tight negative tracking; the brand wordmark stretches to `font-stretch: 105%`, headings compress to `96%`. Everything is lowercase-as-written.
+- **Display** (homepage title): one word per line at every width (`max-width: min-content`). The first line is weight 300, the rest 850.
+- **Headline** (page h1): 850, up to 4.5rem.
+- **Title** (days, sections): 850, about 2 to 2.5rem.
+- **Figure** (knots): 850, 2.8rem in daily rows, 1.75rem in hourly rows.
+- **Body**: 400, 1.12rem, at most 62ch.
 
-### Hierarchy
-- **Display / Hero** (800, `clamp(2.2rem, 5.5vw, 3.2rem)` via `--fs-hero`, -0.02em): homepage hero title, ground-colored on the deep-blue hero block.
-- **Headline** (800, 2.25rem desktop / 1.6rem ≤40rem, -0.02em): page h1 — spot name, directory and legal titles. Solid ink; the frozen base's gradient-text is overridden away on screen.
-- **Title / Band** (800, 1.2rem, -0.01em): panel header bands (day/hours titles); 1.25–1.35rem for section headings in regatta blue or coral.
-- **Body** (400, 1rem–1.1rem, line-height 1.4): copy in ink, secondary copy in muted.
-- **Figures** (700, tabular-nums): temperatures (1.35rem day panels / 1.05rem hours rows), knots (1.1rem / 1rem, ink), times, degrees, postcodes. Every number on the site is tabular.
-- **Label** (600–700, 0.82–0.9rem): nav links, pill links, compass points (700, 0.85rem), form labels.
+**The No Uppercase Rule.** No `text-transform: uppercase` anywhere on screen (user-confirmed ban).
 
-### Named Rules
-**The Lowercase Rule.** No `text-transform: uppercase` anywhere on screen — a user-confirmed ban. Emphasis comes from weight (700/800), width, and color, never from case.
-
-**The Tabular Figures Rule.** Any glanceable number — temperature, knots, gusts, degrees, hours, counts — sets `font-variant-numeric: tabular-nums` so columns of forecast rows align.
+**The Tabular Rule.** Every weather figure, postcode and coordinate uses tabular numerals.
 
 ## Layout
 
-Centered single-column shells: 60rem max for the daily forecast, 44rem for the hours page, 48rem for content/directories/legal, 34rem for forms. The daily bulletin is a two-panel CSS grid (`repeat(2, 1fr)`, 1.25rem gap) — today and tomorrow side by side, mirroring the printed A4 landscape.
-
-Forecast rows are grids with fixed lead columns (daily slot: `5.5rem 7rem 1fr auto`; hourly: `3.5rem 1.75rem 1fr 3.5rem auto`). At ≤40rem everything reflows to a two-row grammar: time | temp on top, weather | wind below; the panel grid collapses to one column; the search form stacks.
-
-Header bands bleed to panel edges with negative margins over the frozen base padding (day: `margin: -1.25rem -1.5rem 1rem`; hours: `-1rem -1.25rem 1rem`) — the base padding cannot change (print reads it), so the band reaches over it.
-
-Media queries use legacy `max-width` notation on purpose: the stylesheet is inlined into AMP pages, whose parser rejects range syntax (`width <= 40rem`).
+- One gutter for everything: `--gutter: max(1.25rem, calc((100% - 82rem) / 2))`. Backgrounds run full width, content aligns to the gutter, text is left-aligned.
+- **Homepage:** search on the left of the sky, printed sheet on the right, fleet on the water, three panels, then the reading part.
+- **Daily bulletin:** today and tomorrow side by side, like the A4 sheet; stacked below 75rem.
+- **Hourly bulletin:** 06:00 to 13:00 then 14:00 to 20:00 in two columns; one column below 75rem.
+- **Phone rows** (at most 40rem): slot over weather label, icon over temperature, knots over gusts, barb over bearing.
+- Breakpoints: 75rem, 62rem (homepage panels stack), 40rem. Always `max-width` notation: the AMP parser rejects range syntax.
 
 ## Elevation & Depth
 
-Soft modern depth, used sparingly: color blocking does most of the depth work (bands, tinted hulls, the hero seam), shadows only lift what floats. Livery panels have **no borders** (`border: 0`); the frozen base's card borders are overridden away on screen.
-
-### Shadow Vocabulary
-- **Rest** (`--shadow-1`: `0 1px 3px rgb(18 32 58 / 8%)` light / `0 1px 3px rgb(0 0 0 / 45%)` dark): panels and list cards at rest.
-- **Float** (`--shadow-2`: `0 12px 32px -14px rgb(18 32 58 / 25%)` light / `0 12px 32px -14px rgb(0 0 0 / 60%)` dark): the hero search card, forms, panel hover, the focused skip link.
-
-### Named Rules
-**The Two Shadows Rule.** Only `--shadow-1` and `--shadow-2` exist. Hover promotes a panel from 1 to 2; nothing invents a third value, and hover never translates panels (the frozen base's `translateY` lift is neutralized).
+Flat. Only two things cast a shadow: paper (`--shadow-paper`, the bulletin images) and the search bar with its suggestions (`--shadow-float`).
 
 ## Shapes
 
-Hull curves. The radius scale is `--radius-s` 6px (zebra rows), `--radius-m` 10px (list cards, skip link), `--radius-l` 16px (panels, forms, favorites card), and full pills (999px) for every small action — links, buttons, theme toggle, favorite star.
+Straight cuts only, radius 0. The signature is the slanted edge, on primary buttons, on panel joints and on hills.
 
-The signature silhouette is the **bow corner**: forecast panels take `border-radius: var(--radius-l) var(--radius-l) var(--radius-l) 2.5rem` — three 16px corners and one 2.5rem sweep at the bottom-left, like a bow cutting water. Panels set `overflow: hidden` so the header band is clipped by the curve.
+**The Focus-Safe Cut Rule.** Slants on controls are painted by a `::before` with `clip-path`, never on the control itself: clipping the element would clip its focus ring.
 
-Weather icons are duotone line art (24×24 viewBox, 2px round stroke, `currentColor` ink) with one colored `wi-part` per icon: sun/moon fill `--sun`, rain strokes `--primary`, snow fills `--primary`, the bolt fills `--hot`. Print keeps them monochrome (`currentColor` black); the 1em base box is unscoped because print geometry depends on it.
-
-### Named Rules
-**The No-Ruled-Lines Rule.** On screen, no ruled row dividers and no ruled-paper grammar anywhere — the frozen base's `border-top` rows are zeroed and zebra tinting carries the rhythm. Ruled lines are the print bulletin's identity, not the screen's.
+**The No Seam Rule.** Homepage panel backgrounds extend under their left neighbour, so the slanted edge always covers a straight one and no gap can open.
 
 ## Components
 
-### Chrome Band Masthead (`.site-header`)
-- **Character:** the sponsor stripe across the top of the hull. Never printed (base `display: none`, shown only in `@media screen`).
-- **Style:** solid `--primary` band, 0.8rem 1.25rem padding, flex space-between.
-- **Brand:** white, 800, `font-stretch: 105%`, 1.25rem, -0.02em.
-- **Nav links:** white at 85%, 600, 0.9rem, hover to full white; padding/negative-margin trick guarantees ≥24px hit areas (WCAG 2.5.8) without moving layout.
-- **Theme toggle:** 2.2rem circle button, 1.5px white/45% border, sun-with-half-fill icon. Three states cycled by `assets/controllers/theme_controller.js` (auto → light → dark), persisted as `meteoprint.theme` in localStorage, stamped on `<html data-theme>`; icon parts hide per state (`data-theme-state`).
+- **Mark** (`partials/_mark.svg.twig`): main sail, jib, and a printed sheet where the spinnaker would fly. Favicon and app icons use the same drawing. The logo in the printed footer is the older one, frozen.
+- **Header / footer** (`partials/_site_header.html.twig`, `_site_footer.html.twig`): shared by canonical and AMP layouts. The header is transparent and floats over the page head, so facets rise behind it: every page must open on a sky-colored block that reserves `--header-height`. AMP passes `amp: true`, which removes the theme switch.
+- **Page head** (`partials/_lake_head.svg.twig` as first child of the `*__head` block): sky facets that keep their proportions, plus a shore that stretches to any width.
+- **Primary action**: ink fill, slanted right edge (`.forecast__print`, `.home__submit`, `.weather-error__retry`).
+- **Secondary action**: plain rectangle in surface color (view switch, department, star, back).
+- **Search bar**: white, no inner border, no caret; the button's slanted left edge is the separator. Validation messages hang below it.
+- **Weather page head**: the name takes the full width because club names run long; print comes first in the actions, then the other view.
+- **Weather row** (`.slot`, `.hour`): time, icon with label, temperature, knots over gusts, wind barb with compass point and bearing.
+- **Directory tile**: zebra-tinted, the whole tile is the link target.
+- **Fleet** (`homepage/_lake.svg.twig`): decorative. It never encodes a forecast, so the homepage needs no weather data and stays cacheable.
 
-### Hero (homepage)
-- **Style:** `--accent-strong` livery block directly under the `--primary` masthead (the deeper blue keeps the seam visible). Title and subtitle in ground color (`var(--bg)`, subtitle at 85% mix).
-- **Search card:** floats on the block — `--surface`, no border, `--radius-l`, `--shadow-2`.
-- **Motion:** the page's one authored moment — title, subtitle, and form settle upward 12px over 0.5s (`cubic-bezier(0.22, 1, 0.36, 1)`, staggered 0 / 0.07s / 0.14s), entirely inside `prefers-reduced-motion: no-preference`.
-
-### Buttons
-- **Primary** (`.home__submit`, `.weather-error__retry`): `--primary` fill, ground-color text (~6.9:1 light, ~5.5:1 dark), full pill, 700, -0.01em; hover deepens to `--accent-strong`; active nudges down 1px.
-- **Focus:** every interactive element gets the lime signal — `outline: 3px solid var(--lime); outline-offset: 2px` on `:focus-visible` (and `:focus-within` for the TomSelect control).
-
-### Pill Links (`.forecast__back`, `.forecast__directory`, `__view-switch`, directory/legal back links)
-- **Style:** full pill, `color-mix(in srgb, var(--primary) 12%, transparent)` field, `--accent-strong` text, 600, 0.85rem; hover raises the mix to 22%. No underlines.
-
-### Forecast Panels (`.day`, `.hours`)
-- **Hull:** tinted surface (`color-mix` 94% surface + primary), no border, bow corner (`var(--radius-l) ×3 + 2.5rem`), `--shadow-1` (hover `--shadow-2`), `overflow: hidden`.
-- **Header band:** bleeds edge-to-edge via negative margins; **today wears `--hot-band` coral, tomorrow (`.day:nth-child(2)`) wears `--primary` blue**; band text and date are ground-colored (date at 88% mix); 800, 1.2rem.
-- **Rows:** no ruled dividers; even rows zebra at 6% primary, hover at 10%, `--radius-s`.
-
-### Wind Row (the signature)
-- **Grammar:** notation, not a gauge. A meteorological **wind barb** (`templates/weather/_wind_barb.svg.twig`: pennant = 50 kn, full feather = 10 kn, half feather = 5 kn, calm = circle; composed by `App\Weather\Wind::barbs()`, speed rounded to nearest 5 kn) drawn in `--primary`, 2em, rotated to the bearing the wind blows *from* (inline style on canonical pages; one of 16 bucket classes at 22.5° steps on AMP, which forbids inline styles).
-- **Figures:** knots lead in bold ink (700, 1.1rem — rivaling the temperature); gusts recede in muted 400 0.9rem; ahead of the degrees sits the **French compass point** (`Wind::cardinal()`, 16-wind rose, marine notation: O/SO/NO/OSO… — Ouest is O, never W) in 700 at 0.85rem.
-- **Print bridge:** the compass point and barb are screen-only (`display: none` base); paper keeps its frozen ↓ glyph, which is in turn hidden on screen.
-
-### Favorites
-- **Star pill** (`.forecast__favorite`): same tinted-pill anatomy as the links; starred (`aria-pressed="true"`) switches the field to 18% lime (confirmation) and fills the star outline with `--sun`.
-- **Favorites card** (`.home__favorites`): surface card, `--radius-l`, coral (`--hot`) section heading, zebra rows, coral-tinted delete pills, and the lime "go" pill — 22% lime field with **ink** text (the always-visible lime role).
-
-### Inputs / Fields
-- **Style:** ground-colored field (`var(--bg)`), ink text and caret, `--line` hairline, 0.65rem radius, 1.15rem text. TomSelect overrides deliberately stack selectors to specificity (0,5,0) to beat the vendor sheet in dark mode.
-- **Focus:** the lime outline (see Buttons). Dropdowns take `--surface` / `--paper` and ink text.
-- **Labels:** sr-only in the hero search (the hero copy is the context); fully restored to visible 600/0.9rem blocks on the custom-spot form.
-
-### Footer (`.site-footer`)
-- Mirror of the masthead: `--primary` band, white-85% text, white links.
-
-### Error Page (`.weather-error`)
-- Centered line-art scene (8.5rem icon, ink strokes, `--primary` sea line), 800 title, muted lead, primary pill retry. The bolt flickers like distant lightning (3.4s keyframe dipping to 0.25 opacity) — the page's only moving part, reduced-motion-guarded.
+### Motion
+One authored moment: on the homepage the boats sail in (2.6s and 3.4s, exponential ease-out). The error page's lightning flickers. Both are inside `prefers-reduced-motion: no-preference`.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep all new styling inside `@media screen` (or a base `display: none` for screen-only elements): the printed A4 output is byte-frozen under e2e snapshot guard, and the legacy `:root` tokens at the top of `app.css` (lines 1–8), the unscoped base rules, and the `@media print` blocks exist so print keeps resolving them. Never move the livery tokens out of `@media screen`.
-- **Do** edit the dark token set in **both** declarations (`@media (prefers-color-scheme: dark)` + `:root:not([data-theme="light"])`, and `:root[data-theme="dark"]`) and keep them byte-identical.
-- **Do** stay AMP-safe in any CSS that reaches forecast pages: no inline `style` attributes in shared partials (use the 16 `slot__arrow--dir-*` bucket classes), no `!important`, legacy `max-width` media notation only (no range syntax), total inlined CSS ≤ 75 KB.
-- **Do** use strict one-level BEM (`block__element`, `block__element--modifier`) and keep test-asserted selectors (`.day`, `.slot`, `.hour`, `.forecast__*`, panel ids) stable — e2e snapshots and functional tests assert them.
-- **Do** give colored bands and blue buttons ground-colored text (`var(--bg)`), use `color-mix` tints of the role colors for fields and zebras, and set tabular numerals on every figure.
-- **Do** guard every animation with `@media (prefers-reduced-motion: no-preference)` and keep ≥24px hit areas via the padding/negative-margin pattern.
+- **Do** keep all styling inside `@media screen`, or behind an unscoped `display: none` for screen-only elements. The `:root` values at the top of `app.css`, the unscoped base rules and the `@media print` blocks belong to paper.
+- **Do** stay AMP-safe in shared CSS: no `!important`, no inline `style`, `max-width` queries only, and under 75,000 bytes in total. The hourly AMP page is the heaviest and a functional test guards it.
+- **Do** keep test-asserted selectors stable (`.day`, `.slot`, `.hour`, `.forecast__*`, `.home__favorites*`).
+- **Do** use French marine notation (O, SO, NO).
 
 ### Don't:
-- **Don't** draw wind (or anything) as a gauge, meter, or bar — a user-confirmed ban. Wind is barb notation plus numerals.
-- **Don't** use `text-transform: uppercase` — a user-confirmed ban; the livery is lowercase everywhere on screen.
-- **Don't** reintroduce ruled lines as a screen device — no `border-top` row dividers, no ruled-paper grammar; zebra tinting carries row rhythm. (Ruled lines remain the *print* bulletin's frozen identity.)
-- **Don't** put borders on livery panels, invent a third shadow, or translate panels on hover.
-- **Don't** anglicize the compass — the bulletin is French marine notation (O, SO, NO), and printed bulletin content stays French-only regardless of UI locale.
-- **Don't** restyle anything inside the `@media print` blocks or the frozen base zone without explicit sign-off (PRODUCT.md: print changes need validation with real users).
+- **Don't** draw wind as a gauge, meter or bar (user-confirmed ban). Wind is a barb plus numerals.
+- **Don't** use ruled lines between rows (user-confirmed ban). Zebra tint carries the rhythm.
+- **Don't** put colored fields behind weather figures.
+- **Don't** round corners or add a third shadow.
+- **Don't** use the club's logo, or present the site as the club's.
+- **Don't** touch print rules without explicit sign-off.

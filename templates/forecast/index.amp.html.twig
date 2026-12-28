@@ -10,6 +10,7 @@
        so the page is complete on first paint anyway. #}
     <main id="main" class="forecast">
         <header class="forecast__head">
+            {{ include('partials/_lake_head.svg.twig') }}
             {% if spot is not null %}
                 <h1 class="forecast__spot">{{ spot.name }}</h1>
                 <p class="forecast__title">{{ 'forecast.title'|trans }}</p>
@@ -20,13 +21,14 @@
                 <h1>{{ 'forecast.title'|trans }}</h1>
             {% endif %}
             <p class="forecast__coords">{{ 'forecast.coordinates'|trans({'%latitude%': position.latitude, '%longitude%': position.longitude}) }}</p>
-            {% if spot is not null and spot.departmentCode is not null %}
-                <a class="forecast__directory" href="{{ path('spot_department', {department: spot.departmentCode}) }}">{{ 'forecast.department_link'|trans({'%department%': spot.departmentCode}) }}</a>
-            {% endif %}
-            {% if spot is not null %}
-                <a class="forecast__view-switch" href="{{ path('forecast_spot_hours', {slug: spot.slug}) }}">{{ 'forecast.hours.link'|trans }}</a>
-            {% endif %}
-            <a class="forecast__back" href="{{ path('homepage') }}">{{ 'forecast.back'|trans }}</a>
+            <div class="forecast__actions">
+                {% if spot is not null %}
+                    <a class="forecast__view-switch" href="{{ path('forecast_spot_hours', {slug: spot.slug}) }}">{{ 'forecast.hours.link'|trans }}</a>
+                {% endif %}
+                {% if spot is not null and spot.departmentCode is not null %}
+                    <a class="forecast__directory" href="{{ path('spot_department', {department: spot.departmentCode}) }}">{{ 'forecast.department_link'|trans({'%department%': spot.departmentCode}) }}</a>
+                {% endif %}
+            </div>
         </header>
 
         <div class="forecast__grid">

@@ -1,0 +1,15 @@
+<footer class="site-footer">
+    <svg class="lake lake--footer" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="lake__hill lake__hill--lit" d="M980 120l350-84 270 84z"/>
+        <path class="lake__hill" d="M-40 120 260 30l440 90z"/>
+        <path class="lake__hill" d="M420 120 860 0l430 120z"/>
+    </svg>
+    <div class="site-footer__band">
+        <span class="site-footer__brand">{{ include('partials/_mark.svg.twig') }}<span>© {{ 'now'|date('Y') }} {{ 'seo.site_name'|trans }}</span></span>
+        <span>{{ 'footer.club'|trans }}</span>
+        <span class="site-footer__links">
+            <a href="{{ path('legal') }}">{{ 'legal.title'|trans }}</a>
+            <a href="{{ path('spot_departments') }}">{{ 'homepage.browse_departments'|trans }}</a>
+        </span>
+    </div>
+</footer>
