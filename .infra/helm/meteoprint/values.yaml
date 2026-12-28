@@ -44,12 +44,48 @@ app:
   # Base URL for URLs generated in CLI context. Empty → derived as https://<host>.
   defaultUri: ""
 
-# External PostgreSQL — the chart no longer bundles a database.
-externalDatabase:
-  # Full Doctrine DSN (required), e.g.
-  #   postgresql://meteoprint:secret@db.internal:5432/meteoprint?serverVersion=18&charset=utf8
-  # Secret material: supply via --set-file / a values.local.yaml, never commit it.
-  url: ""
+# PostgreSQL, run in-cluster by the CloudNativePG operator (installed separately, in
+# cnpg-system; this chart only declares the Cluster). DATABASE_URL is built from the
+# credentials Secret the operator generates, so CD passes no database secret.
+database:
+  # One instance on a storage class that keeps a single replica, local to the node, and no
+  # backup: losing that disk loses the favorites and custom spots. Clubs and cities are
+  # re-imported by command, forecasts are a cache.
+  instances: 1
+  # Also the serverVersion Doctrine is told. A major upgrade of the data itself is a CNPG
+  # operation, not just a values change.
+  postgresMajor: 18
+  image:
+    repository: ghcr.io/cloudnative-pg/postgresql
+  name: meteoprint
+  owner: meteoprint
+  # The class allows expansion: raising `size` grows the volume in place.
+  storage:
+    storageClass: longhorn-cnpg
+    size: 2Gi
+  # PostgreSQL's defaults assume a real disk: max_wal_size 1GB alone would fill half the
+  # volume, and CNPG sets wal_keep_size to 512MB for standbys this cluster does not have.
+  parameters:
+    max_wal_size: 256MB
+    min_wal_size: 64MB
+    wal_keep_size: 64MB
+    shared_buffers: 64MB
+  resources:
+    requests:
+      cpu: 50m
+      memory: 256Mi
+    limits:
+      memory: 256Mi
+  # Daily deletion of past forecasts, which the application never removes itself.
+  forecastPurge:
+    schedule: "0 4 * * *"
+    timeZone: Europe/Paris
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi
+      limits:
+        memory: 128Mi
 
 # Secret values. Supply via --set, a values.local.yaml, or a sealed-secret.
 secrets:

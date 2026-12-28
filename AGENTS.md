@@ -15,8 +15,8 @@ a **highly readable, printable summary** of today's and tomorrow's weather.
 - **On-demand generation**: a missing or stale forecast is fetched **synchronously
   while rendering** (short HTTP timeout), persisted in Postgres (fresh ≤ 1 h), and the
   complete page is served with a public TTL so Souin caches it. No queue, no worker:
-  the previous async Messenger + Mercure pipeline kept the (serverless) database awake
-  around the clock.
+  the previous async Messenger + Mercure pipeline kept the (then serverless) database
+  awake around the clock.
 - **Frontend**: AssetMapper + importmap only (no Node/bundler). Keep it light;
   the print stylesheet is a first-class concern.
 
@@ -76,10 +76,28 @@ App served at `https://localhost` (ports 80/443 configurable via `HTTP_PORT`/`HT
 - `templates/` — Twig
 - `assets/` — JS/CSS served via AssetMapper
 - `.infra/docker/` — Caddyfile, entrypoint, TLS certs
-- `.infra/helm/meteoprint/` — prod chart (web + migrate hook). No bundled
-  database: `externalDatabase.url` (full Doctrine DSN) is required; CD passes the
-  `DATABASE_URL` GitHub environment secret via `--set-file` (not `--set` — helm treats
-  commas/backslashes specially and a DSN password may contain them).
+- `.infra/helm/meteoprint/` — prod chart (web + migrate hook + CNPG database + forecast
+  purge). See "Production database".
+
+## Production database
+
+CloudNativePG, declared by the chart (`templates/database-cluster.yaml`, Cluster
+`meteoprint-db`). The operator is installed cluster-wide and is not part of this chart.
+
+- **No database credential goes through CD.** The operator generates the owner's password
+  into the Secret `meteoprint-db-app`; the pods build `DATABASE_URL` from its `uri` key
+  (`meteoprint.database.env` in `_helpers.tpl`). Kubernetes expands `$(VAR)` only from
+  variables declared *earlier* in the same `env` list: that order is load-bearing.
+- **`helm.sh/resource-policy: keep`**: uninstalling or rolling back leaves the data.
+  Deleting it is a deliberate `kubectl delete cluster meteoprint-db`.
+- **Locale is builtin `C.UTF-8`**, not CNPG's default `C`, where `lower('É')` stays `É` and
+  `SpotRepository::search()` misses accented names. It is fixed at database creation.
+- **Past forecasts are purged daily** (`templates/forecast-purge-cronjob.yaml`). The app
+  never deletes `forecast` / `hourly_forecast` rows; without the purge they fill the volume.
+- **No backup, one instance, one disk** (`longhorn-cnpg`): losing the node's disk loses
+  favorites and custom spots. To rebuild the rest, run `app:ffvoile:fetch-clubs` **then**
+  `app:cities:import` — the club import only checks slugs against other clubs. The city
+  import allows PHP 512M, the web pod's whole memory limit: run it in its own Job.
 
 ## Conventions
 
