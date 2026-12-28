@@ -40,7 +40,7 @@
                             {% endif %}
                         </span>
                         <span class="slot__wind-speed">
-                            {{ slot.windSpeed|round }}&nbsp;{{ 'forecast.knots'|trans({}, 'messages', 'fr') }}
+                            <span class="slot__knots">{{ slot.windSpeed|round }}</span>&nbsp;{{ 'forecast.knots'|trans({}, 'messages', 'fr') }}
                             <span class="slot__gust">{{ 'forecast.gusts'|trans({}, 'messages', 'fr') }}&nbsp;{{ slot.windGust|round }}&nbsp;{{ 'forecast.knots'|trans({}, 'messages', 'fr') }}</span>
                         </span>
                     </span>

@@ -1,0 +1,27 @@
+{# Pure scenery: the fleet carries no data, so the homepage stays cacheable and never
+   needs a forecast. Each boat sits in its own <g> so CSS can sail it in. #}
+{% macro boat(x, y, scale) %}
+    <g transform="translate({{ x }} {{ y }}) scale({{ scale }})">
+        <g class="lake__boat">
+            <path class="lake__sail" d="M0-150-4 0l50-6z" transform="rotate(9)"/>
+            <path class="lake__sail lake__sail--jib" d="M-6-132-10-4l-30-6z" transform="rotate(9)"/>
+            <path class="lake__wake" d="M-22 11l16-2-10 5zM4 10l24-1-14 5zM-10 21l14-2-8 5zM10 22l18-2-10 5z"/>
+        </g>
+    </g>
+{% endmacro %}
+{% from _self import boat %}
+<svg class="lake lake--fleet" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+    <path class="lake__hill" d="M-40 72 120 28l300 44z"/>
+    <path class="lake__hill lake__hill--lit" d="M230 72 480 9l380 63z"/>
+    <path class="lake__hill" d="M560 72 800 34l330 38z"/>
+    <path class="lake__hill" d="M900 72 1240 0l280 72z"/>
+    <path class="lake__hill lake__hill--lit" d="M1080 72l320-42 200 42z"/>
+    <path class="lake__water" d="M0 71h1440v189H0z"/>
+    <path class="lake__water lake__water--lit" d="M0 71h420L200 260H0z"/>
+    <path class="lake__water lake__water--deep" d="M760 71h560l-280 189z"/>
+    {{ boat(140, 174, 0.62) }}
+    {{ boat(505, 158, 0.46) }}
+    {{ boat(735, 184, 0.7) }}
+    {{ boat(945, 162, 0.5) }}
+    {{ boat(1290, 176, 0.62) }}
+</svg>

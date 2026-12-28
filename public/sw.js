@@ -1,5 +1,5 @@
 /* Meteoprint service worker — installable + offline app shell. */
-const CACHE = 'meteoprint-v1';
+const CACHE = 'meteoprint-v2';
 const OFFLINE_URL = '/';
 
 self.addEventListener('install', (event) => {

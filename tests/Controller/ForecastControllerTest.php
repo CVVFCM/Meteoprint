@@ -153,6 +153,8 @@ final class ForecastControllerTest extends WebTestCase
         self::assertStringContainsString('CNHS', (string) $crawler->filter('meta[property="og:title"]')->attr('content'));
         self::assertStringContainsString('Meteoprint', (string) $crawler->filter('meta[property="og:title"]')->attr('content'));
         self::assertSame('/spots/departement/75', (string) $crawler->filter('.forecast__directory')->attr('href'));
+        // Print is the product: every canonical bulletin carries the button.
+        self::assertCount(1, $crawler->filter('button.forecast__print[data-controller="print"][data-action="print#open"]'));
         // Star button: identical for every visitor (page is shared-cached) — never pre-pressed.
         $star = $crawler->filter('.forecast__favorite');
         self::assertCount(1, $star);

@@ -41,8 +41,9 @@ Technical facts: Symfony 8.2 / FrankenPHP (worker mode), AssetMapper + importmap
 
 ## Brand Commitments
 
-- Name **Meteoprint**, hosted at meteoprint.cvvfcm.fr; sail-logo favicon/manifest icons.
-- **« La Livrée » design system** (screen only, documented in DESIGN.md): racing-dinghy livery — four role colors (regatta blue, spinnaker coral, lime signal, sun gold), Archivo variable, lowercase voice, wind as meteorological barbs. Standing user bans: **no gauges/meters, no uppercase text-transform, no ruled-line grammar**.
+- Name **Meteoprint**, hosted at meteoprint.cvvfcm.fr; sail-and-sheet mark (header, favicon, manifest icons).
+- **« Le Plan d'eau » design system** (screen only, documented in DESIGN.md): the club lake as a flat faceted landscape (sky, hills, water), one panel per job on the homepage, weather figures on plain ground, Archivo variable, wind as meteorological barbs. Standing user bans: **no gauges/meters, no uppercase text-transform, no ruled-line grammar, no colored fields behind weather data**.
+- **A CVVFCM product, not the CVVFCM site**: colors and shapes come from the club's brochure, but the club's name appears only in the footer line, and its logo is not used.
 - Voice: plain, nautical when it fits (« Avis de grain » error page); playful but directive. French marine notation for wind (compass points O/SO/NO).
 
 ## Evidence on Hand

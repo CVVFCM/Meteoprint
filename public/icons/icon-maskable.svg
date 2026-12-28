@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Meteoprint">
     <!-- Full-bleed background; content kept inside the maskable safe zone (~66%). -->
-    <rect width="512" height="512" fill="#0b5fce"/>
-    <g transform="translate(87 87) scale(0.66)">
-        <circle cx="372" cy="150" r="46" fill="#f5b40a"/>
-        <path d="M264 92 C300 208 300 312 264 388 L148 388 C188 294 226 194 264 92 Z" fill="#ffffff"/>
-        <path d="M116 398 L404 398 C378 448 320 472 260 472 C200 472 152 448 116 398 Z" fill="#eef3fa"/>
+    <rect width="512" height="512" fill="#114079"/>
+    <g transform="translate(108 108) scale(4.6)">
+        <path d="M30 3C18 14 6 38 4 61h26z" fill="#3fb2d2"/>
+        <g transform="rotate(8 48 26)">
+            <path d="M33 6h28v40H33z" fill="#ffffff"/>
+            <path d="M45 15h11M48 22h8M51 29h5" fill="none" stroke="#114079" stroke-width="3"/>
+        </g>
+        <path d="M33 5v56h29z" fill="#54c164"/>
     </g>
 </svg>

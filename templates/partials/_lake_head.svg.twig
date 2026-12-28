@@ -1,0 +1,7 @@
+{# Screen-only scenery for page heads (base display:none, print never shows it).
+   Two drawings: sky facets keep their proportions, the shore stretches to any width. #}
+<svg class="lake lake--sky" viewBox="0 0 1440 290" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+    <path class="lake__facet lake__facet--mist" d="M1000 12 800 290h440z"/>
+    <path class="lake__facet lake__facet--haze" d="M1380 50 820 200l280 90h320z"/>
+</svg>
+{{ include('partials/_lake_shore.svg.twig') }}

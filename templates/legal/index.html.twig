@@ -8,6 +8,7 @@
 {% block body %}
     <main id="main" class="legal">
         <header class="legal__head">
+            {{ include('partials/_lake_head.svg.twig') }}
             <h1>{{ 'legal.title'|trans }}</h1>
             <a class="legal__back" href="{{ path('homepage') }}">{{ 'legal.back'|trans }}</a>
         </header>

@@ -4,6 +4,12 @@ seo:
 a11y:
     skip_to_content: Skip to content
 
+nav:
+    departments: Clubs and cities
+
+footer:
+    club: A tool by the Vieilles-Forges sailing club (CVVFCM)
+
 homepage:
     title: Printable weather
     subtitle: Search for a place to generate its weather report.
@@ -12,21 +18,30 @@ homepage:
     submit: View weather
     search:
         label: Place
+        placeholder: Club, city or place
         group:
             spots: Sailing clubs
             cities: Cities
             places: Places
-    intro:
-        lead: Meteoprint generates a clean, printable weather report for today and tomorrow, for any place or FFVoile sailing club — made to be posted up.
     browse_departments: 'Browse clubs and cities by department'
+    sheet:
+        daily_alt: 'Example of a report printed on an A4 sheet: today and tomorrow, five slots a day, with weather, temperature and wind.'
+    departments:
+        title: By department
+        link_label: 'Department %code%'
+        all: All departments
+    hourly:
+        title: Hour by hour
+        body: From 6 am to 8 pm, on one A4 portrait sheet.
+        example: See the CVVFCM example
     uses:
         title: For the race committee
-        body: During a regatta, the race committee must post the day's weather on the official notice board. Consumer weather sites are cluttered and print poorly. Meteoprint outputs a clean A4 landscape report — wind in knots, direction, gusts, across day slots (morning, noon, afternoon, evening) — ready to print and pin up.
+        body: During a regatta, the race committee must post the day's weather on the official notice board. Consumer weather sites are cluttered and print poorly. Meteoprint outputs a clean A4 landscape report — wind in knots, direction, gusts, across day slots — ready to print and pin up.
     how:
         title: How it works
         step1: Search for a place or an FFVoile sailing club.
         step2: Today's and tomorrow's report is generated automatically.
-        step3: Print it (Ctrl/Cmd + P) — the landscape layout is already set.
+        step3: "Print it: the landscape layout is already set."
     favorites:
         title: My favorite spots
         empty: No favorites yet. Open a place's weather and tap the star to add it here.
@@ -49,7 +64,7 @@ legal:
     back: Back to home
     editor:
         title: Publisher
-        body: 'Meteoprint is published on a personal, non-commercial basis by Yohan Giarelli, publication director. Contact via the project repository: github.com/cvvfcm/meteoprint.'
+        body: 'Meteoprint is a tool by the Vieilles-Forges sailing club of Charleville-Mézières (CVVFCM), which publishes it on a non-commercial basis. Publication director: Yohan Giarelli. Contact via the project repository: github.com/cvvfcm/meteoprint.'
     host:
         title: Host
         body: "The site is hosted on Oracle Cloud Infrastructure (Paris region, eu-paris-1) — Oracle France SAS, 15 boulevard Charles de Gaulle, 92700 Colombes, France, +33 (0)1 57 60 20 20."
@@ -79,8 +94,8 @@ forecast:
     meta_description_spot: Printable weather report for %spot%, with today's and tomorrow's forecast.
     meta_description_coordinates: 'Printable weather report for coordinates %latitude%, %longitude%, with today''s and tomorrow''s forecast.'
     coordinates: 'Coordinates: %latitude%, %longitude%'
-    department_link: 'See weather for department %department%'
-    back: Back to home
+    department_link: 'Department %department%'
+    print: Print the report
     today: Today
     tomorrow: Tomorrow
     loading: Fetching the forecast…
@@ -103,8 +118,8 @@ forecast:
         meta_title_spot: '%spot% hour-by-hour weather | Meteoprint'
         meta_description_spot: Printable hour-by-hour weather for %spot%, with today's forecast from 6 am to 8 pm.
         meta_description_coordinates: 'Printable hour-by-hour weather for coordinates %latitude%, %longitude%, with today''s forecast from 6 am to 8 pm.'
-        link: See the hour-by-hour weather
-        daily_link: See the slot-based report
+        link: Hour by hour
+        daily_link: Today and tomorrow
 
 weather:
     code:

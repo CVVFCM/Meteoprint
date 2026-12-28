@@ -7,6 +7,7 @@
 {% block body %}
     <main id="main" class="spot-directory">
         <header class="spot-directory__head">
+            {{ include('partials/_lake_head.svg.twig') }}
             <h1>{{ 'spot_directory.title'|trans({'%department%': department}) }}</h1>
             <p>{{ 'spot_directory.lead'|trans({'%department%': department}) }}</p>
             <a class="spot-directory__back" href="{{ path('homepage') }}">{{ 'spot_directory.back'|trans }}</a>

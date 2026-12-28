@@ -43,7 +43,10 @@ final class PlaceSearchType extends AbstractType
             'label' => 'homepage.search.label',
             // TomSelect re-points the visually-hidden <label for> at its own control input,
             // leaving the original input unnamed for assistive tech — name it directly.
-            'attr' => ['aria-label' => $this->translator->trans('homepage.search.label')],
+            'attr' => [
+                'aria-label' => $this->translator->trans('homepage.search.label'),
+                'placeholder' => 'homepage.search.placeholder',
+            ],
             'autocomplete' => true,
             'autocomplete_url' => $this->urlGenerator->generate('geocode_search'),
             'tom_select_options' => [

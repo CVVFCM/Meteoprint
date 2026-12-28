@@ -20,5 +20,6 @@
         {# Empty href reloads the current URL — failures are never cached, so the
            reload re-attempts the fetch. No JS: works on AMP-linked visits too. #}
         <a class="weather-error__retry" href="">{{ 'error.weather.retry'|trans }}</a>
+        {{ include('partials/_lake_head.svg.twig') }}
     </main>
 {% endblock %}
