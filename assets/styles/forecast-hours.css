@@ -135,6 +135,12 @@
 }
 
 @media print {
+    /* This sheet loads after app.css, so the 44rem cap above would beat the print
+       block's `max-width: none` and leave the table short of the right margin. */
+    .forecast--hours {
+        max-width: none;
+    }
+
     /* One A4 portrait page: 15 fixed-height compact rows. */
     .hours {
         border-color: #000;
