@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-28T00:00:00Z",
+  "generatedAt": "2026-12-28T20:31:24Z",
   "title": "Design System: Meteoprint, « Le Plan d'eau »",
   "extensions": {
     "colorMeta": {
@@ -58,14 +58,30 @@
         "canonical": "#ffffff",
         "darkValue": "#081527",
         "tonalRamp": [
-          "oklch(20% 0.0 90)",
-          "oklch(30% 0.0 90)",
-          "oklch(42% 0.0 90)",
-          "oklch(54% 0.0 90)",
-          "oklch(66% 0.0 90)",
-          "oklch(76% 0.0 90)",
-          "oklch(87% 0.0 90)",
-          "oklch(95% 0.0 90)"
+          "oklch(20% 0 90)",
+          "oklch(30% 0 90)",
+          "oklch(42% 0 90)",
+          "oklch(54% 0 90)",
+          "oklch(66% 0 90)",
+          "oklch(76% 0 90)",
+          "oklch(87% 0 90)",
+          "oklch(95% 0 90)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "darkValue": "#1b3a5e",
+        "tonalRamp": [
+          "oklch(20% 0.037 254)",
+          "oklch(30% 0.051 254)",
+          "oklch(42% 0.066 254)",
+          "oklch(54% 0.073 254)",
+          "oklch(66% 0.073 254)",
+          "oklch(76% 0.059 254)",
+          "oklch(87% 0.037 254)",
+          "oklch(95% 0.018 254)"
         ]
       },
       "sky": {
@@ -307,6 +323,36 @@
           "oklch(87% 0.097 21)",
           "oklch(95% 0.048 21)"
         ]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#081527",
+        "tonalRamp": [
+          "oklch(20% 0.021 257)",
+          "oklch(30% 0.029 257)",
+          "oklch(42% 0.037 257)",
+          "oklch(54% 0.041 257)",
+          "oklch(66% 0.041 257)",
+          "oklch(76% 0.033 257)",
+          "oklch(87% 0.021 257)",
+          "oklch(95% 0.01 257)"
+        ]
+      },
+      "night-sky": {
+        "role": "neutral",
+        "displayName": "Night Sky",
+        "canonical": "#0d2038",
+        "tonalRamp": [
+          "oklch(20% 0.026 255)",
+          "oklch(30% 0.037 255)",
+          "oklch(42% 0.047 255)",
+          "oklch(54% 0.053 255)",
+          "oklch(66% 0.053 255)",
+          "oklch(76% 0.042 255)",
+          "oklch(87% 0.026 255)",
+          "oklch(95% 0.013 255)"
+        ]
       }
     },
     "typographyMeta": {
@@ -316,15 +362,27 @@
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Page h1."
+        "purpose": "Page h1, outside weather pages."
+      },
+      "headline-weather": {
+        "displayName": "Weather Headline",
+        "purpose": "Place name on weather pages, full width."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Reading part of the homepage."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Day and section headings."
+        "purpose": "Days, homepage panels and directory sections."
       },
       "figure": {
         "displayName": "Figure",
-        "purpose": "Knots, the largest thing in a weather row."
+        "purpose": "Knots in daily rows, the largest thing in the row."
+      },
+      "figure-hourly": {
+        "displayName": "Hourly Figure",
+        "purpose": "Knots in hourly rows."
       },
       "body": {
         "displayName": "Body",
@@ -353,6 +411,11 @@
         "name": "weather-error-bolt",
         "value": "3.4s ease-in-out infinite",
         "purpose": "Error page lightning, reduced-motion guarded."
+      },
+      {
+        "name": "tint",
+        "value": "background-color 0.15s ease",
+        "purpose": "Hover state of buttons and secondary actions."
       }
     ],
     "breakpoints": [
@@ -372,32 +435,78 @@
   },
   "components": [
     {
-      "name": "Primary Action",
+      "name": "Primary action",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Ink fill with a slanted right edge painted by ::before, so the focus ring is never clipped.",
+      "description": "Action fill with a slanted right edge painted by ::before, so the focus ring is never clipped.",
       "html": "<button class=\"ds-btn-primary\">Imprimer le bulletin</button>",
-      "css": ".ds-btn-primary { position: relative; z-index: 0; padding: 0.8rem 1.9rem 0.8rem 1.3rem; border: 0; background: none; color: #fff; font-family: Archivo, system-ui, sans-serif; font-weight: 750; font-size: 1.05rem; cursor: pointer; } .ds-btn-primary::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #114079; clip-path: polygon(0 0, 100% 0, calc(100% - 0.7rem) 100%, 0 100%); } .ds-btn-primary:hover::before { background: #0b2a52; } .ds-btn-primary:focus-visible { outline: 3px solid #114079; outline-offset: 2px; }"
+      "css": ".ds-btn-primary { position: relative; z-index: 0; display: inline-block; padding: 0.8rem 1.9rem 0.8rem 1.3rem; border: 0; background: none; color: var(--on-action, #fff); font-family: var(--font-display, Archivo, system-ui, sans-serif); font-weight: 750; font-size: 1.05rem; line-height: 1.4; cursor: pointer; } .ds-btn-primary::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: var(--action, #114079); clip-path: polygon(0 0, 100% 0, calc(100% - 0.7rem) 100%, 0 100%); transition: background-color 0.15s ease; } .ds-btn-primary:hover::before, .ds-btn-primary:active::before { background: var(--action-hover, #0b2a52); } .ds-btn-primary:focus-visible { outline: 3px solid var(--focus, #114079); outline-offset: 2px; }"
     },
     {
-      "name": "Secondary Action",
+      "name": "Secondary action",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Plain rectangle in surface color, used on the sky.",
+      "description": "Plain rectangle in surface color, used on the sky next to the primary action.",
       "html": "<a class=\"ds-btn-secondary\" href=\"#\">Heure par heure</a>",
-      "css": ".ds-btn-secondary { display: inline-block; padding: 0.8rem 1.15rem; background: #fff; color: #114079; font-family: Archivo, system-ui, sans-serif; font-weight: 650; font-size: 1.05rem; text-decoration: none; } .ds-btn-secondary:focus-visible { outline: 3px solid #114079; outline-offset: 2px; }"
+      "css": ".ds-btn-secondary { display: inline-block; padding: 0.8rem 1.15rem; border: 0; background: var(--surface, #fff); color: var(--ink, #114079); font-family: var(--font-display, Archivo, system-ui, sans-serif); font-weight: 650; font-size: 1.05rem; line-height: 1.4; text-decoration: none; cursor: pointer; transition: background-color 0.15s ease; } .ds-btn-secondary:hover, .ds-btn-secondary:active { background: color-mix(in srgb, var(--surface, #fff) 78%, var(--facet-deep, #3fb2d2)); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--focus, #114079); outline-offset: 2px; }"
     },
     {
-      "name": "Weather Row",
+      "name": "Favorite star",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action holding a star, filled with sun when pressed.",
+      "html": "<button class=\"ds-star\" aria-pressed=\"true\" aria-label=\"Retirer des favoris\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z\"/></svg></button>",
+      "css": ".ds-star { display: inline-block; padding: 0.8rem 1.15rem; border: 0; background: var(--surface, #fff); color: var(--ink, #114079); font-family: var(--font-display, Archivo, system-ui, sans-serif); font-weight: 650; font-size: 1.05rem; line-height: 1.4; text-decoration: none; cursor: pointer; transition: background-color 0.15s ease; } .ds-star:hover, .ds-star:active { background: color-mix(in srgb, var(--surface, #fff) 78%, var(--facet-deep, #3fb2d2)); } .ds-star:focus-visible { outline: 3px solid var(--focus, #114079); outline-offset: 2px; } .ds-star svg { display: block; width: 1.45em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; } .ds-star[aria-pressed=\"true\"] svg { fill: var(--sun, #e9a800); }"
+    },
+    {
+      "name": "Search bar",
+      "kind": "input",
+      "refersTo": "search-bar",
+      "description": "Borderless field; the button's slanted left edge is the separator. Floats on the sky.",
+      "html": "<form class=\"ds-search\"><input aria-label=\"Club, ville ou lieu\" placeholder=\"Club, ville ou lieu\"><button type=\"button\">Voir la météo</button></form>",
+      "css": ".ds-search { display: flex; max-width: 41rem; background: var(--surface, #fff); box-shadow: var(--shadow-float, 0 18px 30px -20px rgb(17 64 121 / 50%)); font-family: var(--font-display, Archivo, system-ui, sans-serif); } .ds-search input { flex: 1; min-width: 0; min-height: 4.75rem; box-sizing: border-box; padding: 0 1.4rem; border: 0; border-radius: 0; background: transparent; color: var(--ink, #114079); font: inherit; font-size: 1.3rem; } .ds-search input::placeholder { color: var(--muted, #46627f); opacity: 1; } .ds-search button { position: relative; z-index: 0; padding: 1.4rem 2rem 1.4rem 2.7rem; border: 0; background: none; color: var(--on-action, #fff); font: inherit; font-weight: 750; font-size: 1.25rem; cursor: pointer; } .ds-search button::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: var(--action, #114079); clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 0 100%); } .ds-search button:hover::before, .ds-search button:active::before { background: var(--action-hover, #0b2a52); } .ds-search input:focus-visible, .ds-search button:focus-visible { outline: 3px solid var(--focus, #114079); outline-offset: 2px; }"
+    },
+    {
+      "name": "Header / footer",
+      "kind": "nav",
+      "description": "Transparent header floating over the sky: mark, name, links that underline on hover.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\"><svg class=\"ds-mark\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path fill=\"#3fb2d2\" d=\"M30 3C18 14 6 38 4 61h26z\"/><g transform=\"rotate(8 48 26)\"><path fill=\"#fff\" d=\"M33 6h28v40H33z\"/><path fill=\"none\" stroke=\"#114079\" stroke-width=\"3\" d=\"M45 15h11M48 22h8M51 29h5\"/></g><path fill=\"#54c164\" d=\"M33 5v56h29z\"/></svg>Meteoprint</a><nav><a href=\"#\">Clubs et villes</a><a href=\"#\">Mentions légales</a></nav></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.25rem; background: var(--sky, #e4f6ef); color: var(--ink, #114079); font-family: var(--font-display, Archivo, system-ui, sans-serif); } .ds-header a { color: inherit; text-decoration: none; } .ds-brand { display: inline-flex; align-items: center; gap: 0.7rem; font-weight: 850; font-size: 1.5rem; letter-spacing: -0.02em; } .ds-mark { display: block; width: 2.35rem; height: 2.35rem; } .ds-header nav { display: flex; gap: 1.6rem; font-weight: 600; } .ds-header nav a:hover, .ds-header nav a:active { text-decoration: underline; text-underline-offset: 0.25em; } .ds-header a:focus-visible { outline: 3px solid var(--focus, #114079); outline-offset: 2px; }"
+    },
+    {
+      "name": "Weather row",
       "kind": "data-row",
       "refersTo": "figure",
-      "description": "Slot, label, temperature, knots over gusts. Every other row takes the zebra tint.",
-      "html": "<div class=\"ds-row\"><b>Midi</b><span>Bruine légère</span><b>9 °C</b><span class=\"ds-row-wind\"><strong>5</strong> nds<br>raf. 13 nds</span></div>",
-      "css": ".ds-row { display: grid; grid-template-columns: 6rem 1fr 4rem 7rem; align-items: center; padding: 0.5rem 1rem; background: #f1f9f6; color: #114079; font-family: Archivo, system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-row-wind { text-align: right; line-height: 1.15; } .ds-row-wind strong { font-weight: 850; font-size: 2.8rem; line-height: 1; letter-spacing: -0.03em; }"
+      "description": "Time, icon with label, temperature, knots over gusts, barb over bearing. Every other row takes the zebra tint.",
+      "html": "<div class=\"ds-row\"><b>Matin</b><span class=\"ds-row-sky\"><svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 16a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 8.6 3.7 3.7 0 0 1 17 16z\"/><path class=\"ds-ic-rain\" d=\"M9 19v1.5M15 19v1.5M12 21v1.5\"/></svg>Bruine légère</span><b class=\"ds-row-temp\">10 °C</b><span class=\"ds-row-wind\"><strong>8</strong> nds<small>raf. 16 nds</small></span><span class=\"ds-row-dir\"><svg class=\"ds-barb\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"transform: rotate(276deg)\"><path d=\"M12 22V4\"/><path d=\"M12 4l8 2.4\"/></svg>O 276°</span></div><div class=\"ds-row ds-row-alt\"><b>Midi</b><span class=\"ds-row-sky\"><svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 16a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 8.6 3.7 3.7 0 0 1 17 16z\"/><path class=\"ds-ic-rain\" d=\"M9 19v1.5M15 19v1.5M12 21v1.5\"/></svg>Bruine légère</span><b class=\"ds-row-temp\">10 °C</b><span class=\"ds-row-wind\"><strong>9</strong> nds<small>raf. 17 nds</small></span><span class=\"ds-row-dir\"><svg class=\"ds-barb\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"transform: rotate(231deg)\"><path d=\"M12 22V4\"/><path d=\"M12 4l8 2.4\"/></svg>SO 231°</span></div>",
+      "css": ".ds-row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 4.75rem 6.75rem 5.5rem; gap: 0.75rem; align-items: center; min-height: 6.1rem; box-sizing: border-box; padding: 0.5rem 1rem; background: var(--bg, #fff); color: var(--ink, #114079); font-family: var(--font-display, Archivo, system-ui, sans-serif); font-variant-numeric: tabular-nums; } .ds-row-alt { background: var(--zebra, #f1f9f6); } .ds-row b { font-weight: 700; font-size: 1.2rem; } .ds-row .ds-row-temp { font-size: 1.4rem; } .ds-row-sky { display: flex; align-items: center; gap: 0.7rem; } .ds-ic { flex: none; width: 2.3rem; height: 2.3rem; } .ds-ic-rain { stroke: var(--rain, #2c9fc4); } .ds-row-wind { text-align: right; font-weight: 650; font-size: 1.05rem; line-height: 1.15; } .ds-row-wind strong { font-weight: 850; font-size: 2.8rem; line-height: 1; letter-spacing: -0.03em; } .ds-row-wind small { display: block; font-weight: 450; font-size: inherit; } .ds-row-dir { text-align: center; font-weight: 600; font-size: 0.95rem; } .ds-barb { display: block; width: 2.75rem; height: 2.75rem; margin: 0 auto; color: var(--accent, #166d96); }"
+    },
+    {
+      "name": "Wind barb",
+      "kind": "custom",
+      "description": "Meteorological notation, never a gauge: pennant 50 knots, full feather 10, half 5, open circle for calm. Shown: calm, 15 and 65 knots.",
+      "html": "<div class=\"ds-barbs\"><svg class=\"ds-barb\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"transform: rotate(0deg)\"><circle cx=\"12\" cy=\"12\" r=\"4\"/></svg><svg class=\"ds-barb\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"transform: rotate(231deg)\"><path d=\"M12 22V4\"/><path d=\"M12 4l8 2.4\"/><path d=\"M12 7l4.2 1.3\"/></svg><svg class=\"ds-barb\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"transform: rotate(231deg)\"><path d=\"M12 22V4\"/><path d=\"M12 4l8 1.6-8 2.4z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M12 8.5l8 2.4\"/><path d=\"M12 11.5l4.2 1.3\"/></svg></div>",
+      "css": ".ds-barbs { display: flex; gap: 1.5rem; } .ds-barb { display: block; width: 2.75rem; height: 2.75rem; margin: 0; color: var(--accent, #166d96); }"
+    },
+    {
+      "name": "Directory tile",
+      "kind": "card",
+      "refersTo": "directory-tile",
+      "description": "Zebra-tinted tile; the whole surface is the link target.",
+      "html": "<div class=\"ds-tile\"><a href=\"#\">Charleville-Mézières</a><span>08000</span></div>",
+      "css": ".ds-tile { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; max-width: 23rem; padding: 0.85rem 1.1rem; background: var(--zebra, #f1f9f6); color: var(--ink, #114079); font-family: var(--font-display, Archivo, system-ui, sans-serif); font-variant-numeric: tabular-nums; } .ds-tile:hover, .ds-tile:active { background: color-mix(in srgb, var(--zebra, #f1f9f6) 80%, var(--facet-deep, #3fb2d2)); } .ds-tile a { color: inherit; font-weight: 700; font-size: 1.1rem; text-decoration: none; } .ds-tile a::after { content: \"\"; position: absolute; inset: 0; } .ds-tile a:focus-visible { outline: 3px solid var(--focus, #114079); outline-offset: 2px; }"
+    },
+    {
+      "name": "Homepage panels",
+      "kind": "card",
+      "refersTo": "panel-departments",
+      "description": "One job per panel, with slanted joints. Text and focus ring use the panel's own on-color.",
+      "html": "<section class=\"ds-panel\"><h2>Par département</h2><p><a class=\"ds-panel-code\" href=\"#\">08</a> <a class=\"ds-panel-code\" href=\"#\">13</a> <a class=\"ds-panel-code\" href=\"#\">17</a></p><a class=\"ds-panel-link\" href=\"#\">Tous les départements</a></section>",
+      "css": ".ds-panel { position: relative; z-index: 0; max-width: 24rem; padding: 4.25rem 2.5rem 2.5rem 3.75rem; color: var(--on-deep, #fff); font-family: var(--font-display, Archivo, system-ui, sans-serif); } .ds-panel::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: var(--deep, #114079); clip-path: polygon(2.75rem 0, 100% 2.25rem, 100% 100%, 0 100%); } .ds-panel h2 { margin: 0 0 0.9rem; font-weight: 850; font-size: 2.4rem; line-height: 1.05; letter-spacing: -0.03em; } .ds-panel p { margin: 0 0 0.6rem; } .ds-panel a { color: inherit; } .ds-panel-code { margin-right: 1.4rem; font-weight: 800; font-size: 2.75rem; line-height: 1.25; font-variant-numeric: tabular-nums; text-decoration: none; } .ds-panel-code:hover { text-decoration: underline; text-decoration-thickness: 4px; } .ds-panel-link { font-weight: 650; font-size: 1.05rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; } .ds-panel-link:hover, .ds-panel-link:active { text-decoration-thickness: 3px; } .ds-panel a:focus-visible { outline: 3px solid var(--on-deep, #fff); outline-offset: 2px; }"
     }
   ],
   "narrative": {
-    "northStar": "The club lake",
+    "northStar": "the club lake",
     "overview": "The interface is a landscape: sky, hills, water. It takes its flat translucent facets, greens and lake blues from the CVVFCM brochure, without wearing the club's name or logo. Meteoprint is a tool made by the club, not the club's site: the only mention is one line in the footer.\n\nColor belongs to scenery and to the homepage panels. Weather figures sit on plain ground. This split is deliberate and user-confirmed: a first round with colored weather pages was rejected as too colored.\n\nTwo themes share the tokens: light is the lake by day, dark is the lake at night. Auto follows `prefers-color-scheme`; a header switch can pin either, stamped on `<html data-theme>` by a pre-paint inline script in `templates/base.html.twig`.\n\nEverything here is screen-only. The printed A4 bulletin is the product and is byte-frozen. It keeps resolving a legacy token set and never sees this system.",
     "keyCharacteristics": [
       "Flat facets with straight cuts. No rounded corners, no gradients.",
@@ -409,31 +518,38 @@
     "rules": [
       {
         "name": "The Calm Figures Rule",
-        "body": "No color field behind weather data beyond the zebra tint. On weather pages, scenery stays in the head strip and the footer."
+        "body": "No color field behind weather data beyond the zebra tint. On weather pages, scenery stays in the head strip, and the footer drops its hills for a plain sky band.",
+        "section": "colors"
       },
       {
         "name": "The Pair Rule",
-        "body": "Text on a panel uses that panel's `--on-*` token, and the panel sets `--focus` to the same color so focus rings stay visible."
+        "body": "Text on a panel uses that panel's `--on-*` token, and the panel sets `--focus` to the same color so focus rings stay visible.",
+        "section": "colors"
       },
       {
         "name": "The Two Declarations Rule",
-        "body": "The dark set is declared twice in `assets/styles/app.css` (auto path, guarded by `:root:not([data-theme=\"light\"])`, and pinned path `:root[data-theme=\"dark\"]`). Change both, identically."
+        "body": "The dark set is declared twice in `assets/styles/app.css` (auto path, guarded by `:root:not([data-theme=\"light\"])`, and pinned path `:root[data-theme=\"dark\"]`). Change both, identically.",
+        "section": "colors"
       },
       {
         "name": "The No Uppercase Rule",
-        "body": "No `text-transform: uppercase` anywhere on screen (user-confirmed ban)."
+        "body": "No `text-transform: uppercase` anywhere on screen (user-confirmed ban).",
+        "section": "typography"
       },
       {
         "name": "The Tabular Rule",
-        "body": "Every weather figure, postcode and coordinate uses tabular numerals."
+        "body": "Every weather figure, postcode and coordinate uses tabular numerals.",
+        "section": "typography"
       },
       {
         "name": "The Focus-Safe Cut Rule",
-        "body": "Slants on controls are painted by a `::before` with `clip-path`, never on the control itself: clipping the element would clip its focus ring."
+        "body": "Slants on controls are painted by a `::before` with `clip-path`, never on the control itself: clipping the element would clip its focus ring.",
+        "section": "shapes"
       },
       {
         "name": "The No Seam Rule",
-        "body": "Homepage panel backgrounds extend under their left neighbour, so the slanted edge always covers a straight one and no gap can open."
+        "body": "Homepage panel backgrounds extend under their left neighbour, so the slanted edge always covers a straight one and no gap can open.",
+        "section": "shapes"
       }
     ],
     "dos": [
@@ -450,5 +566,10 @@
       "Don't use the club's logo, or present the site as the club's.",
       "Don't touch print rules without explicit sign-off."
     ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "deacf53ceddaef9560ab6597b65317240f7bdeac6b0a4a6d3cf13fd153b7ec1b"
   }
 }
