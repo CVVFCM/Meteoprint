@@ -182,45 +182,77 @@
     }
 }
 
-/* --------------------- regatta screen theme (hours page) ------------------- *
+/* -------------------- « La Livrée » screen theme (hours page) -------------- *
  * Screen-only additions; the print block above stays untouched and print
  * output must remain byte-identical.                                           */
 @media screen {
+    /* The hours table is a livery panel: tinted hull, coral header band, one
+       bow-curve corner. */
     .hours {
-        background: var(--surface);
-        border-color: var(--line);
-        border-radius: var(--radius-l);
+        background: color-mix(in srgb, var(--surface) 94%, var(--primary));
+        border: 0;
+        border-radius: var(--radius-l) var(--radius-l) var(--radius-l) 2.5rem;
         box-shadow: var(--shadow-1);
+        overflow: hidden;
     }
 
+    /* Band bleeds over the frozen base padding (1rem 1.25rem). Band text takes
+       the ground color: ≥4.5:1 on the band hue in both themes. */
     .hours__title {
+        margin: -1rem -1.25rem 1rem;
+        padding: 0.8rem 1.25rem;
+        background: var(--hot-band);
+        color: var(--bg);
         font-family: var(--font-display);
-        font-weight: 700;
-        padding-left: 0.75rem;
-        border-left: 4px solid var(--primary);
+        font-weight: 800;
+        font-size: 1.2rem;
+        letter-spacing: -0.01em;
+        border-bottom: 0;
+    }
+
+    .hours__date {
+        color: color-mix(in srgb, var(--bg) 88%, transparent);
+        font-size: 0.95rem;
     }
 
     .hour {
-        padding: 0.35rem 0.5rem;
+        padding: 0.45rem 0.5rem;
+        border-top: 0;
         border-radius: var(--radius-s);
     }
 
     .hour:nth-child(even) {
-        background: var(--paper);
+        background: color-mix(in srgb, var(--primary) 6%, transparent);
     }
 
     .hour__when {
         font-family: var(--font-display);
-        font-weight: 600;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
     }
 
     .hour__temp {
         font-family: var(--font-display);
+        font-weight: 700;
         font-size: 1.05rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Barbs + knots are the story: knots lead, gusts recede. */
+    .hour__wind-speed {
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 1rem;
+    }
+
+    .hour__gust {
+        color: var(--muted);
+        font-weight: 400;
+        font-size: 0.85rem;
     }
 
     .hour__icon .wi {
-        width: 1.4rem;
-        height: 1.4rem;
+        width: 1.5rem;
+        height: 1.5rem;
     }
 }

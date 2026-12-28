@@ -8,57 +8,99 @@
 }
 
 /* ------------------------------------------------------------------------- *
- * "Regatta signal flags" redesign tokens.
+ * « La Livrée » design tokens — the racing-dinghy livery.
  *
  * Screen-scoped ON PURPOSE: print (and only print) must keep resolving the
  * legacy values above, because the @media print block at the end of this file
  * does not override every property that reads these variables (e.g. the
  * .day__title border, .forecast__coords color). Printing from a browser in
- * dark mode also falls back to the legacy values, since the dark block below
- * matches "screen" only. Do not move these out of @media screen.
+ * dark mode also falls back to the legacy values, since the dark blocks below
+ * match "screen" only. Do not move these out of @media screen.
+ *
+ * Theme model: light is the daytime regatta (sail-white ground, four role
+ * colors: regatta blue, spinnaker coral, lime signal, sun gold); dark is the
+ * night race (deep navy water, livery colors stay lit). Auto follows
+ * prefers-color-scheme unless the visitor pinned a theme: the pre-paint script
+ * in base.html.twig stamps <html data-theme="light|dark">, so the dark set is
+ * declared twice — once for the auto path (guarded against a pinned light) and
+ * once for the pinned dark.
  * ------------------------------------------------------------------------- */
 @media screen {
     :root {
+        color-scheme: light;
+
         /* legacy names remapped so untouched base rules pick up the new palette */
-        --ink: #0b1f3a;
-        --muted: #47586f;
-        --line: #d7deea;
-        --bg: #fff;
-        --accent: #1d4ed8;
-        --accent-strong: #1e40af;
+        --ink: #12203a;
+        --muted: #55647e;
+        --line: #dbe4f0;
+        --bg: #f7f9fc;
+        --accent: #0b5fce;
+        --accent-strong: #0a4aa6;
 
-        /* regatta tokens */
-        --paper: #f6f8fb;
+        /* livery tokens */
+        --paper: #eef3fa;
         --surface: #fff;
-        --primary: #1d4ed8;
-        --hot: #ff6b35;
-        --sun: #ffc53d;
-        --stripe: repeating-linear-gradient(-45deg, var(--primary) 0 10px, var(--surface) 10px 14px, var(--hot) 14px 24px, var(--surface) 24px 28px);
+        --primary: #0b5fce;
+        --hot: #f4502e;
 
-        /* type & shape scale */
-        --font-display: "Outfit", system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif;
-        --fs-hero: clamp(2.4rem, 6vw, 3.4rem);
-        --radius-s: 0.375rem;
-        --radius-m: 0.75rem;
-        --radius-l: 1rem;
-        --shadow-1: 0 1px 3px rgb(11 31 58 / 8%);
-        --shadow-2: 0 12px 32px -12px rgb(11 31 58 / 22%);
+        /* Band variant of the coral: deep enough for the bg-colored band text. */
+        --hot-band: #c93f1c;
+        --lime: #5cb800;
+        --sun: #f5b40a;
+
+        /* type & shape scale — hull curves, soft modern depth */
+        --font-display: "Archivo", system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif;
+        --fs-hero: clamp(2.2rem, 5.5vw, 3.2rem);
+        --radius-s: 6px;
+        --radius-m: 10px;
+        --radius-l: 16px;
+        --shadow-1: 0 1px 3px rgb(18 32 58 / 8%);
+        --shadow-2: 0 12px 32px -14px rgb(18 32 58 / 25%);
     }
 }
 
 @media screen and (prefers-color-scheme: dark) {
-    :root {
-        --bg: #081527;
-        --paper: #0b1f3a;
-        --surface: #0e2647;
-        --ink: #e8eefa;
-        --muted: #9fb0c8;
-        --line: #22375a;
-        --accent: #6d9bff;
-        --accent-strong: #8fb3ff;
-        --primary: #6d9bff;
-        --shadow-1: 0 1px 3px rgb(0 0 0 / 35%);
-        --shadow-2: 0 12px 32px -12px rgb(0 0 0 / 55%);
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+
+        --ink: #e9eefb;
+        --muted: #9aabc7;
+        --line: #24365c;
+        --bg: #0a1428;
+        --accent: #4d94ff;
+        --accent-strong: #79b0ff;
+        --paper: #101d38;
+        --surface: #15264a;
+        --primary: #4d94ff;
+        --hot: #ff7a58;
+        --hot-band: #ff7a58;
+        --lime: #86d93c;
+        --sun: #ffc94d;
+        --shadow-1: 0 1px 3px rgb(0 0 0 / 45%);
+        --shadow-2: 0 12px 32px -14px rgb(0 0 0 / 60%);
+    }
+}
+
+/* Pinned dark: identical to the auto-dark set above — keep both in sync. */
+@media screen {
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+
+        --ink: #e9eefb;
+        --muted: #9aabc7;
+        --line: #24365c;
+        --bg: #0a1428;
+        --accent: #4d94ff;
+        --accent-strong: #79b0ff;
+        --paper: #101d38;
+        --surface: #15264a;
+        --primary: #4d94ff;
+        --hot: #ff7a58;
+        --hot-band: #ff7a58;
+        --lime: #86d93c;
+        --sun: #ffc94d;
+        --shadow-1: 0 1px 3px rgb(0 0 0 / 45%);
+        --shadow-2: 0 12px 32px -14px rgb(0 0 0 / 60%);
     }
 }
 
@@ -858,11 +900,15 @@ body {
 }
 
 /* ========================================================================== *
- * "Regatta signal flags" theme — screen only.
+ * « La Livrée » theme — screen only.
  *
  * Everything below is deliberately wrapped in @media screen (or is a base
  * display:none for elements that must not exist on paper): the print output
  * above must remain byte-identical, and @media print never matches these.
+ *
+ * Grammar: the racing-dinghy livery. Saturated color-blocked panels, hull-curve
+ * radii, soft modern depth, lowercase type, wind as barb notation + numerals.
+ * Four role colors: regatta blue, spinnaker coral, lime signal, sun gold.
  * ========================================================================== */
 
 /* New chrome element: never on paper. */
@@ -875,54 +921,35 @@ body {
         font-family: var(--font-display);
     }
 
-    /* ------------------------------ site header --------------------------- */
+    /* --------------------------- chrome band header ----------------------- */
 
     .site-header {
-        position: relative;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 0.5rem 1.25rem;
-        padding: 0.85rem 1.25rem;
-        background: var(--surface);
-    }
-
-    .site-header::after {
-        content: "";
-        position: absolute;
-        inset: auto 0 0;
-        height: 5px;
-        background: var(--stripe);
+        padding: 0.8rem 1.25rem;
+        background: var(--primary);
     }
 
     .site-header__brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5em;
-        color: var(--ink);
+        color: #fff;
         font-weight: 800;
-        font-size: 1.2rem;
-        letter-spacing: -0.01em;
+        font-stretch: 105%;
+        font-size: 1.25rem;
+        letter-spacing: -0.02em;
         text-decoration: none;
-    }
-
-    /* "Papa" signal flag: blue frame, white core. */
-    .site-header__brand::before {
-        content: "";
-        width: 1em;
-        height: 1em;
-        background: var(--surface);
-        box-shadow: inset 0 0 0 0.3em var(--primary);
     }
 
     .site-header__nav {
         display: flex;
+        align-items: center;
         gap: 1.25rem;
     }
 
     .site-header__nav a {
-        color: var(--muted);
+        color: rgb(255 255 255 / 85%);
         font-weight: 600;
         font-size: 0.9rem;
         text-decoration: none;
@@ -934,7 +961,41 @@ body {
     }
 
     .site-header__nav a:hover {
-        color: var(--primary);
+        color: #fff;
+    }
+
+    /* Theme switch: auto (half + rays) / light (rays) / dark (half). */
+    .site-header__theme {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.2rem;
+        height: 2.2rem;
+        padding: 0;
+        border: 1.5px solid rgb(255 255 255 / 45%);
+        border-radius: 999px;
+        background: none;
+        color: #fff;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .site-header__theme:hover {
+        border-color: #fff;
+        background: rgb(255 255 255 / 12%);
+    }
+
+    .site-header__theme-icon {
+        width: 1.15rem;
+        height: 1.15rem;
+    }
+
+    .site-header__theme[data-theme-state="light"] .theme-icon__half {
+        opacity: 0;
+    }
+
+    .site-header__theme[data-theme-state="dark"] .theme-icon__rays {
+        opacity: 0;
     }
 
     /* ------------------------------- headings ----------------------------- */
@@ -943,37 +1004,36 @@ body {
     h2,
     h3 {
         font-family: var(--font-display);
+        font-stretch: 96%;
+        letter-spacing: -0.015em;
     }
 
     /* ------------------------------- homepage ----------------------------- */
 
-    /* Flag triangle painted as a background layer (not an oversized pseudo-element):
-       no overflow clipping needed, so the absolutely-positioned autocomplete dropdown
-       can extend past the hero's bottom edge. */
+    /* The hero is a livery block: a deeper blue than the masthead so the
+       chrome band keeps its seam, with the search card floating white on it.
+       Ground-colored text clears 4.5:1 on both hero blues in both themes. */
     .home__hero {
         position: relative;
-        background:
-            linear-gradient(135deg, rgb(29 78 216 / 8%) 49.5%, transparent 50%) no-repeat 0 0 / 300px 300px,
-            var(--paper);
+        background: var(--accent-strong);
     }
 
-    .home__hero::after {
-        content: "";
-        position: absolute;
-        inset: auto 0 0;
-        height: 5px;
-        background: var(--stripe);
-    }
-
+    /* Overrides the frozen base's gradient text — solid, lowercase-as-written. */
     .home__title {
         background: none;
-        color: var(--ink);
+        color: var(--bg);
         font-weight: 800;
         font-size: var(--fs-hero);
+        letter-spacing: -0.02em;
+    }
+
+    .home__subtitle {
+        color: color-mix(in srgb, var(--bg) 85%, transparent);
     }
 
     .home__form {
         background: var(--surface);
+        border: 0;
         border-radius: var(--radius-l);
         box-shadow: var(--shadow-2);
     }
@@ -990,6 +1050,8 @@ body {
     .home__field .ts-wrapper.input-active .ts-control,
     .home__field .ts-wrapper.single.input-active .ts-control,
     .home__field .ts-wrapper.single.focus .ts-control {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-m);
         background: var(--bg);
         color: var(--ink);
         caret-color: var(--ink);
@@ -1015,10 +1077,10 @@ body {
     }
 
     .home__field .ts-dropdown .optgroup-header {
-        background: var(--surface);
+        background: var(--paper);
         color: var(--muted);
         font-weight: 600;
-        border-bottom: 1px solid var(--line);
+        border-bottom: 0;
     }
 
     .home__field .ts-dropdown .active,
@@ -1029,70 +1091,58 @@ body {
     }
 
     .home__submit {
-        background: var(--hot);
+        background: var(--primary);
 
-        /* Navy on orange ≈ 5.5:1 — white on this orange fails WCAG AA (2.84:1). */
-        color: #0b1f3a;
-        border-radius: var(--radius-m);
+        /* Ground color on the regatta blue: ~6.9:1 light, ~5.5:1 dark. */
+        color: var(--bg);
+        border-radius: 999px;
         font-family: var(--font-display);
         font-weight: 700;
-        letter-spacing: 0.02em;
+        font-size: 1rem;
+        letter-spacing: -0.01em;
     }
 
     .home__submit:hover {
-        background: #e5551f;
+        background: var(--accent-strong);
     }
 
-    .home__block h2::after {
-        content: "";
-        display: block;
-        width: 3rem;
-        height: 4px;
-        margin-top: 0.4rem;
-        background: var(--stripe);
+    .home__block h2 {
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        color: var(--primary);
     }
 
-    .home__faq dt::before {
-        content: "";
-        display: inline-block;
-        width: 0.6em;
-        height: 0.6em;
-        margin-right: 0.5em;
-        background: linear-gradient(135deg, var(--primary) 50%, var(--hot) 50%);
+    .home__faq dt {
+        font-weight: 700;
     }
 
     /* --------------------------- forecast pages --------------------------- */
 
     .forecast__head {
-        position: relative;
+        border-bottom: 0;
     }
 
-    .forecast__head::after {
-        content: "";
-        position: absolute;
-        bottom: -3px;
-        left: 50%;
-        width: 9rem;
-        height: 5px;
-        background: var(--stripe);
-        transform: translateX(-50%);
-    }
-
+    /* Overrides the frozen base's gradient text — solid ink, lowercase station name. */
     .forecast__head h1 {
         background: none;
         color: var(--ink);
         font-weight: 800;
-        letter-spacing: -0.01em;
+        letter-spacing: -0.02em;
     }
 
     .forecast__title {
-        color: var(--muted);
-        font-weight: 600;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.14em;
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 1rem;
     }
 
+    .forecast__coords {
+        font-variant-numeric: tabular-nums;
+        font-size: 0.9rem;
+    }
+
+    /* Rounded livery pills on tinted grounds. */
     .forecast__back,
     .forecast__directory,
     .forecast__view-switch,
@@ -1102,14 +1152,15 @@ body {
     .legal__back {
         display: inline-block;
         margin: 0.75rem 0.2rem 0;
-        padding: 0.35rem 0.95rem;
-        border: 1.5px solid var(--line);
+        padding: 0.4rem 0.9rem;
+        border: 0;
         border-radius: 999px;
-        color: var(--ink);
+        background: color-mix(in srgb, var(--primary) 12%, transparent);
+        color: var(--accent-strong);
         font-weight: 600;
         font-size: 0.85rem;
         text-decoration: none;
-        transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+        transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .forecast__back:hover,
@@ -1119,47 +1170,97 @@ body {
     .spot-directory__back:hover,
     .spot-new__back:hover,
     .legal__back:hover {
-        color: var(--primary);
-        border-color: var(--primary);
-        background: var(--paper);
+        background: color-mix(in srgb, var(--primary) 22%, transparent);
+        color: var(--accent-strong);
         text-decoration: none;
     }
 
+    /* A day is a livery panel: tinted hull wearing a colored header band, one
+       bow-curve corner. No ruled rows — zebra carries the row rhythm. */
     .day {
-        background: var(--surface);
-        border-color: var(--line);
-        border-radius: var(--radius-l);
+        background: color-mix(in srgb, var(--surface) 94%, var(--primary));
+        border: 0;
+        border-radius: var(--radius-l) var(--radius-l) var(--radius-l) 2.5rem;
         box-shadow: var(--shadow-1);
+        overflow: hidden;
     }
 
     .day:hover {
         box-shadow: var(--shadow-2);
+        transform: none;
     }
 
+    /* The header band bleeds to the card edges over the frozen base padding
+       (1.25rem 1.5rem): negative margins. Today wears the spinnaker coral;
+       tomorrow (second panel) wears the regatta blue. Band text takes the
+       ground color: ≥4.5:1 on both band hues in both themes. */
     .day__title {
-        font-weight: 700;
-        padding-left: 0.75rem;
-        border-left: 4px solid var(--primary);
+        margin: -1.25rem -1.5rem 1rem;
+        padding: 0.8rem 1.5rem;
+        border-bottom: 0;
+        background: var(--hot-band);
+        color: var(--bg);
+        font-weight: 800;
+        font-size: 1.2rem;
+        letter-spacing: -0.01em;
+    }
+
+    .forecast__grid .day:nth-child(2) .day__title {
+        background: var(--primary);
+    }
+
+    .day__date {
+        color: color-mix(in srgb, var(--bg) 88%, transparent);
+        font-size: 0.95rem;
+    }
+
+    .slot {
+        border-top: 0;
+        border-radius: var(--radius-s);
+    }
+
+    .slot:nth-child(even) {
+        background: color-mix(in srgb, var(--primary) 6%, transparent);
     }
 
     .slot:hover {
-        background: var(--paper);
+        background: color-mix(in srgb, var(--primary) 10%, transparent);
+        margin: 0;
+        padding: 0.75rem 0;
     }
 
     .slot__when {
         font-family: var(--font-display);
-        font-weight: 600;
+        font-weight: 700;
     }
 
     .slot__temp {
         font-family: var(--font-display);
-        font-weight: 600;
-        font-size: 1.3rem;
+        font-weight: 700;
+        font-size: 1.35rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Barbs + knots are the story: knots rival the temperature, gusts recede. */
+    .slot__wind-speed {
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+
+    .slot__gust {
+        color: var(--muted);
+        font-weight: 400;
+        font-size: 0.9rem;
+    }
+
+    .slot__icon {
+        filter: none;
     }
 
     .slot__icon .wi {
-        width: 2rem;
-        height: 2rem;
+        width: 2.1rem;
+        height: 2.1rem;
     }
 
     .slot__arrow {
@@ -1170,309 +1271,128 @@ body {
 
     .spot-departments__item,
     .spot-directory__item {
-        position: relative;
         background: var(--surface);
+        border: 0;
         border-radius: var(--radius-m);
-        padding-left: 2rem;
+        box-shadow: var(--shadow-1);
     }
 
-    .spot-departments__item::before,
-    .spot-directory__item::before {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 0.85rem;
-        width: 0.6rem;
-        height: 0.6rem;
-        background: linear-gradient(135deg, var(--primary) 50%, var(--hot) 50%);
-        transform: translateY(-50%);
-    }
-
-    .legal__head h1::after {
-        content: "";
-        display: block;
-        width: 3rem;
-        height: 4px;
-        margin-top: 0.5rem;
-        background: var(--stripe);
+    .legal__head h1,
+    .spot-departments__head h1,
+    .spot-directory__head h1,
+    .spot-new__head h1 {
+        font-weight: 800;
+        letter-spacing: -0.02em;
     }
 
     /* -------------------------------- footer ------------------------------ */
 
     .site-footer {
-        position: relative;
-        background: var(--paper);
+        background: var(--primary);
         border-top: 0;
-        padding-top: 1.75rem;
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+        color: rgb(255 255 255 / 85%);
     }
 
-    .site-footer::before {
-        content: "";
-        position: absolute;
-        inset: 0 0 auto;
-        height: 4px;
-        background: var(--stripe);
-    }
-}
-
-/* Entrance: one orchestrated moment on the homepage; nothing moves for
-   reduced-motion readers, and print never matches. */
-@media screen and (prefers-reduced-motion: no-preference) {
-    @keyframes rise {
-        from {
-            opacity: 0;
-            transform: translateY(14px);
-        }
-    }
-
-    .home__title {
-        animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    }
-
-    .home__subtitle {
-        animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s backwards;
-    }
-
-    .home__form {
-        animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s backwards;
+    /* stylelint-disable-next-line no-descending-specificity */
+    .site-footer a {
+        color: #fff;
     }
 }
 
-/* Wind bars — the redesign's signature. Base rule keeps them off paper entirely;
-   widths come from 21 two-knot buckets (40 kn = full bar) because AMP forbids
-   inline style attributes. */
-.windbar {
+/* Screen-only wind elements. Base rule keeps them off paper entirely; the
+   printed bulletin's own text nodes and ↓ glyph stay byte-identical. */
+.slot__cardinal,
+.hour__cardinal,
+.slot__arrow-mark {
     display: none;
 }
 
 @media screen {
-    .windbar {
-        position: relative;
-        display: block;
-        overflow: hidden;
-        height: 4px;
-        border-radius: 2px;
-        background: var(--line);
+    /* The barb is the row's wind graphic: notation, not a gauge. */
+    .slot__arrow-mark {
+        display: inline-block;
+        color: var(--primary);
     }
 
-    .windbar__fill {
-        position: absolute;
-        inset: 0 auto 0 0;
-        inline-size: var(--w, 0%);
-        border-radius: 2px;
-        background: linear-gradient(90deg, var(--primary), var(--hot));
-        transform-origin: left;
+    .slot__arrow-mark .wind-barb {
+        display: inline-block;
+        width: 2em;
+        height: 2em;
+        vertical-align: -0.55em;
     }
 
-    .windbar__gust {
-        position: absolute;
-        inset: 0 auto 0 var(--w, 0%);
-        width: 2px;
-        background: var(--hot);
+    /* Compass point ahead of the degree figure. */
+    .slot__cardinal,
+    .hour__cardinal {
+        display: inline;
+        font-weight: 700;
+        font-size: 0.85rem;
+        margin-right: 0.3rem;
     }
 
-    /* Daily slots: bar under the wind figures, right-aligned column. */
-    .slot .windbar {
-        width: 9rem;
-        margin-top: 0.3rem;
-    }
-
-    /* Hourly rows: full-width bar as the row's second grid line. */
-    .hour .windbar {
-        grid-column: 1 / -1;
-    }
-
-    .windbar__fill--w0,
-    .windbar__gust--w0 {
-        --w: 0%;
-    }
-
-    .windbar__fill--w1,
-    .windbar__gust--w1 {
-        --w: 5%;
-    }
-
-    .windbar__fill--w2,
-    .windbar__gust--w2 {
-        --w: 10%;
-    }
-
-    .windbar__fill--w3,
-    .windbar__gust--w3 {
-        --w: 15%;
-    }
-
-    .windbar__fill--w4,
-    .windbar__gust--w4 {
-        --w: 20%;
-    }
-
-    .windbar__fill--w5,
-    .windbar__gust--w5 {
-        --w: 25%;
-    }
-
-    .windbar__fill--w6,
-    .windbar__gust--w6 {
-        --w: 30%;
-    }
-
-    .windbar__fill--w7,
-    .windbar__gust--w7 {
-        --w: 35%;
-    }
-
-    .windbar__fill--w8,
-    .windbar__gust--w8 {
-        --w: 40%;
-    }
-
-    .windbar__fill--w9,
-    .windbar__gust--w9 {
-        --w: 45%;
-    }
-
-    .windbar__fill--w10,
-    .windbar__gust--w10 {
-        --w: 50%;
-    }
-
-    .windbar__fill--w11,
-    .windbar__gust--w11 {
-        --w: 55%;
-    }
-
-    .windbar__fill--w12,
-    .windbar__gust--w12 {
-        --w: 60%;
-    }
-
-    .windbar__fill--w13,
-    .windbar__gust--w13 {
-        --w: 65%;
-    }
-
-    .windbar__fill--w14,
-    .windbar__gust--w14 {
-        --w: 70%;
-    }
-
-    .windbar__fill--w15,
-    .windbar__gust--w15 {
-        --w: 75%;
-    }
-
-    .windbar__fill--w16,
-    .windbar__gust--w16 {
-        --w: 80%;
-    }
-
-    .windbar__fill--w17,
-    .windbar__gust--w17 {
-        --w: 85%;
-    }
-
-    .windbar__fill--w18,
-    .windbar__gust--w18 {
-        --w: 90%;
-    }
-
-    .windbar__fill--w19,
-    .windbar__gust--w19 {
-        --w: 95%;
-    }
-
-    .windbar__fill--w20,
-    .windbar__gust--w20 {
-        --w: 100%;
+    /* The print ↓ glyph is hidden on screen; the barb above replaces it. */
+    .slot__arrow {
+        display: none;
     }
 }
 
-/* Bars draw themselves in, staggered top to bottom; gust ticks fade in after. */
-@media screen and (prefers-reduced-motion: no-preference) {
-    @keyframes windbar-draw {
-        from {
-            transform: scaleX(0);
-        }
+/* Small screens: compact head actions so the first ruled row crests a phone fold.
+   Legacy max-width notation on purpose — the AMP parser rejects range syntax. */
+/* stylelint-disable-next-line media-feature-range-notation */
+@media screen and (max-width: 40rem) {
+    .site-header {
+        gap: 0.25rem 1rem;
+        padding: 0.7rem 1rem;
     }
 
-    @keyframes windbar-tick {
+    .site-header__nav {
+        gap: 0.9rem;
+    }
+
+    .site-header__nav a {
+        font-size: 0.82rem;
+    }
+
+    .forecast__head {
+        margin-bottom: 1.25rem;
+        padding-bottom: 1rem;
+    }
+
+    .forecast__head h1 {
+        font-size: 1.6rem;
+    }
+
+    .forecast__back,
+    .forecast__directory,
+    .forecast__view-switch,
+    .forecast__favorite {
+        margin-top: 0.5rem;
+        padding: 0.3rem 0.7rem;
+    }
+}
+
+/* The page's one authored moment: the hero settles like a hull finding trim.
+   Nothing moves for reduced-motion readers; print never matches. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes settle {
         from {
             opacity: 0;
+            transform: translateY(12px);
         }
     }
 
-    .windbar__fill {
-        animation: windbar-draw 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    .home__title {
+        animation: settle 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
 
-    .windbar__gust {
-        animation: windbar-tick 0.3s ease 0.55s backwards;
+    .home__subtitle {
+        animation: settle 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.07s backwards;
     }
 
-    .slot:nth-child(1) .windbar__fill,
-    .hour:nth-child(1) .windbar__fill {
-        animation-delay: 0.0s;
-    }
-
-    .slot:nth-child(2) .windbar__fill,
-    .hour:nth-child(2) .windbar__fill {
-        animation-delay: 0.04s;
-    }
-
-    .slot:nth-child(3) .windbar__fill,
-    .hour:nth-child(3) .windbar__fill {
-        animation-delay: 0.08s;
-    }
-
-    .slot:nth-child(4) .windbar__fill,
-    .hour:nth-child(4) .windbar__fill {
-        animation-delay: 0.12s;
-    }
-
-    .slot:nth-child(5) .windbar__fill,
-    .hour:nth-child(5) .windbar__fill {
-        animation-delay: 0.16s;
-    }
-
-    .hour:nth-child(6) .windbar__fill {
-        animation-delay: 0.2s;
-    }
-
-    .hour:nth-child(7) .windbar__fill {
-        animation-delay: 0.24s;
-    }
-
-    .hour:nth-child(8) .windbar__fill {
-        animation-delay: 0.28s;
-    }
-
-    .hour:nth-child(9) .windbar__fill {
-        animation-delay: 0.32s;
-    }
-
-    .hour:nth-child(10) .windbar__fill {
-        animation-delay: 0.36s;
-    }
-
-    .hour:nth-child(11) .windbar__fill {
-        animation-delay: 0.4s;
-    }
-
-    .hour:nth-child(12) .windbar__fill {
-        animation-delay: 0.44s;
-    }
-
-    .hour:nth-child(13) .windbar__fill {
-        animation-delay: 0.48s;
-    }
-
-    .hour:nth-child(14) .windbar__fill {
-        animation-delay: 0.52s;
-    }
-
-    .hour:nth-child(15) .windbar__fill {
-        animation-delay: 0.56s;
+    .home__form {
+        animation: settle 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.14s backwards;
     }
 }
 
@@ -1507,12 +1427,13 @@ body {
         box-shadow: var(--shadow-2);
     }
 
-    /* One visible, branded focus indicator everywhere (keyboard users only). */
+    /* One visible, branded focus indicator everywhere (keyboard users only):
+       the lime signal flag — visible on white cards, blue bands and navy night. */
     a:focus-visible,
     button:focus-visible,
     input:focus-visible,
     .home__field .ts-control:focus-within {
-        outline: 3px solid var(--primary);
+        outline: 3px solid var(--lime);
         outline-offset: 2px;
     }
 
@@ -1526,7 +1447,7 @@ body {
 }
 
 /* Department directory: clubs and cities live in separate sections. Screen-scoped
-   like every other regatta-theme rule; print output stays untouched. */
+   like every other livery rule; print output stays untouched. */
 @media screen {
     .spot-directory__section + .spot-directory__section {
         margin-top: 2rem;
@@ -1534,10 +1455,10 @@ body {
 
     .spot-directory__section-title {
         margin: 0 0 0.75rem;
-        font-size: 1.2rem;
-        font-weight: 700;
-        padding-left: 0.6rem;
-        border-left: 4px solid var(--primary);
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        color: var(--primary);
     }
 }
 
@@ -1554,23 +1475,22 @@ body {
     .forecast__favorite {
         display: inline-block;
         margin: 0.75rem 0.2rem 0;
-        padding: 0.35rem 0.95rem;
-        border: 1.5px solid var(--line);
+        padding: 0.4rem 0.9rem;
+        border: 0;
         border-radius: 999px;
-        color: var(--ink);
+        color: var(--accent-strong);
         font-family: inherit;
         font-weight: 600;
         font-size: 0.85rem;
-        background: none;
+        background: color-mix(in srgb, var(--primary) 12%, transparent);
         cursor: pointer;
         line-height: 1.4;
-        transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+        transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .forecast__favorite:hover {
-        color: var(--primary);
-        border-color: var(--primary);
-        background: var(--paper);
+        background: color-mix(in srgb, var(--primary) 22%, transparent);
+        color: var(--accent-strong);
     }
 
     .forecast__favorite-icon {
@@ -1583,23 +1503,33 @@ body {
         stroke-linejoin: round;
     }
 
+    /* Starred = confirmed: the lime signal carries the pill, gold fills the star. */
+    .forecast__favorite[aria-pressed="true"] {
+        background: color-mix(in srgb, var(--lime) 18%, transparent);
+    }
+
     .forecast__favorite[aria-pressed="true"] .forecast__favorite-icon {
         fill: var(--sun);
         stroke: var(--sun);
     }
 
+    /* Favorites: a livery card with a coral section header. */
     .home__favorites {
         display: block;
         margin: 0 0 2rem;
-        padding: 1rem 1.25rem;
-        background: var(--paper);
-        border: 1px solid var(--line);
+        padding: 1.1rem 1.35rem;
+        background: var(--surface);
+        border: 0;
         border-radius: var(--radius-l);
+        box-shadow: var(--shadow-1);
     }
 
     .home__favorites h2 {
         margin: 0 0 0.5rem;
-        font-size: 1.2rem;
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        color: var(--hot);
     }
 
     .home__favorites-list {
@@ -1613,12 +1543,12 @@ body {
         flex-wrap: wrap;
         align-items: baseline;
         gap: 0.35rem 0.9rem;
-        padding: 0.45rem 0;
-        border-top: 1px solid var(--line);
+        padding: 0.5rem 0.6rem;
+        border-radius: var(--radius-s);
     }
 
-    .home__favorites-item:first-child {
-        border-top: 0;
+    .home__favorites-item:nth-child(even) {
+        background: color-mix(in srgb, var(--primary) 6%, transparent);
     }
 
     .home__favorites-link {
@@ -1638,10 +1568,10 @@ body {
 
     .home__favorites-delete {
         margin-left: auto;
-        padding: 0.15rem 0.6rem;
-        border: 1.5px solid var(--line);
+        padding: 0.2rem 0.7rem;
+        border: 0;
         border-radius: 999px;
-        background: none;
+        background: color-mix(in srgb, var(--hot) 12%, transparent);
         color: var(--muted);
         font-size: 0.8rem;
         cursor: pointer;
@@ -1662,9 +1592,21 @@ body {
         margin: 0.75rem 0 0;
     }
 
+    /* The lime signal's always-visible role: the "go" action of the favorites
+       panel, a lime field with ink text (the hue carries, the text stays safe). */
     .home__favorites-add a {
-        color: var(--primary);
+        display: inline-block;
+        padding: 0.35rem 0.9rem;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--lime) 22%, transparent);
+        color: var(--ink);
         font-weight: 600;
+        text-decoration: none;
+    }
+
+    .home__favorites-add a:hover {
+        background: color-mix(in srgb, var(--lime) 34%, transparent);
+        text-decoration: none;
     }
 
     .spot-new {
@@ -1692,9 +1634,9 @@ body {
         gap: 1rem;
         padding: 1.25rem;
         background: var(--surface);
-        border: 1px solid var(--line);
+        border: 0;
         border-radius: var(--radius-l);
-        box-shadow: var(--shadow-1);
+        box-shadow: var(--shadow-2);
     }
 
     /* The reused .home__field wrapper hides labels (sr-only for the hero search);
@@ -1755,19 +1697,19 @@ body {
 
     .weather-error__retry {
         display: inline-block;
-        padding: 0.55rem 1.4rem;
+        padding: 0.6rem 1.5rem;
         border-radius: 999px;
         background: var(--primary);
-        color: var(--paper);
+        color: var(--bg);
         font-weight: 700;
         font-size: 0.95rem;
+        letter-spacing: -0.01em;
         text-decoration: none;
-        box-shadow: var(--shadow-1);
-        transition: filter 0.15s ease;
+        transition: background-color 0.15s ease;
     }
 
     .weather-error__retry:hover {
-        filter: brightness(1.12);
+        background: var(--accent-strong);
         text-decoration: none;
     }
 }

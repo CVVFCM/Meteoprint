@@ -180,20 +180,30 @@ Shared invariants (both pipelines):
   `.day__loading` placeholder — with NO cache headers so the next visitor retries.
 - MCP processors and web renderers share the same handlers and DB cache.
 
-## "Regatta signal flags" design system (screen only)
+## « La Livrée » design system (screen only)
+
+Full visual reference: `DESIGN.md`. Mechanics that bite:
 
 - **All screen styling lives in `@media screen { }` blocks** appended to
   `assets/styles/app.css` / `forecast-hours.css`. The legacy `:root` values (app.css
   lines 1–8) and every pre-redesign base rule are frozen: print inherits them for
   properties the `@media print` block doesn't override, so editing them changes paper
-  output. New decorative elements get an unscoped `display: none` base rule and are
-  enabled under `@media screen` (`.site-header`, `.windbar`).
+  output. New screen elements get an unscoped `display: none` base rule and are
+  enabled under `@media screen` (`.site-header`, `.slot__cardinal`,
+  `.slot__arrow-mark`).
 - Tokens: legacy names (`--ink/--muted/--line/--bg/--accent`) are *remapped* under
-  `@media screen`; regatta tokens `--paper/--surface/--primary/--hot/--sun/--stripe`,
-  shape/shadow scale, `--font-display` (Outfit). Dark mode =
-  `@media screen and (prefers-color-scheme: dark)` — the `screen` keyword is what keeps
-  dark values out of print.
-- **Fonts**: Outfit variable woff2 in `assets/fonts/`, declared in
+  `@media screen`; livery tokens `--paper/--surface/--primary/--hot/--hot-band/--lime/--sun`
+  (four role colors: regatta blue, spinnaker coral, lime signal, sun gold), hull-curve
+  radii 6/10/16px + the panels' asymmetric 2.5rem bow corner, `--font-display`
+  (Archivo variable, wght+wdth axes). User bans in force: **no gauges/meters, no
+  `text-transform: uppercase`, no ruled-line grammar** (rows separate by zebra tint).
+- **Theme**: light on `:root` in `@media screen`; the dark set is declared TWICE and
+  must stay in sync — `prefers-color-scheme: dark` guarded by
+  `:root:not([data-theme="light"])`, and `:root[data-theme="dark"]`. A pre-paint inline
+  script in `base.html.twig` stamps `<html data-theme>` from
+  `localStorage['meteoprint.theme']`; `theme_controller.js` cycles auto→light→dark in
+  the header. AMP pages have no JS → auto only. Print never matches (`screen`).
+- **Fonts**: Archivo variable woff2 in `assets/fonts/`, declared in
   `templates/partials/_font_face.html.twig` (NOT in app.css — AssetMapper's CSS url()
   compiler rewrites to relative digested paths that 404 when `amp_inline_styles()`
   inlines the CSS on `/forecast/...` URLs; the Twig partial uses `asset()` absolute URLs
@@ -201,12 +211,16 @@ Shared invariants (both pipelines):
 - **Weather icons**: inline SVGs per code in `templates/weather/icons/<name>.svg.twig`,
   name from `WeatherCode::iconName()` / `weather_icon_name` filter. Full inline SVG (no
   sprite/`<use>`: shadow-DOM blocks per-part CSS colors; inline `style` is banned by AMP
-  and by the `[style]`-count test). Duotone `.wi-part--*` colors are screen-scoped; icons
-  print as currentColor line art inside masked rows (`.wi` 1em box pins print geometry).
-- **Wind bars** (`.windbar`): 21 two-knot width buckets (`--w` custom property; 40 kn =
-  100%) — the same no-inline-style trick as `.slot__arrow--dir-N`. Base `display:none`
-  (never printed); CSS-only staggered scaleX animation, reduced-motion-guarded.
-- AMP `<style amp-custom>` currently ~35 KB of the 75 KB cap; AMP forbids `!important`
+  and by the `[style]`-count test). Duotone `.wi-part--*` colors are screen-scoped
+  (sun/moon gold, rain/snow blue, bolt coral); icons print as currentColor line art
+  inside masked rows (`.wi` 1em box pins print geometry).
+- **Wind barbs** (`templates/weather/_wind_barb.svg.twig`, counts from
+  `windSpeed|wind_barbs` / `App\Weather\Wind::barbs()`): pennant 50 kn, full feather
+  10, half 5, calm = circle — professional notation, never a gauge. Compass points via
+  `|cardinal` are **French marine** (O/SO/NO, not W/SW/NW). The wind-direction `↓`
+  glyph prints (frozen text node); on screen it is hidden and `.slot__arrow-mark`
+  carries the barb, rotated by inline style (canonical) or `--dir-N` buckets (AMP).
+- AMP `<style amp-custom>` currently ~47 KB of the 75 KB cap; AMP forbids `!important`
   (two pre-existing ones live in the print block) and range media-query syntax.
 - After visual changes: regenerate the 6 mobile e2e snapshots; the 6 print snapshots
   must pass WITHOUT regeneration. **Souin caches page HTML ≤1 h** — after template/CSS
@@ -215,7 +229,7 @@ Shared invariants (both pipelines):
 - TomSelect's vendor sheet loads *after* app.css: overriding `.ts-control`/`.ts-dropdown`
   needs ≥ (0,4,0) specificity (e.g. `.home__field .ts-wrapper.single .ts-control`), never
   `!important` (AMP). Don't put `overflow: hidden` on `.home__hero` — it clips the
-  autocomplete dropdown (the flag triangle is a hero background layer for that reason).
+  autocomplete dropdown.
 
 ## Spots: clubs & cities
 

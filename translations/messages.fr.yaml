@@ -58,7 +58,7 @@ legal:
         body: 'Le code source de Meteoprint est publié sous licence GPL-3.0-or-later (github.com/cvvfcm/meteoprint). Les marques, logos et données de tiers restent la propriété de leurs titulaires respectifs.'
     data:
         title: Données personnelles
-        body: "Meteoprint ne nécessite aucun compte et ne collecte pas de données personnelles à des fins commerciales ou publicitaires. Les recherches de lieu sont transmises au service de géocodage Nominatim (OpenStreetMap) et les prévisions sont récupérées auprès d'Open-Meteo. Pour la fonctionnalité de favoris, un identifiant aléatoire est généré par votre navigateur et conservé localement (localStorage) ; les spots que vous mettez en favori ou créez sont enregistrés sur le serveur sous ce seul identifiant, jamais associé à un nom, une adresse e-mail ou toute autre donnée identifiante, et vous pouvez tout supprimer en effaçant les données de site de votre navigateur. Aucun cookie publicitaire ni traceur tiers n'est utilisé ; seul un cookie technique d'autorisation est déposé pour les mises à jour en temps réel (Mercure)."
+        body: "Meteoprint ne nécessite aucun compte et ne collecte pas de données personnelles à des fins commerciales ou publicitaires. Les recherches de lieu sont transmises au service de géocodage Nominatim (OpenStreetMap) et les prévisions sont récupérées auprès d'Open-Meteo. Pour la fonctionnalité de favoris, un identifiant aléatoire est généré par votre navigateur et conservé localement (localStorage) ; les spots que vous mettez en favori ou créez sont enregistrés sur le serveur sous ce seul identifiant, jamais associé à un nom, une adresse e-mail ou toute autre donnée identifiante, et vous pouvez tout supprimer en effaçant les données de site de votre navigateur. Aucun cookie publicitaire ni traceur tiers n'est utilisé."
     attributions:
         title: Attributions
         intro: "Meteoprint s'appuie sur des données et services ouverts :"
@@ -176,3 +176,8 @@ error:
         title: Avis de grain
         lead: 'Notre source météo ne répond plus pour le moment. Les grains passent vite : réessayez dans un instant.'
         retry: Réessayer
+
+theme:
+    auto: 'Thème : automatique'
+    light: 'Thème : clair'
+    dark: 'Thème : sombre'

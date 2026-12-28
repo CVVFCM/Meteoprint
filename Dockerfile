@@ -8,6 +8,7 @@ COPY --from=caddy:builder /usr/bin/xcaddy /usr/bin/xcaddy
 
 WORKDIR /go/src/app
 
+# Plugins are pinned: newer releases may require a more recent Go than the builder image ships.
 RUN CGO_ENABLED=1 \
     XCADDY_SETCAP=1 \
     XCADDY_GO_BUILD_FLAGS="-ldflags='-w -s' -tags=nobadger,nomysql,nopgx" \
@@ -17,9 +18,9 @@ RUN CGO_ENABLED=1 \
         --output /usr/local/bin/frankenphp \
         --with github.com/dunglas/frankenphp=./ \
         --with github.com/dunglas/frankenphp/caddy=./caddy/ \
-        --with github.com/dunglas/caddy-cbrotli \
-        --with github.com/dunglas/vulcain/caddy \
-        --with github.com/darkweak/souin/plugins/caddy
+        --with github.com/dunglas/caddy-cbrotli@v1.0.1 \
+        --with github.com/dunglas/vulcain/caddy@v1.4.3 \
+        --with github.com/darkweak/souin/plugins/caddy@v1.7.9
 
 FROM dunglas/frankenphp:${FRANKENPHP_VERSION}-php${PHP_VERSION}-${DEBIAN_VERSION} AS app
 

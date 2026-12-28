@@ -1,0 +1,98 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "assets/styles/app.css"
+        ],
+        "createdAt": "2026-08-12T10:38:03.090Z",
+        "reason": "Print-frozen legacy zones (base rules print inherits + @media print); overridden on screen by the almanac theme; unfixable without breaking byte-frozen print snapshots (user confirmed 2026-08-12)"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "assets/styles/forecast-hours.css"
+        ],
+        "createdAt": "2026-08-12T10:38:03.148Z",
+        "reason": "Print-frozen legacy zones (base rules print inherits + @media print); overridden on screen by the almanac theme; unfixable without breaking byte-frozen print snapshots (user confirmed 2026-08-12)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "assets/styles/app.css"
+        ],
+        "createdAt": "2026-08-12T10:38:03.203Z",
+        "reason": "Print-frozen legacy zones (base rules print inherits + @media print); overridden on screen by the almanac theme; unfixable without breaking byte-frozen print snapshots (user confirmed 2026-08-12)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "assets/styles/forecast-hours.css"
+        ],
+        "createdAt": "2026-08-12T10:38:03.259Z",
+        "reason": "Print-frozen legacy zones (base rules print inherits + @media print); overridden on screen by the almanac theme; unfixable without breaking byte-frozen print snapshots (user confirmed 2026-08-12)"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          "assets/styles/app.css"
+        ],
+        "createdAt": "2026-08-12T10:38:03.300Z",
+        "reason": "Print-frozen legacy zones (base rules print inherits + @media print); overridden on screen by the almanac theme; unfixable without breaking byte-frozen print snapshots (user confirmed 2026-08-12)"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          "assets/styles/forecast-hours.css"
+        ],
+        "createdAt": "2026-08-12T10:38:03.341Z",
+        "reason": "Print-frozen legacy zones (base rules print inherits + @media print); overridden on screen by the almanac theme; unfixable without breaking byte-frozen print snapshots (user confirmed 2026-08-12)"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          "assets/styles/app.css"
+        ],
+        "createdAt": "2026-08-12T10:38:03.377Z",
+        "reason": "Print-frozen legacy zones (base rules print inherits + @media print); overridden on screen by the almanac theme; unfixable without breaking byte-frozen print snapshots (user confirmed 2026-08-12)"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          "assets/styles/forecast-hours.css"
+        ],
+        "createdAt": "2026-08-12T10:38:03.412Z",
+        "reason": "Print-frozen legacy zones (base rules print inherits + @media print); overridden on screen by the almanac theme; unfixable without breaking byte-frozen print snapshots (user confirmed 2026-08-12)"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "assets/styles/app.css"
+        ],
+        "createdAt": "2026-08-12T10:38:03.458Z",
+        "reason": "Print-frozen legacy zones (base rules print inherits + @media print); overridden on screen by the almanac theme; unfixable without breaking byte-frozen print snapshots (user confirmed 2026-08-12)"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "assets/styles/forecast-hours.css"
+        ],
+        "createdAt": "2026-08-12T10:38:03.501Z",
+        "reason": "Print-frozen legacy zones (base rules print inherits + @media print); overridden on screen by the almanac theme; unfixable without breaking byte-frozen print snapshots (user confirmed 2026-08-12)"
+      }
+    ]
+  }
+}

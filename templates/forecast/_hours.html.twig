@@ -24,24 +24,25 @@
                     <span class="hour__wind">
                         {# wind_direction_10m is the bearing the wind blows FROM #}
                         <span class="hour__wind-dir">
+                            {# Compass point is screen-only (display:none base): the printed
+                               bulletin's text nodes stay byte-identical. #}
+                            <span class="hour__cardinal">{{ slot.windDirection|cardinal }}</span>
                             {{ slot.windDirection }}°
+                            {# The ↓ glyph is what paper prints (frozen); on screen it is
+                               hidden and the wind barb below replaces it. #}
                             {% if amp|default(false) %}
                                 {# AMP forbids the inline style attribute, so snap to one of 16 bucket classes (22.5° steps). #}
                                 <span class="slot__arrow slot__arrow--dir-{{ (slot.windDirection / 22.5)|round % 16 }}" aria-hidden="true">↓</span>
+                                <span class="slot__arrow-mark slot__arrow--dir-{{ (slot.windDirection / 22.5)|round % 16 }}" aria-hidden="true">{{ include('weather/_wind_barb.svg.twig', {knots: slot.windSpeed}) }}</span>
                             {% else %}
                                 <span class="slot__arrow" style="transform: rotate({{ slot.windDirection }}deg)" aria-hidden="true">↓</span>
+                                <span class="slot__arrow-mark" style="transform: rotate({{ slot.windDirection }}deg)" aria-hidden="true">{{ include('weather/_wind_barb.svg.twig', {knots: slot.windSpeed}) }}</span>
                             {% endif %}
                         </span>
                         <span class="hour__wind-speed">
                             {{ slot.windSpeed|round }}&nbsp;{{ 'forecast.knots'|trans({}, 'messages', 'fr') }}
                             <span class="hour__gust">{{ 'forecast.gusts'|trans({}, 'messages', 'fr') }}&nbsp;{{ slot.windGust|round }}&nbsp;{{ 'forecast.knots'|trans({}, 'messages', 'fr') }}</span>
                         </span>
-                    </span>
-                    {# Wind bar: 21 width buckets of 2 kn (40 kn = full), because AMP
-                       forbids inline styles — same trick as the arrow buckets. #}
-                    <span class="windbar" aria-hidden="true">
-                        <span class="windbar__fill windbar__fill--w{{ min(20, (slot.windSpeed / 2)|round) }}"></span>
-                        <span class="windbar__gust windbar__gust--w{{ min(20, (slot.windGust / 2)|round) }}"></span>
                     </span>
                 </li>
             {% endfor %}

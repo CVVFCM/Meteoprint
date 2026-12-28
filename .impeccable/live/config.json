@@ -1,0 +1,7 @@
+{
+  "files": ["templates/base.html.twig"],
+  "exclude": ["templates/amp/**"],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}
