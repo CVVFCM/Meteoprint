@@ -42,4 +42,4 @@ make test    # run the PHPUnit test suite
 make clean   # stop containers and remove data/volumes
 ```
 
-Stack: Symfony 8.1 / PHP 8.5, PostgreSQL, FrankenPHP, Mercure, AssetMapper.
+Stack: Symfony 8.2 / PHP 8.5, PostgreSQL, FrankenPHP, Mercure, AssetMapper.

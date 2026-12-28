@@ -23,9 +23,10 @@ web:
       memory: 512Mi
   # FrankenPHP sizes threads/workers from the HOST core count by default (it doesn't see
   # the cgroup CPU limit) — on a big node that spawns far too many PHP workers and OOMs
-  # the memory limit. Pin small explicit counts that fit the resources above.
+  # the memory limit. Pin small explicit counts that fit the resources above. Worker
+  # threads come on top of numThreads: this is 4 PHP threads in total.
   frankenphp:
-    numThreads: 4
+    numThreads: 2
     numWorkers: 2
   nodeSelector: {}
   tolerations: []
@@ -52,11 +53,13 @@ database:
   # backup: losing that disk loses the favorites and custom spots. Clubs and cities are
   # re-imported by command, forecasts are a cache.
   instances: 1
-  # Also the serverVersion Doctrine is told. A major upgrade of the data itself is a CNPG
-  # operation, not just a values change.
+  # The serverVersion Doctrine is told: keep it in line with image.tag. Raising the major
+  # makes CNPG run pg_upgrade in place, with an outage and no way back.
   postgresMajor: 18
+  # CNPG only upgrades majors between images of the same Debian release: keep the suffix.
   image:
     repository: ghcr.io/cloudnative-pg/postgresql
+    tag: 18-standard-trixie
   name: meteoprint
   owner: meteoprint
   # The class allows expansion: raising `size` grows the volume in place.

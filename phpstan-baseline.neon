@@ -1,12 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			rawMessage: 'Method App\Kernel::getAllowedEnvs() is unused.'
-			identifier: method.unused
-			count: 1
-			path: src/Kernel.php
-
-		-
 			rawMessage: 'Call to function method_exists() with ''Symfony\\Component\\Dotenv\\Dotenv'' and ''bootEnv'' will always evaluate to true.'
 			identifier: function.alreadyNarrowedType
 			count: 1

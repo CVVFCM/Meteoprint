@@ -126,6 +126,19 @@ final class McpWeatherForecastTest extends WebTestCase
         return $sessionId;
     }
 
+    public function testPublicHostIsAcceptedAndUnknownHostsAreRefused(): void
+    {
+        $client = static::createClient();
+
+        $client->setServerParameter('HTTP_HOST', 'meteoprint.cvvfcm.fr');
+        $this->initializeSession($client);
+        self::assertResponseIsSuccessful();
+
+        $client->setServerParameter('HTTP_HOST', 'attacker.example');
+        $this->rpc($client, null, ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'initialize'], expectBody: false);
+        self::assertResponseStatusCodeSame(403);
+    }
+
     /**
      * @param array<string, mixed> $payload
      *
