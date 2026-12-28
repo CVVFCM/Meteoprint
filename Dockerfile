@@ -1,5 +1,5 @@
 ARG PHP_VERSION=8.5
-ARG FRANKENPHP_VERSION=1.12
+ARG FRANKENPHP_VERSION=1.14
 ARG DEBIAN_VERSION=trixie
 
 FROM dunglas/frankenphp:${FRANKENPHP_VERSION}-builder-php${PHP_VERSION}-${DEBIAN_VERSION} AS builder
@@ -19,8 +19,8 @@ RUN CGO_ENABLED=1 \
         --with github.com/dunglas/frankenphp=./ \
         --with github.com/dunglas/frankenphp/caddy=./caddy/ \
         --with github.com/dunglas/caddy-cbrotli@v1.0.1 \
-        --with github.com/dunglas/vulcain/caddy@v1.4.3 \
-        --with github.com/darkweak/souin/plugins/caddy@v1.7.9
+        --with github.com/dunglas/vulcain/caddy@v1.4.6 \
+        --with github.com/darkweak/souin/plugins/caddy@v1.7.10
 
 FROM dunglas/frankenphp:${FRANKENPHP_VERSION}-php${PHP_VERSION}-${DEBIAN_VERSION} AS app
 
@@ -61,6 +61,8 @@ RUN set -eux; \
     mkdir -p /var/run/php /app/var /var/www /data /config; \
     chown -R www-data:www-data /usr/local/etc/php /var/run/php /var/www /app /app/var /data /config
 
+# The uid comes from the EXTERNAL_USER_ID build argument; the name resolves in the image.
+# hadolint ignore=DL3066
 USER www-data
 
 ENV APP_ENV=prod
@@ -94,7 +96,7 @@ EXPOSE 80
 EXPOSE 443
 EXPOSE 443/udp
 
-HEALTHCHECK --start-period=60s CMD curl -f http://localhost:2019/metrics || exit 1
+HEALTHCHECK --start-period=60s CMD ["bash", "-c", "curl -f http://localhost:2019/metrics || exit 1"]
 
 ENTRYPOINT ["docker-entrypoint"]
 

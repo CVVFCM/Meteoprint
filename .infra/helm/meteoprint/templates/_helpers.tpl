@@ -66,7 +66,7 @@ CNPG generates for the application owner are in the Secret <name>-app.
 PostgreSQL image, shared by the server and the forecast purge (psql).
 */}}
 {{- define "meteoprint.database.image" -}}
-{{ printf "%s:%v" .Values.database.image.repository .Values.database.postgresMajor }}
+{{ printf "%s:%s" .Values.database.image.repository .Values.database.image.tag }}
 {{- end }}
 
 {{/*
