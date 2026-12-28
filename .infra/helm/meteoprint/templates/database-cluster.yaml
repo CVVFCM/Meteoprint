@@ -15,6 +15,9 @@ metadata:
     helm.sh/resource-policy: keep
 spec:
   instances: {{ .Values.database.instances }}
+  # Default 180: a restart waits that long for the web pod's idle connections, which used
+  # up most of the Helm timeout.
+  smartShutdownTimeout: 10
   imageName: {{ include "meteoprint.database.image" . | quote }}
   bootstrap:
     initdb:

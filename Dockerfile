@@ -9,7 +9,9 @@ COPY --from=caddy:builder /usr/bin/xcaddy /usr/bin/xcaddy
 WORKDIR /go/src/app
 
 # Plugins are pinned: newer releases may require a more recent Go than the builder image ships.
-RUN CGO_ENABLED=1 \
+# The Go caches are deleted in the same layer: they weighed 750 MB in the build cache.
+RUN set -eux; \
+    CGO_ENABLED=1 \
     XCADDY_SETCAP=1 \
     XCADDY_GO_BUILD_FLAGS="-ldflags='-w -s' -tags=nobadger,nomysql,nopgx" \
     CGO_CFLAGS=$(php-config --includes) \
@@ -20,7 +22,8 @@ RUN CGO_ENABLED=1 \
         --with github.com/dunglas/frankenphp/caddy=./caddy/ \
         --with github.com/dunglas/caddy-cbrotli@v1.0.1 \
         --with github.com/dunglas/vulcain/caddy@v1.4.6 \
-        --with github.com/darkweak/souin/plugins/caddy@v1.7.10
+        --with github.com/darkweak/souin/plugins/caddy@v1.7.10; \
+    rm -rf "$(go env GOCACHE)" "$(go env GOMODCACHE)"
 
 FROM dunglas/frankenphp:${FRANKENPHP_VERSION}-php${PHP_VERSION}-${DEBIAN_VERSION} AS app
 
