@@ -104,11 +104,13 @@ jobs:
 
             -   name: Helm deploy
                 run: |
+                    # 10m: a PostgreSQL major upgrade runs pg_upgrade during the deploy, and
+                    # CNPG refuses the rollback to the previous major.
                     helm upgrade --install meteoprint .infra/helm/meteoprint \
                       --namespace meteoprint --create-namespace \
                       --set image.tag="${{ github.sha }}" \
                       --set secrets.appSecret="${{ secrets.APP_SECRET }}" \
-                      --wait --rollback-on-failure --timeout 5m
+                      --wait --rollback-on-failure --timeout 10m
             -   name: Purge Cloudflare cache
                 env:
                     CF_ZONE: ${{ secrets.CLOUDFLARE_ZONE_ID }}

@@ -5,7 +5,7 @@ x-base-php-config: &php
   environment:
     SERVER_NAME: ${SERVER_NAME:-localhost}, php:80
     APP_SECRET: ${APP_SECRET:-!ChangeMe!}
-    DATABASE_URL: '${DATABASE_URL:-postgresql://${DATABASE_USER:-meteoprint}:${DATABASE_PASSWORD:-meteoprint}@database:5432/${DATABASE_DB:-meteoprint}?serverVersion=18&charset=utf8}'
+    DATABASE_URL: '${DATABASE_URL:-postgresql://${DATABASE_USER:-meteoprint}:${DATABASE_PASSWORD:-meteoprint}@database:5432/${DATABASE_DB:-meteoprint}?serverVersion=19&charset=utf8}'
     SYMFONY_DECRYPTION_SECRET: ${SYMFONY_DECRYPTION_SECRET:-}
   build:
     context: .
@@ -28,8 +28,9 @@ services:
         protocol: udp
 
   database:
-    image: postgres:18-trixie
-    volumes: [ 'database-data:/var/lib/postgresql' ]
+    image: postgres:19-trixie
+    # One volume per major: the image refuses to start on another major's data.
+    volumes: [ 'database-data-19:/var/lib/postgresql' ]
     healthcheck:
       test: [ "CMD", "pg_isready", "-d", "${POSTGRES_DB:-meteoprint}", "-U", "${POSTGRES_USER:-meteoprint}" ]
       timeout: 5s
@@ -41,7 +42,7 @@ services:
       - POSTGRES_PASSWORD=${DATABASE_PASSWORD:-meteoprint}
 
 volumes:
-  database-data: ~
+  database-data-19: ~
 
 networks:
   default:
