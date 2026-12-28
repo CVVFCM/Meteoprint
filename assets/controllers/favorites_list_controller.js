@@ -4,8 +4,8 @@ import { existingVisitorId, storeFavoriteSlugs } from '../visitor.js';
 /*
  * Homepage favorites section: fetches the visitor's favorites and renders them.
  *
- * The section's server HTML is identical for everyone (the service worker caches
- * navigated pages); all personalization happens here, on every Turbo visit.
+ * The section's server HTML is identical for everyone; all personalization happens
+ * here, on every Turbo visit.
  * Rendering uses createElement/textContent exclusively — custom spot names are
  * user-controlled and must never reach innerHTML.
  *

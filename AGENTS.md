@@ -285,8 +285,8 @@ Full visual reference: `DESIGN.md`. Mechanics that bite:
   `Spot` rows owning a `created_by` uuid — private: excluded from sitemap/search
   (repository-level `type != CUSTOM`), postcode NULL keeps them off department pages,
   forecast pages render `noindex`.
-- **Never server-render per-visitor markup**: forecast pages are Souin shared-cached and
-  sw.js caches navigations. The star button is byte-identical for everyone
+- **Never server-render per-visitor markup**: forecast pages are Souin shared-cached.
+  The star button is byte-identical for everyone
   (`aria-pressed="false"`); state hydrates in Stimulus `connect()` from the localStorage
   mirror (`meteoprint.favorites`), then reconciles against `GET /api/favorites`.
 - JSON API (`/api/favorites` GET/POST, `/api/favorites/{slug}` DELETE,
@@ -299,6 +299,13 @@ Full visual reference: `DESIGN.md`. Mechanics that bite:
 - The `/spots/nouveau` form reuses the `.home__field` wrapper for TomSelect dark-mode
   overrides; `.home__field label` is sr-only, so `.spot-new__field label` un-hides it —
   keep both rules in sync.
+
+## PWA: installable, no offline mode
+
+The manifest makes the site installable; browsers need no service worker for that.
+Offline is deliberately unsupported: a saved forecast would look current. `public/sw.js`
+only removes the worker that older visits installed. Don't delete the file, and don't
+register a worker again.
 
 ## Print CSS gotchas
 

@@ -88,12 +88,5 @@
         {{ include('partials/_site_header.html.twig') }}
         {% block body %}{% endblock %}
         {{ include('partials/_site_footer.html.twig') }}
-        <script>
-            if ('serviceWorker' in navigator) {
-                window.addEventListener('load', function () {
-                    navigator.serviceWorker.register('/sw.js').catch(function () {});
-                });
-            }
-        </script>
     </body>
 </html>
